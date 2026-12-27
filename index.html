@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Archive">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F6F5F1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; worker-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; worker-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; font-src 'self' data: blob:; object-src 'none'; base-uri 'self'">
 <title>Archive vivante</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -17,13 +17,14 @@
 <body>
 <header class="top">
   <a class="brand" href="#/">Archive vivante</a>
-  <a class="btn ghost" href="#/reglages">Sauvegarde</a>
+  <a class="btn ghost" href="#/reglages">Réglages</a>
 </header>
+<div id="update" class="update" role="status" hidden></div>
 <main id="app" tabindex="-1"></main>
 <nav class="tabbar" aria-label="Navigation principale">
   <a href="#/" data-tab="archive">Archive</a>
   <a href="#/a-ranger" data-tab="capture" class="capture" aria-label="Capturer">+<span id="inbox-count" class="pill" hidden></span></a>
-  <span class="disabled" title="Pas encore dans cette version d'essai">Chantiers</span>
+  <span class="disabled" title="Bientôt">Projets</span>
 </nav>
 <div id="viewer" class="viewer" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

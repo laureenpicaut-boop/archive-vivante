@@ -1,32 +1,32 @@
 "use strict";
-// Archive vivante, version d'essai : interface. Tout le texte affiché passe par
-// textContent (jamais innerHTML), pour que rien de ce qui est saisi ne devienne du code.
+// Archive vivante : interface. Tout le texte affiché passe par textContent (jamais innerHTML),
+// pour que rien de ce qui est saisi ou importé ne devienne du code.
 
 const app = document.getElementById("app");
 const viewer = document.getElementById("viewer");
 
 const TYPE_LABELS = {
   vue: "Vues d'exposition", oeuvre: "Œuvres", cartel: "Cartels", "texte-salle": "Textes de salle",
-  livret: "Livret", page: "Pages", couverture: "Couverture", autre: "Autres",
+  livret: "Livret", catalogue: "Catalogue de l'exposition", page: "Pages", couverture: "Couverture",
+  affiche: "Affiche", capture: "Captures", photo: "Photos", pochette: "Pochettes", autre: "Autres",
 };
-const MEDIA_TYPES = {
-  expo: ["vue", "oeuvre", "cartel", "texte-salle", "livret", "autre"],
-  livre: ["page", "couverture", "autre"],
+
+const FIELDS = {
+  expoAvoir: [["institution", "Institution"], ["ville", "Ville"], ["pays", "Pays"], ["debut", "Début", "date"], ["fin", "Fin", "date"],
+    ["artistes", "Artistes (séparés par des virgules)"], ["commissaires", "Commissaires"]],
+  expoVue: [["institution", "Institution"], ["ville", "Ville"], ["pays", "Pays"], ["visite", "Date de visite", "date"],
+    ["artistes", "Artistes (séparés par des virgules)"], ["commissaires", "Commissaires"]],
+  livre: [["auteur", "Auteur"], ["annee", "Année"], ["editeur", "Éditeur"],
+    ["genre", "Type", "select", ["", "Roman", "Littérature", "Essai sur l'art", "Essai théorique", "Catalogue", "Magazine", "Autre"]],
+    ["resume", "Résumé (quatrième de couverture)", "textarea"]],
+  podcast: [["emission", "Émission"], ["episode", "Épisode"], ["invites", "Invités"], ["date", "Date d'écoute", "date"], ["lien", "Lien"]],
+  film: [["realisateur", "Réalisation"], ["annee", "Année"], ["date_vu", "Date de visionnage", "date"],
+    ["note", "Ma note", "select", ["", "★", "★★", "★★★", "★★★★", "★★★★★"]]],
+  serie: [["createur", "Création"], ["saisons", "Saisons vues"], ["date_vu", "Date de visionnage", "date"],
+    ["note", "Ma note", "select", ["", "★", "★★", "★★★", "★★★★", "★★★★★"]]],
+  doc: [["realisateur", "Réalisation"], ["annee", "Année"], ["sujet", "Sujet"], ["date_vu", "Date de visionnage", "date"]],
+  musique: [["genres", "Genres musicaux (séparés par des virgules)"], ["bio", "Biographie", "textarea"]],
 };
-const STATUS = {
-  expo: [["a-voir", "À voir"], ["vue", "Vue"]],
-  livre: [["a-lire", "À lire"], ["en-cours", "En cours"], ["lu", "Lu"]],
-};
-const EXPO_FIELDS = [
-  ["institution", "Institution"], ["ville", "Ville"], ["pays", "Pays"],
-  ["debut", "Début", "date"], ["fin", "Fin", "date"], ["visite", "Date de visite", "date"],
-  ["artistes", "Artistes (séparés par des virgules)"], ["commissaires", "Commissaires"],
-];
-const LIVRE_FIELDS = [
-  ["auteur", "Auteur"], ["annee", "Année"], ["editeur", "Éditeur"],
-  ["genre", "Type", "select", ["", "Roman", "Littérature", "Essai sur l'art", "Essai théorique", "Catalogue", "Magazine", "Autre"]],
-  ["resume", "Résumé (quatrième de couverture)", "textarea"],
-];
 
 // ---------- outils ----------
 
@@ -51,7 +51,7 @@ let toastTimer;
 function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
 function thumb(mediaId, extra) {
@@ -60,7 +60,7 @@ function thumb(mediaId, extra) {
   return el;
 }
 
-// Remplit les vignettes et images après chaque affichage (les photos sont lues dans la base locale).
+// Remplit les vignettes et images après chaque affichage (les fichiers sont lus dans la base locale).
 async function hydrate(root) {
   for (const el of root.querySelectorAll("[data-media]")) {
     const url = await blobUrl(el.dataset.media, "display");
@@ -74,15 +74,26 @@ async function hydrate(root) {
 new MutationObserver((muts) => { for (const m of muts) for (const n of m.addedNodes) if (n.nodeType === 1) hydrate(n.parentNode || n); })
   .observe(document.body, { childList: true, subtree: true });
 
-async function downloadOriginal(m) {
-  const blob = await getBlob(m.id, "original");
-  if (!blob) { toast("Original introuvable"); return; }
-  const file = new File([blob], m.name || ("photo" + extFor(m)), { type: blob.type || m.mime || "image/jpeg" });
+async function shareOrDownload(file) {
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   const a = h("a", { href: URL.createObjectURL(file), download: file.name });
   document.body.append(a); a.click(); a.remove();
+}
+
+async function downloadOriginal(m) {
+  const blob = await getBlob(m.id, "original");
+  if (!blob) { toast("Fichier introuvable"); return; }
+  await shareOrDownload(new File([blob], m.name || ("fichier" + extFor(m)), { type: blob.type || m.mime || "image/jpeg" }));
+}
+
+async function openPdf(m) {
+  const blob = await getBlob(m.id, "original");
+  if (!blob) { toast("PDF introuvable"); return; }
+  const url = URL.createObjectURL(blob.type === "application/pdf" ? blob : blob.slice(0, blob.size, "application/pdf"));
+  const w = window.open(url, "_blank");
+  if (!w) await shareOrDownload(new File([blob], m.name || "document.pdf", { type: "application/pdf" }));
 }
 
 async function copyText(text) {
@@ -106,13 +117,13 @@ function endBadge(fin) {
 
 function fmtDate(iso) {
   if (!iso) return "";
-  const d = new Date(iso + "T12:00:00");
+  const d = new Date(iso.slice(0, 10) + "T12:00:00");
   return isNaN(d) ? iso : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 }
 
-function statusLabel(kind, s) {
-  const found = (STATUS[kind] || []).find(([k]) => k === s);
-  return found ? found[1] : s;
+function statusLabel(kind, s, inList) {
+  const found = ((KINDS[kind] || {}).statuses || []).find(([k]) => k === s);
+  return found ? found[inList ? 2 : 1] : "";
 }
 
 let saveTimers = {};
@@ -123,8 +134,8 @@ function debounce(key, fn, ms) {
 
 // Envoie des fichiers un par un (les photos d'iPhone peuvent être lourdes).
 async function uploadFiles(files, pathFor, done) {
-  const list = Array.from(files).filter((f) => f.type.startsWith("image/") || /\.(heic|heif|jpe?g|png|tiff?|webp)$/i.test(f.name));
-  if (!list.length) { toast("Aucune image dans ce dépôt."); return; }
+  const list = Array.from(files).filter((f) => isImage(f) || isPdf(f));
+  if (!list.length) { toast("Aucune image ni PDF dans ce choix."); return; }
   let n = 0;
   for (const file of list) {
     n += 1;
@@ -132,16 +143,21 @@ async function uploadFiles(files, pathFor, done) {
     try { await api("POST", pathFor(file), undefined, file); }
     catch (e) { toast(file.name + " : " + e.message); }
   }
-  toast(list.length + (list.length > 1 ? " images ajoutées" : " image ajoutée") + ". Lecture du texte en cours…");
+  toast(list.length + (list.length > 1 ? " fichiers ajoutés" : " fichier ajouté") + ". Lecture du texte en cours…");
   done();
 }
 
 function dropZone(text, onFiles) {
-  const input = h("input", { type: "file", accept: "image/*,.heic,.heif", multiple: true, hidden: true,
-    onchange: () => { onFiles(input.files); input.value = ""; } });
+  const pick = h("input", { type: "file", accept: "image/*,.heic,.heif,application/pdf,.pdf", multiple: true, hidden: true,
+    onchange: () => { onFiles(pick.files); pick.value = ""; } });
+  const cam = h("input", { type: "file", accept: "image/*", capture: "environment", hidden: true,
+    onchange: () => { onFiles(cam.files); cam.value = ""; } });
   const zone = h("div", { class: "drop" },
-    h("div", {}, text), h("div", { class: "small", style: "margin-top:6px" }, "ou "),
-    h("button", { class: "btn", type: "button", onclick: () => input.click() }, "Choisir des photos"), input);
+    h("div", {}, text),
+    h("div", { class: "row", style: "justify-content:center;margin-top:10px" },
+      h("button", { class: "btn primary", type: "button", onclick: () => cam.click() }, "Prendre une photo"),
+      h("button", { class: "btn", type: "button", onclick: () => pick.click() }, "Photos ou PDF")),
+    pick, cam);
   zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
   zone.addEventListener("dragleave", () => zone.classList.remove("over"));
   zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); onFiles(e.dataTransfer.files); });
@@ -166,42 +182,73 @@ function setTab(tab) {
   document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab && tab !== "capture"));
 }
 
-// ---------- vues ----------
+function backLink(href, label) { return h("a", { href, class: "back" }, "‹ " + label); }
+function listHref(kind) { return kind === "expo" ? "#/expos" : "#/liste/" + kind; }
+
+function backupReminder(nFiches) {
+  if (!nFiches) return null;
+  const last = getPref("lastBackup");
+  const days = last ? Math.floor((Date.now() - new Date(last).getTime()) / 86400000) : null;
+  if (days !== null && days < 7) return null;
+  return h("a", { class: "note row between", href: "#/reglages" },
+    h("span", {}, days === null ? "Tu n'as pas encore fait de sauvegarde." : "Dernière sauvegarde il y a " + days + " jours."),
+    h("strong", {}, "Sauvegarder ›"));
+}
+
+// ---------- accueil ----------
 
 async function viewArchive() {
   setTab("archive");
   const [fiches, inbox, people, etat] = await Promise.all([api("GET", "fiches"), api("GET", "inbox"), api("GET", "personnes"), api("GET", "etat")]);
   const expos = fiches.filter((f) => f.kind === "expo");
-  const livres = fiches.filter((f) => f.kind === "livre");
+  const biblio = fiches.filter((f) => BIBLIO_KINDS.includes(f.kind));
   const covers = (list) => list.filter((f) => f.cover).slice(0, 3).map((f) => thumb(f.cover));
   const pad = (arr) => arr.concat([thumb(), thumb(), thumb()]).slice(0, 3);
   const rub = (href, name, sub, list, off) => h(off ? "div" : "a", { class: "card rub" + (off ? " off" : ""), href: off ? null : href },
     h("div", { class: "thumbs3" }, pad(list ? covers(list) : [])),
     h("div", {}, h("div", { class: "t" }, name), h("div", { class: "quiet small" }, sub)));
-  const nExpoVues = expos.filter((f) => f.status === "vue").length;
-  const nLus = livres.filter((f) => f.status === "lu").length;
+  const nVues = expos.filter((f) => f.status === "vue").length;
   app.replaceChildren(h("div", { class: "stack" },
-    h("div", {}, h("h1", {}, "Archive"), h("div", { class: "quiet" }, "Les rubriques et les repères communs")),
+    h("div", {}, h("h1", {}, "Archive"), h("div", { class: "quiet" }, "Tes expositions et ta bibliothèque")),
+    backupReminder(fiches.length),
     etat.ocr_error ? h("div", { class: "note" }, "Lecture du texte indisponible : " + etat.ocr_error) : null,
-    inbox.length ? h("a", { class: "card row between", href: "#/a-ranger", style: "background:var(--accent-soft);border-color:#C9D1FF" },
-      h("span", { class: "t" }, inbox.length + (inbox.length > 1 ? " captures à ranger" : " capture à ranger")), h("span", {}, "Ranger ›")) : null,
+    inbox.length ? h("a", { class: "card row between accent-card", href: "#/a-ranger" },
+      h("span", { class: "t" }, inbox.length + (inbox.length > 1 ? " fichiers à ranger" : " fichier à ranger")), h("span", {}, "Ranger ›")) : null,
     h("div", { class: "grid" },
-      rub("#/expos", "Expositions", nExpoVues + " vues · " + (expos.length - nExpoVues) + " à voir", expos),
-      rub("#/livres", "Bibliothèque", livres.length + " ouvrages · " + nLus + " lus", livres),
-      rub(null, "Écoutes", "Pas dans cet essai", null, true),
-      rub(null, "Rencontres", "Pas dans cet essai", null, true),
-      rub(null, "Inspirations", "Pas dans cet essai", null, true)),
+      rub("#/expos", "Expositions", nVues + (nVues > 1 ? " vues · " : " vue · ") + (expos.length - nVues) + " à voir", expos),
+      rub("#/bibliotheque", "Bibliothèque", biblio.length + (biblio.length > 1 ? " fiches" : " fiche"), biblio),
+      rub(null, "Recherches", "Bientôt", null, true),
+      rub(null, "Projets", "Bientôt", null, true)),
     h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "label" }, "Repères"),
-      h("div", { class: "chips" }, h("a", { class: "chip", href: "#/personnes" }, "Personnes · " + people.length),
-        h("span", { class: "chip quiet" }, "Lieux et thèmes : plus tard"))),
-    h("a", { class: "quiet small", href: "#/reglages" }, "Tes données restent sur cet iPhone. Pense à faire une sauvegarde de temps en temps ›")));
+      h("div", { class: "chips" }, h("a", { class: "chip", href: "#/personnes" }, "Personnes · " + people.length))),
+    h("a", { class: "quiet small", href: "#/reglages" }, "Tes données restent sur cet appareil. Réglages et sauvegarde ›")));
 }
 
-function newFicheButton(kind, label) {
+async function viewBiblio() {
+  setTab("archive");
+  const fiches = await api("GET", "fiches");
+  const card = (kind) => {
+    const list = fiches.filter((f) => f.kind === kind);
+    const def = KINDS[kind];
+    const sub = def.statuses.length
+      ? def.statuses.map(([k, , l]) => list.filter((f) => f.status === k).length + " " + l.toLowerCase()).join(" · ")
+      : list.length + (list.length > 1 ? " artistes" : " artiste");
+    return h("a", { class: "card rub", href: listHref(kind) },
+      h("div", { class: "thumbs3" }, list.filter((f) => f.cover).slice(0, 3).map((f) => thumb(f.cover)).concat([thumb(), thumb(), thumb()]).slice(0, 3)),
+      h("div", {}, h("div", { class: "t" }, def.many), h("div", { class: "quiet small" }, sub)));
+  };
+  app.replaceChildren(h("div", { class: "stack" },
+    backLink("#/", "Archive"),
+    h("div", {}, h("h1", {}, "Bibliothèque"), h("div", { class: "quiet" }, "Ce que tu lis, écoutes et regardes")),
+    h("div", { class: "grid" }, BIBLIO_KINDS.map(card))));
+}
+
+// ---------- listes ----------
+
+function newFicheButton(kind) {
   const wrap = h("div", { class: "row" });
   const open = () => {
-    const input = h("input", { class: "field-input", placeholder: kind === "expo" ? "Titre de l'exposition" : "Titre de l'ouvrage",
-      style: "border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:200px;flex:1" });
+    const input = h("input", { class: "field-input", placeholder: KINDS[kind].placeholder });
     const create = async () => {
       const title = input.value.trim();
       if (!title) { input.focus(); return; }
@@ -212,49 +259,114 @@ function newFicheButton(kind, label) {
     wrap.replaceChildren(input, h("button", { class: "btn primary", type: "button", onclick: create }, "Créer"));
     input.focus();
   };
-  wrap.append(h("button", { class: "btn primary", type: "button", onclick: open }, label));
+  wrap.append(h("button", { class: "btn primary", type: "button", onclick: open }, KINDS[kind].newLabel));
   return wrap;
 }
 
-let listFilter = { expo: "a-voir", livre: "a-lire" };
+let listFilter = {};
+let listQuery = {};
+
+function groupFor(kind, f) {
+  const fld = f.fields;
+  if (kind === "expo") return [fld.pays || "Pays à préciser"];
+  if (kind === "livre") return [fld.auteur || "Auteur à préciser"];
+  if (kind === "podcast") return [fld.emission || "Émission à préciser"];
+  if (kind === "musique") { const g = splitNames(fld.genres); return g.length ? g : ["Genre à préciser"]; }
+  return [""];
+}
+
+function itemFor(kind, f) {
+  const fld = f.fields;
+  let sub = [], right = null;
+  if (kind === "expo") {
+    if (f.status === "vue") {
+      sub = [fld.institution, fld.ville];
+      right = h("span", { class: "year" }, (fld.visite || "").slice(0, 4) || "—");
+    } else {
+      sub = [fld.institution, fld.ville, fld.debut || fld.fin ? (fld.debut ? "du " + fmtDate(fld.debut) + " " : "") + (fld.fin ? "au " + fmtDate(fld.fin) : "") : ""];
+      right = endBadge(fld.fin);
+    }
+  } else if (kind === "livre") sub = [fld.annee, fld.editeur];
+  else if (kind === "podcast") sub = [fld.episode, fld.invites];
+  else if (kind === "film" || kind === "doc") { sub = [fld.realisateur, fld.annee]; right = fld.note ? h("span", { class: "badge" }, fld.note) : null; }
+  else if (kind === "serie") { sub = [fld.createur, fld.saisons ? fld.saisons + " saison(s)" : ""]; right = fld.note ? h("span", { class: "badge" }, fld.note) : null; }
+  else if (kind === "musique") sub = [splitNames(fld.genres).join(", ")];
+  return h("a", { class: "item", href: "#/fiche/" + f.id },
+    thumb(f.cover),
+    h("div", { class: "grow" }, h("div", { class: "t" }, f.title), h("div", { class: "quiet small" }, sub.filter(Boolean).join(" · "))),
+    right);
+}
+
+function sortIn(kind, status) {
+  if (kind === "expo" && status === "vue") return (a, b) => (b.fields.visite || "").localeCompare(a.fields.visite || "");
+  if (kind === "expo") return (a, b) => (a.fields.fin || "9999").localeCompare(b.fields.fin || "9999");
+  if (kind === "livre") return (a, b) => (a.fields.annee || "").localeCompare(b.fields.annee || "");
+  return (a, b) => (b.updated || "").localeCompare(a.updated || "");
+}
 
 async function viewList(kind) {
   setTab("archive");
+  const def = KINDS[kind];
+  if (!def) { location.hash = "#/"; return; }
   const fiches = (await api("GET", "fiches")).filter((f) => f.kind === kind);
-  const filter = listFilter[kind];
-  const seg = h("div", { class: "seg" }, STATUS[kind].map(([k, label]) =>
+  const filter = listFilter[kind] || (def.statuses[0] || [""])[0];
+  const results = h("div", { class: "list" });
+  const fill = () => {
+    const q = fold((listQuery[kind] || "").trim());
+    const shown = fiches.filter((f) => (!def.statuses.length || f.status === filter) && (!q || f.search.includes(q)));
+    const groups = {};
+    for (const f of shown) for (const g of groupFor(kind, f)) (groups[g] = groups[g] || []).push(f);
+    const keys = Object.keys(groups).sort((a, b) => a.localeCompare(b, "fr"));
+    results.replaceChildren(...(keys.length ? keys.map((k) => h("div", { class: "group" },
+      k ? h("div", { class: "label" }, k + " · " + groups[k].length) : null,
+      groups[k].sort(sortIn(kind, filter)).map((f) => itemFor(kind, f))))
+      : [h("div", { class: "empty card" }, q ? "Aucun résultat." : "Rien ici pour l'instant.")]));
+  };
+  const search = h("input", { type: "search", class: "search", placeholder: kind === "expo" ? "Chercher : titre, artiste, lieu, mot d'un cartel" : "Chercher dans " + def.many.toLowerCase(),
+    value: listQuery[kind] || "", oninput: (e) => { listQuery[kind] = e.target.value; fill(); } });
+  const seg = def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, , label]) =>
     h("button", { type: "button", class: k === filter ? "on" : "", onclick: () => { listFilter[kind] = k; viewList(kind); } },
-      label + " · " + fiches.filter((f) => f.status === k).length)));
-  const shown = fiches.filter((f) => f.status === filter);
-  const groups = {};
-  for (const f of shown) {
-    const key = kind === "expo"
-      ? ((f.fields.pays || "Pays ?") + "  ›  " + (f.fields.ville || "Ville ?"))
-      : (f.fields.auteur || "Auteur inconnu");
-    (groups[key] = groups[key] || []).push(f);
-  }
-  const keys = Object.keys(groups).sort((a, b) => a.localeCompare(b, "fr"));
-  for (const k of keys) {
-    groups[k].sort(kind === "expo"
-      ? (a, b) => (a.fields.fin || "9999").localeCompare(b.fields.fin || "9999")
-      : (a, b) => (a.fields.annee || "").localeCompare(b.fields.annee || ""));
-  }
-  const item = (f) => h("a", { class: "item", href: "#/fiche/" + f.id },
-    thumb(f.cover),
-    h("div", { class: "grow" }, h("div", { class: "t" }, f.title),
-      h("div", { class: "quiet small" }, kind === "expo"
-        ? [f.fields.institution, f.fields.fin ? "jusqu'au " + fmtDate(f.fields.fin) : ""].filter(Boolean).join(" · ")
-        : [f.fields.annee, f.fields.editeur, f.count + " photos"].filter(Boolean).join(" · "))),
-    kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : h("span", { class: "badge" }, f.count + " médias"));
+      label + " · " + fiches.filter((f) => f.status === k).length))) : null;
+  fill();
   app.replaceChildren(h("div", { class: "stack" },
-    h("a", { href: "#/" }, "‹ Archive"),
-    h("div", { class: "row between" }, h("h1", {}, kind === "expo" ? "Expositions" : "Bibliothèque"),
-      newFicheButton(kind, kind === "expo" ? "Nouvelle exposition" : "Nouvel ouvrage")),
-    seg,
-    keys.length ? h("div", { class: "list" }, keys.map((k) =>
-      h("div", { style: "margin-top:14px" }, h("div", { class: "label" }, k), groups[k].map(item))))
-      : h("div", { class: "empty card" }, "Rien ici pour l'instant.")));
+    backLink(kind === "expo" ? "#/" : "#/bibliotheque", kind === "expo" ? "Archive" : "Bibliothèque"),
+    h("div", { class: "row between" }, h("h1", {}, def.many), newFicheButton(kind)),
+    kind === "film" ? h("div", { class: "seg" }, h("button", { type: "button", class: "on" }, "Mes films"),
+      h("button", { type: "button", onclick: () => { location.hash = "#/letterboxd"; } }, "Letterboxd")) : null,
+    seg, search, results));
 }
+
+// ---------- Letterboxd ----------
+
+let lbFilter = "watchlist";
+async function viewLetterboxd() {
+  setTab("archive");
+  const all = await getAll("letterboxd");
+  const input = h("input", { type: "file", accept: ".zip,.csv,application/zip,text/csv", multiple: true, hidden: true, onchange: async () => {
+    const files = Array.from(input.files); input.value = "";
+    try { const r = await importLetterboxd(files); toast(r.total + " films importés, dont " + r.added + " nouveaux"); viewLetterboxd(); }
+    catch (e) { toast(e.message); }
+  } });
+  const shown = all.filter((e) => e.list === lbFilter)
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name, "fr"));
+  const row = (e) => h("div", { class: "item" },
+    h("div", { class: "grow" }, h("div", { class: "t" }, e.name),
+      h("div", { class: "quiet small" }, [e.year, e.date ? (e.list === "watched" ? "vu le " : "ajouté le ") + fmtDate(e.date) : ""].filter(Boolean).join(" · "))),
+    e.fiche ? h("a", { class: "btn ghost", href: "#/fiche/" + e.fiche }, "Fiche ›")
+      : h("button", { class: "btn ghost", type: "button", onclick: async () => { const id = await letterboxdToFiche(e.key); location.hash = "#/fiche/" + id; } }, "Créer une fiche"));
+  app.replaceChildren(h("div", { class: "stack" },
+    backLink("#/bibliotheque", "Bibliothèque"),
+    h("div", { class: "row between" }, h("h1", {}, "Films"), h("button", { class: "btn primary", type: "button", onclick: () => input.click() }, "Importer depuis Letterboxd"), input),
+    h("div", { class: "seg" }, h("button", { type: "button", onclick: () => { location.hash = "#/liste/film"; } }, "Mes films"),
+      h("button", { type: "button", class: "on" }, "Letterboxd")),
+    h("div", { class: "quiet small" }, "Un bonus à côté de tes propres fiches. Sur letterboxd.com : Settings, Data, « Export your data ». Choisis ensuite ici le fichier zip reçu. Chaque import remplace le précédent."),
+    h("div", { class: "seg" }, [["watchlist", "Watchlist"], ["watched", "Vus"]].map(([k, l]) =>
+      h("button", { type: "button", class: k === lbFilter ? "on" : "", onclick: () => { lbFilter = k; viewLetterboxd(); } },
+        l + " · " + all.filter((e) => e.list === k).length))),
+    shown.length ? h("div", { class: "list" }, shown.map(row)) : h("div", { class: "empty card" }, all.length ? "Rien dans cette liste." : "Pas encore d'import.")));
+}
+
+// ---------- fiche ----------
 
 function fieldInput(f, def) {
   const [key, label, type, options] = def;
@@ -262,56 +374,76 @@ function fieldInput(f, def) {
   const save = (v) => debounce("f-" + key, () => api("PUT", "fiches/" + f.id, { fields: { [key]: v } }).then(() => toast("Enregistré")));
   let input;
   if (type === "select") input = h("select", { onchange: (e) => save(e.target.value) }, options.map((o) => h("option", { value: o, selected: o === val }, o || "—")));
-  else if (type === "textarea") input = h("textarea", { rows: 3, oninput: (e) => save(e.target.value) }, val);
+  else if (type === "textarea") input = h("textarea", { rows: 4, oninput: (e) => save(e.target.value) }, val);
   else input = h("input", { type: type || "text", value: val, oninput: (e) => save(e.target.value) });
   return h("label", { class: "field", style: type === "textarea" ? "grid-column:1/-1" : null }, h("span", {}, label), input);
 }
 
 function mediaCard(f, m, rerender) {
   const owner = f.id;
-  const types = MEDIA_TYPES[f.kind];
+  const types = KINDS[f.kind].media;
   return h("div", { class: "media" },
-    h("button", { class: "thumb", type: "button", "aria-label": "Ouvrir " + (m.name || "l'image"),
-      "data-media": m.id, onclick: () => openViewer(owner, m, f, rerender) }),
+    h("button", { class: "thumb" + (m.kind === "pdf" ? " pdf" : ""), type: "button", "aria-label": "Ouvrir " + (m.name || "le fichier"),
+      "data-media": m.id, onclick: () => openViewer(owner, m, f, rerender) }, m.kind === "pdf" ? h("span", { class: "pdf-tag" }, "PDF") : null),
     h("button", { class: "star" + (m.star ? " on" : ""), type: "button", "aria-label": m.star ? "Retirer de ma sélection" : "Ajouter à ma sélection",
       onclick: async () => { await api("PUT", "media/" + owner + "/" + m.id, { star: !m.star }); rerender(); } }, m.star ? "★" : "☆"),
-    h("select", { "aria-label": "Type de l'image", onchange: async (e) => { await api("PUT", "media/" + owner + "/" + m.id, { type: e.target.value }); rerender(); } },
+    h("select", { "aria-label": "Type du fichier", onchange: async (e) => { await api("PUT", "media/" + owner + "/" + m.id, { type: e.target.value }); rerender(); } },
       types.map((t) => h("option", { value: t, selected: t === m.type }, TYPE_LABELS[t]))),
     h("div", { class: "status" }, ocrStatus(m)));
 }
 
 function ocrStatus(m) {
+  if (m.kind === "pdf" && m.ocr_source === "pdf") return "PDF · " + (m.pages || "?") + " p. · texte lu";
   return { "en-attente": "Lecture du texte…", fait: "Texte lu", vide: "Pas de texte trouvé", erreur: "Lecture impossible" }[m.ocr_status] || "";
 }
 
 function openViewer(owner, m, fiche, rerender) {
-  const ta = h("textarea", { class: "big", "aria-label": "Texte lu dans l'image" }, m.ocr || "");
+  const ta = h("textarea", { class: "big", "aria-label": "Texte lu" }, m.ocr || "");
   ta.addEventListener("input", () => debounce("ocr-" + m.id, () => api("PUT", "media/" + owner + "/" + m.id, { ocr: ta.value }).then(() => toast("Texte enregistré"))));
   const close = () => { viewer.hidden = true; viewer.replaceChildren(); document.removeEventListener("keydown", onKey); if (rerender) rerender(); };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   document.addEventListener("keydown", onKey);
+  const pdf = m.kind === "pdf";
   const pageInput = fiche && fiche.kind === "livre" ? h("label", { class: "field" }, h("span", {}, "Page"),
     h("input", { value: m.page || "", oninput: (e) => debounce("p-" + m.id, () => api("PUT", "media/" + owner + "/" + m.id, { page: e.target.value })) })) : null;
   viewer.replaceChildren(
     h("div", { class: "imgbox", onclick: (e) => { if (e.target === e.currentTarget) close(); } }, h("img", { "data-img": m.id, alt: m.name || "" })),
     h("div", { class: "side" },
-      h("div", { class: "row between" }, h("span", { class: "label" }, TYPE_LABELS[m.type] || "Image"), h("button", { class: "btn", type: "button", onclick: close }, "Fermer")),
+      h("div", { class: "row between" }, h("span", { class: "label" }, (TYPE_LABELS[m.type] || "Fichier") + (pdf ? " · PDF" : "")), h("button", { class: "btn", type: "button", onclick: close }, "Fermer")),
+      pdf ? h("div", { class: "row" }, h("strong", {}, m.name || "document.pdf"), h("span", { class: "quiet small" }, (m.pages || "?") + (m.pages > 1 ? " pages" : " page"))) : null,
+      pdf ? h("button", { class: "btn primary", type: "button", onclick: () => openPdf(m) }, "Ouvrir le PDF") : null,
       pageInput,
-      h("div", { class: "label" }, "Texte lu dans l'image"),
+      h("div", { class: "label" }, pdf ? "Texte du PDF" : "Texte lu dans l'image"),
       m.ocr_status === "erreur" ? h("div", { class: "note" }, m.ocr_error || "Lecture impossible") : null,
       ta,
       h("div", { class: "row" },
-        h("button", { class: "btn primary", type: "button", onclick: () => copyText(ta.value) }, "Copier le texte"),
-        h("button", { class: "btn", type: "button", onclick: () => downloadOriginal(m) }, "Enregistrer l'original"),
-        h("button", { class: "btn ghost", type: "button", onclick: async () => { await api("POST", "media/" + owner + "/" + m.id + "/relire"); toast("Nouvelle lecture lancée"); close(); } }, "Relire")),
+        h("button", { class: pdf ? "btn" : "btn primary", type: "button", onclick: () => copyText(ta.value) }, "Copier le texte"),
+        h("button", { class: "btn", type: "button", onclick: () => downloadOriginal(m) }, pdf ? "Enregistrer le PDF" : "Enregistrer l'image"),
+        pdf && m.ocr_source === "pdf" ? null : h("button", { class: "btn ghost", type: "button", onclick: async () => { await api("POST", "media/" + owner + "/" + m.id + "/relire"); toast("Nouvelle lecture lancée"); close(); } }, "Relire")),
       h("button", { class: "btn danger", type: "button", onclick: async () => {
-        if (!confirm("Mettre cette image à la corbeille ? (dossier « corbeille » de tes données)")) return;
+        if (!confirm("Supprimer définitivement ce fichier de l'app ?")) return;
         await api("DELETE", "media/" + owner + "/" + m.id); close();
-      } }, "Mettre à la corbeille")));
+      } }, "Supprimer")));
   viewer.hidden = false;
 }
 
 let ficheTab = {};
+
+function mediaSections(f, rerender, upload, hint) {
+  const starred = f.media.filter((m) => m.star);
+  const sections = KINDS[f.kind].media.map((t) => {
+    const items = f.media.filter((m) => m.type === t);
+    if (!items.length) return null;
+    return h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "label" }, TYPE_LABELS[t] + " · " + items.length),
+      h("div", { class: "mgrid" }, items.map((m) => mediaCard(f, m, rerender))));
+  });
+  return [
+    starred.length ? h("div", { class: "selection stack", style: "gap:8px" }, h("div", { class: "label accent" }, "Ma sélection · " + starred.length),
+      h("div", { class: "mgrid" }, starred.map((m) => mediaCard(f, m, rerender)))) : null,
+    upload,
+    h("div", { class: "quiet small" }, hint),
+    sections];
+}
 
 async function viewFiche(id) {
   setTab("archive");
@@ -320,48 +452,40 @@ async function viewFiche(id) {
   catch (e) { app.replaceChildren(h("div", { class: "empty" }, "Fiche introuvable.")); return; }
   const rerender = () => { if (location.hash === "#/fiche/" + id && viewer.hidden) viewFiche(id); };
   const kind = f.kind;
+  const def = KINDS[kind];
   const save = (data) => api("PUT", "fiches/" + id, data).then(() => toast("Enregistré"));
   const title = h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
     oninput: (e) => debounce("title", () => save({ title: e.target.value })) });
-  const status = h("div", { class: "seg" }, STATUS[kind].map(([k, label]) =>
-    h("button", { type: "button", class: k === f.status ? "on" : "", onclick: async () => { await save({ status: k }); viewFiche(id); } }, label)));
-  const upload = (type) => dropZone(kind === "expo" ? "Glisse ici les photos de l'expo (vues, œuvres, cartels, livret)" : "Glisse ici les photos de pages",
-    (files) => uploadFiles(files, (file) => "fiches/" + id + "/media?name=" + encodeURIComponent(file.name) + "&type=" + type, rerender));
-  const people = kind === "expo"
-    ? (f.fields.artistes || "").split(/[,;\n]/).concat((f.fields.commissaires || "").split(/[,;\n]/))
-    : (f.fields.auteur || "").split(/[,;\n]/);
-  const chips = h("div", { class: "chips" }, people.map((p) => p.trim()).filter(Boolean).map((p) => h("a", { class: "chip", href: "#/personne/" + encodeURIComponent(p) }, p)));
+  const status = def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, label]) =>
+    h("button", { type: "button", class: k === f.status ? "on" : "", onclick: async () => {
+      const data = { status: k };
+      if (kind === "expo" && k === "vue" && !f.fields.visite) { data.fields = { visite: todayIso() }; }
+      await api("PUT", "fiches/" + id, data);
+      toast(data.fields ? "Date de visite : aujourd'hui (modifiable dans Informations)" : "Enregistré");
+      viewFiche(id);
+    } }, label))) : null;
+  const upload = (type, text) => dropZone(text, (files) => uploadFiles(files, (file) => "fiches/" + id + "/media?name=" + encodeURIComponent(file.name) + "&type=" + type, rerender));
+  let people = [];
+  if (kind === "expo") people = splitNames(f.fields.artistes).concat(splitNames(f.fields.commissaires));
+  if (kind === "livre") people = splitNames(f.fields.auteur);
+  const chips = people.length ? h("div", { class: "chips" }, people.map((p) => h("a", { class: "chip", href: "#/personne/" + encodeURIComponent(p) }, p))) : null;
 
   let body;
   if (kind === "expo") {
     const tab = ficheTab[id] || "medias";
     const tabs = h("div", { class: "seg" }, [["medias", "Médias · " + f.media.length], ["notes", "Notes de visite"]].map(([k, l]) =>
       h("button", { type: "button", class: k === tab ? "on" : "", onclick: () => { ficheTab[id] = k; viewFiche(id); } }, l)));
-    if (tab === "notes") {
-      body = [tabs, notesArea(f, "notes", "Impressions, idées, liens…")];
-    } else {
-      const starred = f.media.filter((m) => m.star);
-      const sections = MEDIA_TYPES.expo.map((t) => {
-        const items = f.media.filter((m) => m.type === t);
-        if (!items.length) return null;
-        return h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "label" }, TYPE_LABELS[t] + " · " + items.length),
-          h("div", { class: "mgrid" }, items.map((m) => mediaCard(f, m, rerender))));
-      });
-      body = [tabs,
-        starred.length ? h("div", { class: "selection stack", style: "gap:8px" }, h("div", { class: "label", style: "color:var(--accent)" }, "Ma sélection · " + starred.length),
-          h("div", { class: "mgrid" }, starred.map((m) => mediaCard(f, m, rerender)))) : null,
-        upload("autre"),
-        h("div", { class: "quiet small" }, "Chaque photo arrive dans « Autres » : choisis son type sous la vignette. L'étoile l'ajoute à ta sélection."),
-        sections];
-    }
-  } else {
+    body = tab === "notes" ? [tabs, notesArea(f, "notes", "Impressions, idées, liens…")]
+      : [tabs, mediaSections(f, rerender, upload("autre", "Ajoute les vues, œuvres, cartels, le livret ou le catalogue en PDF"),
+        "Chaque fichier arrive dans « Autres » (un PDF dans « Livret ») : choisis son type sous la vignette. L'étoile l'ajoute à ta sélection.")];
+  } else if (kind === "livre") {
     const tab = ficheTab[id] || "extraits";
     const pages = f.media.filter((m) => m.type !== "couverture").sort((a, b) => (parseInt(a.page, 10) || 1e9) - (parseInt(b.page, 10) || 1e9));
-    const tabs = h("div", { class: "seg" }, [["extraits", "Extraits · " + pages.length], ["critique", "Critique"], ["notes", "Notes de lecture"]].map(([k, l]) =>
+    const tabs = h("div", { class: "seg" }, [["extraits", "Extraits · " + pages.length], ["critique", "Critique"], ["notes", "Notes"]].map(([k, l]) =>
       h("button", { type: "button", class: k === tab ? "on" : "", onclick: () => { ficheTab[id] = k; viewFiche(id); } }, l)));
     if (tab === "critique") body = [tabs, notesArea(f, "critique", "Ton avis en quelques lignes…")];
     else if (tab === "notes") body = [tabs, notesArea(f, "notes", "Résumés, réflexions, liens avec d'autres lectures…")];
-    else body = [tabs, upload("page"),
+    else body = [tabs, upload("page", "Ajoute les photos des pages qui t'ont marquée"),
       pages.length ? pages.map((m) => h("div", { class: "card extrait" },
         h("button", { class: "thumb", type: "button", "aria-label": "Ouvrir la page", "data-media": m.id, onclick: () => openViewer(id, m, f, rerender) }),
         h("div", { class: "stack", style: "gap:8px;flex:1;min-width:0" },
@@ -369,26 +493,37 @@ async function viewFiche(id) {
           h("pre", {}, (m.ocr || "").slice(0, 600) + ((m.ocr || "").length > 600 ? "…" : "")),
           h("div", { class: "row" },
             h("button", { class: "btn ghost", type: "button", onclick: () => copyText(m.ocr || "") }, "Copier le texte"),
-            h("button", { class: "btn ghost", type: "button", onclick: () => downloadOriginal(m) }, "Enregistrer l'image"),
             h("button", { class: "btn ghost", type: "button", onclick: () => openViewer(id, m, f, rerender) }, "Ouvrir"))))) :
-        h("div", { class: "empty card" }, "Ajoute les photos des pages qui t'ont marquée.")];
+        h("div", { class: "empty card" }, "Pas encore d'extrait.")];
+  } else if (kind === "musique") {
+    const morceaux = h("textarea", { class: "big", style: "min-height:160px", placeholder: "Un titre par ligne", "aria-label": "Morceaux favoris" }, f.fields.morceaux || "");
+    morceaux.addEventListener("input", () => debounce("morceaux" + id, () => save({ fields: { morceaux: morceaux.value } })));
+    body = [h("div", { class: "label" }, "Morceaux favoris"), morceaux,
+      h("div", { class: "label" }, "Notes"), notesArea(f, "notes", "Concerts, souvenirs, liens…"),
+      mediaSections(f, rerender, upload("autre", "Ajoute des photos ou des pochettes"), "Choisis le type sous la vignette.")];
+  } else {
+    body = [h("div", { class: "label" }, "Notes"), notesArea(f, "notes", "Ce que tu en retiens…"),
+      mediaSections(f, rerender, upload("autre", "Ajoute une affiche, des captures ou un PDF"), "Choisis le type sous la vignette.")];
   }
 
-  const fieldsDefs = kind === "expo" ? EXPO_FIELDS : LIVRE_FIELDS;
+  const fieldsDefs = kind === "expo" ? (f.status === "vue" ? FIELDS.expoVue : FIELDS.expoAvoir) : FIELDS[kind];
+  const firstKey = fieldsDefs[0][0];
   app.replaceChildren(h("div", { class: "stack" },
-    h("a", { href: kind === "expo" ? "#/expos" : "#/livres" }, kind === "expo" ? "‹ Expositions" : "‹ Bibliothèque"),
+    backLink(kind === "film" ? "#/liste/film" : listHref(kind), def.many),
     h("div", { class: "stack", style: "gap:8px" }, title,
-      h("div", { class: "row" }, status, kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : null,
-        h("span", { class: "quiet small", style: "font-family:ui-monospace,Menlo,monospace" }, f.label))),
+      h("div", { class: "row" }, status,
+        kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : null,
+        kind === "expo" && f.status === "vue" && f.fields.visite ? h("span", { class: "year" }, f.fields.visite.slice(0, 4)) : null,
+        h("span", { class: "quiet small mono" }, f.label))),
     chips,
-    h("details", { class: "card", open: !f.fields[kind === "expo" ? "ville" : "auteur"] },
-      h("summary", { style: "cursor:pointer;font-weight:600" }, "Informations"),
+    h("details", { class: "card", open: !f.fields[firstKey] },
+      h("summary", {}, "Informations"),
       h("div", { class: "fields", style: "margin-top:12px" }, fieldsDefs.map((d) => fieldInput(f, d)))),
     body,
     h("div", { style: "margin-top:24px" }, h("button", { class: "btn danger", type: "button", onclick: async () => {
-      if (!confirm("Mettre toute cette fiche à la corbeille ?")) return;
-      await api("DELETE", "fiches/" + id); location.hash = kind === "expo" ? "#/expos" : "#/livres";
-    } }, "Mettre la fiche à la corbeille"))));
+      if (!confirm("Supprimer définitivement cette fiche et tous ses fichiers ?")) return;
+      await api("DELETE", "fiches/" + id); location.hash = kind === "film" ? "#/liste/film" : listHref(kind);
+    } }, "Supprimer la fiche"))));
   pollIfPending(f.media, rerender);
 }
 
@@ -398,6 +533,8 @@ function notesArea(f, key, placeholder) {
   return ta;
 }
 
+// ---------- à ranger ----------
+
 async function viewInbox() {
   setTab("capture");
   const [items, fiches] = await Promise.all([api("GET", "inbox"), api("GET", "fiches")]);
@@ -406,21 +543,25 @@ async function viewInbox() {
   const row = (m) => {
     const pick = h("select", { "aria-label": "Fiche de destination" },
       h("option", { value: "" }, "Choisir une fiche…"),
-      h("optgroup", { label: "Expositions" }, sorted.filter((f) => f.kind === "expo").map((f) => h("option", { value: f.id }, f.title))),
-      h("optgroup", { label: "Bibliothèque" }, sorted.filter((f) => f.kind === "livre").map((f) => h("option", { value: f.id }, f.title))));
-    const type = h("select", { "aria-label": "Type de l'image" });
+      Object.keys(KINDS).map((k) => {
+        const list = sorted.filter((f) => f.kind === k);
+        return list.length ? h("optgroup", { label: KINDS[k].many }, list.map((f) => h("option", { value: f.id }, f.title))) : null;
+      }));
+    const type = h("select", { "aria-label": "Type du fichier" });
     const fillTypes = () => {
       const f = fiches.find((x) => x.id === pick.value);
-      const types = f ? MEDIA_TYPES[f.kind] : ["vue", "oeuvre", "cartel", "texte-salle", "livret", "page", "couverture", "autre"];
+      const types = f ? KINDS[f.kind].media : ["autre"];
       type.replaceChildren(...types.map((t) => h("option", { value: t }, TYPE_LABELS[t])));
       if (f && f.kind === "livre") type.value = "page";
+      if (f && f.kind === "expo" && m.kind === "pdf") type.value = "livret";
     };
     pick.addEventListener("change", fillTypes); fillTypes();
     return h("div", { class: "card row", style: "align-items:flex-start;gap:14px" },
-      h("button", { class: "thumb", type: "button", "aria-label": "Ouvrir l'image", style: "width:96px;border:0;padding:0", "data-media": m.id, onclick: () => openViewer("inbox", m, null, rerender) }),
-      h("div", { class: "stack", style: "gap:8px;flex:1;min-width:220px" },
+      h("button", { class: "thumb" + (m.kind === "pdf" ? " pdf" : ""), type: "button", "aria-label": "Ouvrir", style: "width:96px;border:0;padding:0", "data-media": m.id,
+        onclick: () => openViewer("inbox", m, null, rerender) }, m.kind === "pdf" ? h("span", { class: "pdf-tag" }, "PDF") : null),
+      h("div", { class: "stack", style: "gap:8px;flex:1;min-width:200px" },
         h("div", { class: "quiet small" }, (m.name || "") + " · " + ocrStatus(m)),
-        h("div", { class: "small", style: "font-family:var(--serif);white-space:pre-wrap;max-height:4.8em;overflow:hidden" }, (m.ocr || "").slice(0, 240)),
+        h("div", { class: "small serif clip" }, (m.ocr || "").slice(0, 240)),
         h("div", { class: "row" }, pick, type,
           h("button", { class: "btn primary", type: "button", onclick: async () => {
             if (!pick.value) { toast("Choisis d'abord une fiche"); return; }
@@ -429,20 +570,30 @@ async function viewInbox() {
           } }, "Ranger"))));
   };
   app.replaceChildren(h("div", { class: "stack" },
-    h("div", {}, h("h1", {}, "À ranger"), h("div", { class: "quiet" }, "Dépose tes photos sans réfléchir, range-les ensuite.")),
-    dropZone("Glisse ici des photos (pages, cartels, vues…)", (files) => uploadFiles(files, (file) => "inbox?name=" + encodeURIComponent(file.name), () => { rerender(); refreshInboxCount(); })),
-    fiches.length ? null : h("div", { class: "note" }, "Crée d'abord une fiche (exposition ou ouvrage) dans l'Archive pour pouvoir y ranger tes photos."),
+    h("div", {}, h("h1", {}, "À ranger"), h("div", { class: "quiet" }, "Capture sans réfléchir, range ensuite.")),
+    dropZone("Photos de cartels, de pages, livrets en PDF…", (files) => uploadFiles(files, (file) => "inbox?name=" + encodeURIComponent(file.name), () => { rerender(); refreshInboxCount(); })),
+    h("div", { class: "quiet small" }, "« Prendre une photo » l'enregistre seulement dans l'app, pas dans ta photothèque."),
+    fiches.length ? null : h("div", { class: "note" }, "Crée d'abord une fiche (une expo, un livre…) pour pouvoir y ranger tes fichiers."),
     items.length ? items.map(row) : h("div", { class: "empty" }, "Tout est rangé.")));
   pollIfPending(items, rerender);
 }
 
+// ---------- personnes ----------
+
+let peopleCat = "";
 async function viewPeople() {
   setTab("archive");
   const people = await api("GET", "personnes");
-  app.replaceChildren(h("div", { class: "stack" }, h("a", { href: "#/" }, "‹ Archive"), h("h1", {}, "Personnes"),
-    h("div", { class: "quiet small" }, "Les noms viennent des champs Artistes, Commissaires et Auteur de tes fiches."),
-    people.length ? h("div", { class: "list" }, people.map((p) => h("a", { class: "item", href: "#/personne/" + encodeURIComponent(p.name) },
-      h("div", { class: "grow" }, h("div", { class: "t" }, p.name)), h("span", { class: "badge" }, p.fiches.length + " fiche" + (p.fiches.length > 1 ? "s" : "")))))
+  const catName = Object.fromEntries(PEOPLE_CATS);
+  const shown = people.filter((p) => !peopleCat || p.cats.includes(peopleCat));
+  app.replaceChildren(h("div", { class: "stack" }, backLink("#/", "Archive"), h("h1", {}, "Personnes"),
+    h("div", { class: "seg wrap" }, [["", "Toutes"]].concat(PEOPLE_CATS).map(([k, l]) =>
+      h("button", { type: "button", class: k === peopleCat ? "on" : "", onclick: () => { peopleCat = k; viewPeople(); } },
+        l + " · " + people.filter((p) => !k || p.cats.includes(k)).length))),
+    h("div", { class: "quiet small" }, "Les noms viennent de tes fiches : artistes et commissaires des expos, auteurs des livres, artistes de Musique."),
+    shown.length ? h("div", { class: "list" }, shown.map((p) => h("a", { class: "item", href: "#/personne/" + encodeURIComponent(p.name) },
+      h("div", { class: "grow" }, h("div", { class: "t" }, p.name), h("div", { class: "quiet small" }, p.cats.map((c) => catName[c]).join(" · "))),
+      h("span", { class: "badge" }, p.fiches.length + " fiche" + (p.fiches.length > 1 ? "s" : "")))))
       : h("div", { class: "empty card" }, "Personne pour l'instant.")));
 }
 
@@ -450,17 +601,98 @@ async function viewPerson(name) {
   setTab("archive");
   const people = await api("GET", "personnes");
   const p = people.find((x) => x.name.toLowerCase() === name.toLowerCase());
-  const roles = { artiste: "Vu·e en exposition", commissaire: "Commissariat", auteur: "Livres" };
+  const roles = { artiste: "Vu·e en exposition", commissaire: "Commissariat", auteur: "Livres", musicien: "Musique" };
   const groups = {};
   (p ? p.fiches : []).forEach((f) => (groups[f.role] = groups[f.role] || []).push(f));
-  app.replaceChildren(h("div", { class: "stack" }, h("a", { href: "#/personnes" }, "‹ Personnes"), h("h1", {}, name),
+  app.replaceChildren(h("div", { class: "stack" }, backLink("#/personnes", "Personnes"), h("h1", {}, name),
     Object.keys(groups).length ? Object.entries(groups).map(([role, list]) => h("div", {}, h("div", { class: "label" }, roles[role] + " · " + list.length),
       h("div", { class: "list" }, list.map((f) => h("a", { class: "item", href: "#/fiche/" + f.id },
-        h("div", { class: "grow t" }, f.title), h("span", { class: "badge" }, statusLabel(f.kind, f.status)))))))
+        h("div", { class: "grow t" }, f.title), statusLabel(f.kind, f.status) ? h("span", { class: "badge" }, statusLabel(f.kind, f.status)) : null)))))
       : h("div", { class: "empty card" }, "Aucune fiche ne mentionne ce nom.")));
 }
 
+// ---------- réglages ----------
+
+const THEMES = [["beige", "Beige et bleu"], ["blanc", "Blanc et noir"], ["sombre", "Sombre"]];
+const ACCENTS = [["bleu", "Bleu"], ["vert", "Vert"], ["terracotta", "Terracotta"], ["violet", "Violet"]];
+const FONTS = [["systeme", "Système de l'iPhone"], ["garamond", "EB Garamond"], ["inter", "Inter"], ["mono", "IBM Plex Mono"]];
+const SIZES = [["petite", "Petite"], ["normale", "Normale"], ["grande", "Grande"]];
+
+function applyPrefs() {
+  const root = document.documentElement;
+  root.dataset.theme = getPref("theme");
+  root.dataset.accent = getPref("accent");
+  root.dataset.font = getPref("font");
+  root.dataset.size = getPref("size");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim() || "#F6F5F1");
+}
+
+function choice(label, key, options, after) {
+  const cur = getPref(key);
+  return h("div", { class: "stack", style: "gap:6px" }, h("div", { class: "label" }, label),
+    h("div", { class: "seg wrap" }, options.map(([k, l]) => h("button", { type: "button", class: k === cur ? "on" : "",
+      onclick: () => { setPref(key, k); applyPrefs(); if (after) after(); viewSettings(); } }, l))));
+}
+
+async function viewSettings() {
+  setTab("");
+  const [etat, fiches] = await Promise.all([api("GET", "etat"), api("GET", "fiches")]);
+  let est = null;
+  try { est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) { /* ignoré */ }
+  const mo = (n) => (n / 1048576).toLocaleString("fr-FR", { maximumFractionDigits: 0 }) + " Mo";
+  const bar = h("div", { class: "progress", hidden: true }, h("div", {}));
+  const last = getPref("lastBackup");
+  const restoreInput = h("input", { type: "file", accept: ".zip,application/zip", hidden: true, onchange: async () => {
+    const file = restoreInput.files[0]; restoreInput.value = "";
+    if (!file) return;
+    try { const r = await restoreBackup(file); toast(r.added + " fiche(s) ajoutée(s), " + r.updated + " mise(s) à jour"); await resumePendingOcr(); }
+    catch (e) { toast(e.message); }
+  } });
+  app.replaceChildren(h("div", { class: "stack" },
+    h("h1", {}, "Réglages"),
+    h("div", { class: "card stack", style: "gap:14px" },
+      h("div", { class: "t" }, "Apparence"),
+      choice("Thème", "theme", THEMES), choice("Couleur de surlignage", "accent", ACCENTS),
+      choice("Police", "font", FONTS), choice("Taille du texte", "size", SIZES),
+      h("div", { class: "quiet small" }, "Les polices sont livrées avec l'app : rien n'est chargé depuis internet.")),
+    h("div", { class: "card stack", style: "gap:14px" },
+      h("div", { class: "t" }, "Qualité des photos"),
+      choice("Pour les prochaines photos importées", "quality", [["allegee", "Allégée"], ["originale", "Originale"]]),
+      h("div", { class: "quiet small" }, getPref("quality") === "allegee"
+        ? "L'app garde une seule version, 3 à 4 fois plus légère, bien lisible pour un cartel ou une page."
+        : "L'app garde l'original en plus de la version allégée, pour zoomer sur une œuvre. Ça prend plus de place.")),
+    h("div", { class: "card stack", style: "gap:10px" },
+      h("div", { class: "t" }, "Sauvegarder toute l'archive"),
+      h("div", { class: "quiet small" }, last ? "Dernière sauvegarde : " + fmtDate(last) + "." : "Aucune sauvegarde pour l'instant."),
+      h("div", { class: "quiet small" }, "Crée un fichier .zip daté avec toutes tes fiches, les textes lus, les photos et les PDF. Range-le sur ton Mac, un disque dur ou iCloud Drive (« Enregistrer dans Fichiers »)."),
+      bar,
+      h("button", { class: "btn primary", type: "button", onclick: async (e) => {
+        const btn = e.currentTarget; btn.disabled = true; bar.hidden = false;
+        try {
+          const zip = await buildBackup((p) => { bar.firstChild.style.width = Math.round(p * 100) + "%"; });
+          const name = "archive-vivante-" + todayIso() + ".zip";
+          await shareOrDownload(new File([zip], name, { type: "application/zip" }));
+          setPref("lastBackup", new Date().toISOString());
+          viewSettings();
+        } catch (err) { toast(err.message); }
+        finally { btn.disabled = false; bar.hidden = true; }
+      } }, "Créer la sauvegarde")),
+    h("div", { class: "card stack", style: "gap:10px" },
+      h("div", { class: "t" }, "Restaurer une sauvegarde"),
+      h("div", { class: "quiet small" }, "Ajoute les fiches absentes et met à jour celles qui ont été modifiées plus récemment dans la sauvegarde. Rien n'est supprimé."),
+      h("button", { class: "btn", type: "button", onclick: () => restoreInput.click() }, "Choisir un fichier .zip"), restoreInput),
+    h("div", { class: "card stack", style: "gap:6px" },
+      h("div", { class: "t" }, "Stockage"),
+      h("div", { class: "quiet small" }, "Tes fiches et tes fichiers sont enregistrés sur cet appareil uniquement. Rien n'est envoyé sur internet."),
+      est ? h("div", { class: "quiet small" }, "Espace utilisé : " + mo(est.usage || 0) + (est.quota ? " sur " + mo(est.quota) + " disponibles pour l'app" : "")) : null,
+      h("div", { class: "quiet small" }, etat.persisted ? "Stockage permanent accordé par iOS." : "Stockage permanent pas encore accordé : ouvre l'app depuis l'écran d'accueil et fais des sauvegardes régulières."),
+      h("div", { class: "quiet small" }, fiches.length + " fiches · version " + APP_VERSION))));
+}
+
 // ---------- navigation ----------
+
+const APP_VERSION = "2";
 
 async function route() {
   clearTimeout(pollTimer);
@@ -469,6 +701,9 @@ async function route() {
   try {
     if (page === "expos") await viewList("expo");
     else if (page === "livres") await viewList("livre");
+    else if (page === "liste" && arg) await viewList(arg);
+    else if (page === "bibliotheque") await viewBiblio();
+    else if (page === "letterboxd") await viewLetterboxd();
     else if (page === "fiche" && arg) await viewFiche(arg);
     else if (page === "a-ranger") await viewInbox();
     else if (page === "personnes") await viewPeople();
@@ -481,51 +716,22 @@ async function route() {
   refreshInboxCount();
 }
 
-async function viewSettings() {
-  setTab("");
-  const etat = await api("GET", "etat");
-  let est = null;
-  try { est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) { /* ignoré */ }
-  const mo = (n) => (n / 1048576).toLocaleString("fr-FR", { maximumFractionDigits: 0 }) + " Mo";
-  const bar = h("div", { class: "progress", hidden: true }, h("div", {}));
-  const restoreInput = h("input", { type: "file", accept: ".zip,application/zip", hidden: true, onchange: async () => {
-    const file = restoreInput.files[0]; restoreInput.value = "";
-    if (!file) return;
-    try { const n = await restoreBackup(file); toast(n + " fiche(s) restaurée(s)"); await resumePendingOcr(); }
-    catch (e) { toast(e.message); }
-  } });
-  app.replaceChildren(h("div", { class: "stack" },
-    h("h1", {}, "Sauvegarde"),
-    h("div", { class: "card stack", style: "gap:8px" },
-      h("div", {}, "Tes fiches et tes photos sont enregistrées dans cette app, sur cet appareil uniquement. Rien n'est envoyé sur internet."),
-      est ? h("div", { class: "quiet small" }, "Espace utilisé : " + mo(est.usage || 0) + (est.quota ? " sur " + mo(est.quota) + " disponibles pour l'app" : "")) : null,
-      h("div", { class: "quiet small" }, etat.persisted ? "Stockage permanent accordé par iOS." : "Stockage permanent pas encore accordé par iOS : ajoute l'app à l'écran d'accueil et fais des sauvegardes régulières.")),
-    h("div", { class: "card stack", style: "gap:10px" },
-      h("div", { class: "t" }, "Sauvegarder toute l'archive"),
-      h("div", { class: "quiet small" }, "Crée un fichier .zip avec toutes tes fiches, les textes lus et les photos originales. Sur iPhone, choisis « Enregistrer dans Fichiers » (iCloud Drive ou l'iPhone)."),
-      bar,
-      h("button", { class: "btn primary", type: "button", onclick: async (e) => {
-        const btn = e.currentTarget; btn.disabled = true; bar.hidden = false;
-        try {
-          const zip = await buildBackup((p) => { bar.firstChild.style.width = Math.round(p * 100) + "%"; });
-          const name = "archive-vivante-" + new Date().toISOString().slice(0, 10) + ".zip";
-          const file = new File([zip], name, { type: "application/zip" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file] }); } catch (err) { if (err.name !== "AbortError") throw err; }
-          } else {
-            const a = h("a", { href: URL.createObjectURL(file), download: name }); document.body.append(a); a.click(); a.remove();
-          }
-        } catch (err) { toast(err.message); }
-        finally { btn.disabled = false; bar.hidden = true; }
-      } }, "Créer la sauvegarde")),
-    h("div", { class: "card stack", style: "gap:10px" },
-      h("div", { class: "t" }, "Restaurer une sauvegarde"),
-      h("div", { class: "quiet small" }, "Ajoute les fiches d'un fichier de sauvegarde. Les fiches déjà présentes ne sont pas dupliquées."),
-      h("button", { class: "btn", type: "button", onclick: () => restoreInput.click() }, "Choisir un fichier .zip"), restoreInput)));
+function watchForUpdates() {
+  if (!("serviceWorker" in navigator)) return;
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then((reg) => { reg.update().catch(() => {}); }).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController) return;
+    const bar = document.getElementById("update");
+    bar.replaceChildren(h("span", {}, "Nouvelle version de l'app disponible."),
+      h("button", { class: "btn primary", type: "button", onclick: () => location.reload() }, "Recharger"));
+    bar.hidden = false;
+  });
 }
 
+applyPrefs();
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); route(); });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+watchForUpdates();
 requestPersistence();
 resumePendingOcr();
 route();

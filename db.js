@@ -1,10 +1,10 @@
 "use strict";
 // Archive vivante (iPhone) : stockage local et traitements.
 // Tout reste dans le navigateur de l'appareil (IndexedDB). Aucune requête réseau
-// n'emporte tes données : la lecture du texte (Tesseract) tourne sur le téléphone.
+// n'emporte tes données : la lecture du texte (Tesseract) et des PDF (pdf.js) tourne sur le téléphone.
 
 const DB_NAME = "archive-vivante";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 let dbPromise;
 
 function openDB() {
@@ -16,6 +16,7 @@ function openDB() {
         if (!db.objectStoreNames.contains("fiches")) db.createObjectStore("fiches", { keyPath: "id" });
         if (!db.objectStoreNames.contains("inbox")) db.createObjectStore("inbox", { keyPath: "id" });
         if (!db.objectStoreNames.contains("blobs")) db.createObjectStore("blobs");
+        if (!db.objectStoreNames.contains("letterboxd")) db.createObjectStore("letterboxd", { keyPath: "key" });
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -41,17 +42,59 @@ const getAll = (store) => tx([store], "readonly", (t) => reqP(t.objectStore(stor
 const getOne = (store, key) => tx([store], "readonly", (t) => reqP(t.objectStore(store).get(key)));
 const putOne = (store, value, key) => tx([store], "readwrite", (t) => { t.objectStore(store).put(value, key); });
 const delOne = (store, key) => tx([store], "readwrite", (t) => { t.objectStore(store).delete(key); });
+const clearStore = (store) => tx([store], "readwrite", (t) => { t.objectStore(store).clear(); });
 
 function newId() {
   const a = new Uint8Array(6); crypto.getRandomValues(a);
   return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 const nowIso = () => new Date().toISOString().slice(0, 19);
+const todayIso = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
-// ---------- photos ----------
+// ---------- les rubriques ----------
+// statuses : [clé, libellé sur la fiche, libellé dans la liste]
+
+const KINDS = {
+  expo: { one: "Exposition", many: "Expositions", newLabel: "Nouvelle expo", placeholder: "Titre de l'exposition",
+    statuses: [["a-voir", "À voir", "À voir"], ["vue", "Vue", "Vues"]],
+    media: ["vue", "oeuvre", "cartel", "texte-salle", "livret", "catalogue", "autre"] },
+  livre: { one: "Livre", many: "Livres", newLabel: "Nouveau livre", placeholder: "Titre du livre",
+    statuses: [["a-lire", "À lire", "À lire"], ["en-cours", "En cours", "En cours"], ["lu", "Lu", "Lus"]],
+    media: ["page", "couverture", "autre"] },
+  podcast: { one: "Podcast", many: "Podcasts", newLabel: "Nouveau podcast", placeholder: "Titre de l'épisode ou de l'émission",
+    statuses: [["a-ecouter", "À écouter", "À écouter"], ["en-cours", "En cours", "En cours"], ["ecoute", "Écouté", "Écoutés"]],
+    media: ["couverture", "capture", "autre"] },
+  film: { one: "Film", many: "Films", newLabel: "Nouveau film", placeholder: "Titre du film",
+    statuses: [["a-voir", "À voir", "À voir"], ["vu", "Vu", "Vus"]],
+    media: ["affiche", "capture", "autre"] },
+  serie: { one: "Série", many: "Séries", newLabel: "Nouvelle série", placeholder: "Titre de la série",
+    statuses: [["a-voir", "À voir", "À voir"], ["en-cours", "En cours", "En cours"], ["vu", "Vue", "Vues"]],
+    media: ["affiche", "capture", "autre"] },
+  doc: { one: "Documentaire", many: "Documentaires", newLabel: "Nouveau documentaire", placeholder: "Titre du documentaire",
+    statuses: [["a-voir", "À voir", "À voir"], ["vu", "Vu", "Vus"]],
+    media: ["affiche", "capture", "autre"] },
+  musique: { one: "Artiste", many: "Musique", newLabel: "Nouvel artiste", placeholder: "Prénom et nom de l'artiste",
+    statuses: [], media: ["photo", "pochette", "autre"] },
+};
+const BIBLIO_KINDS = ["livre", "podcast", "film", "serie", "doc", "musique"];
+
+// ---------- préférences (sur cet appareil) ----------
+
+const PREF_DEFAULTS = { theme: "beige", accent: "bleu", font: "systeme", size: "normale", quality: "allegee", lastBackup: "" };
+function getPref(k) { try { return localStorage.getItem("av-" + k) || PREF_DEFAULTS[k]; } catch (e) { return PREF_DEFAULTS[k]; } }
+function setPref(k, v) { try { localStorage.setItem("av-" + k, v); } catch (e) { /* ignoré */ } }
+
+// ---------- photos et PDF ----------
+
+const isPdf = (file) => file.type === "application/pdf" || /\.pdf$/i.test(file.name || "");
+const isImage = (file) => (file.type || "").startsWith("image/") || /\.(heic|heif|jpe?g|png|tiff?|webp|gif)$/i.test(file.name || "");
+
+async function canvasToJpeg(c, q) {
+  return new Promise((res) => c.toBlob((b) => res(b), "image/jpeg", q || 0.8));
+}
 
 async function makeDisplayCopy(file) {
-  // Copie légère (2000 px max) pour l'affichage et la lecture du texte. L'original est gardé tel quel.
+  // Version allégée (2000 px max, JPEG) pour l'affichage et la lecture du texte.
   try {
     const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
     const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
@@ -59,34 +102,100 @@ async function makeDisplayCopy(file) {
     c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
     c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
     bmp.close && bmp.close();
-    return await new Promise((res) => c.toBlob((b) => res(b || file), "image/jpeg", 0.8));
+    return (await canvasToJpeg(c, 0.8)) || file;
   } catch (e) {
-    return file; // format non décodable ici : on affiche l'original
+    return file; // format non décodable ici : on garde le fichier tel quel
   }
 }
 
-async function storePhoto(file) {
+let pdfjsPromise;
+function loadPdfjs() {
+  if (!pdfjsPromise) {
+    const base = new URL("./vendor/pdfjs/", location.href).href;
+    pdfjsPromise = import(base + "pdf.min.mjs").then((lib) => {
+      lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.mjs";
+      return { lib, base };
+    });
+  }
+  return pdfjsPromise;
+}
+
+// Lit un PDF sur l'appareil : image de la première page + texte de toutes les pages.
+async function readPdf(file) {
+  const { lib, base } = await loadPdfjs();
+  const data = new Uint8Array(await file.arrayBuffer());
+  const task = lib.getDocument({ data, standardFontDataUrl: base + "standard_fonts/", cMapUrl: base + "cmaps/",
+    cMapPacked: true, wasmUrl: base + "wasm/", isEvalSupported: false });
+  const doc = await task.promise;
+  try {
+    const page = await doc.getPage(1);
+    const v1 = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: Math.min(3, 1600 / Math.max(v1.width, v1.height)) });
+    const c = document.createElement("canvas");
+    c.width = Math.round(viewport.width); c.height = Math.round(viewport.height);
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvas: c, canvasContext: ctx, viewport }).promise;
+    const thumbBlob = await canvasToJpeg(c, 0.82);
+    const texts = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const p = await doc.getPage(i);
+      const tc = await p.getTextContent();
+      const t = tc.items.map((it) => (it.str || "") + (it.hasEOL ? "\n" : "")).join("").replace(/[ \t]+\n/g, "\n").trim();
+      if (t) texts.push(t);
+    }
+    return { thumb: thumbBlob, text: texts.join("\n\n"), pages: doc.numPages };
+  } finally {
+    task.destroy();
+  }
+}
+
+// Range un fichier dans la base. Photo : version allégée seule, ou original + allégée selon le réglage.
+async function storeFile(file) {
   const id = newId();
+  const base = { id, name: (file.name || "fichier").slice(0, 200), size: file.size, type: "autre",
+    ocr: "", ocr_status: "en-attente", star: false, page: "", added: nowIso() };
+  if (isPdf(file)) {
+    await putOne("blobs", file, id + ":o");
+    const m = Object.assign(base, { kind: "pdf", mime: "application/pdf" });
+    try {
+      const r = await readPdf(file);
+      if (r.thumb) await putOne("blobs", r.thumb, id + ":d");
+      m.pages = r.pages;
+      if (r.text) { m.ocr = r.text; m.ocr_status = "fait"; m.ocr_source = "pdf"; }
+      // PDF sans texte (scan) : on lit l'image de la première page.
+    } catch (e) {
+      m.ocr_status = "erreur"; m.ocr_error = "PDF illisible ici : " + ((e && e.message) || e);
+    }
+    return m;
+  }
   const display = await makeDisplayCopy(file);
-  await putOne("blobs", file, id + ":o");
-  await putOne("blobs", display, id + ":d");
-  return {
-    id, name: (file.name || "photo.jpg").slice(0, 200), mime: file.type || "image/jpeg",
-    size: file.size, type: "autre", ocr: "", ocr_status: "en-attente", star: false, page: "", added: nowIso(),
-  };
+  const keepOriginal = getPref("quality") === "originale" || display === file;
+  if (keepOriginal) await putOne("blobs", file, id + ":o");
+  if (display !== file) await putOne("blobs", display, id + ":d");
+  const m = Object.assign(base, { kind: "image", mime: keepOriginal ? (file.type || "image/jpeg") : "image/jpeg",
+    hasOriginal: keepOriginal });
+  if (!keepOriginal) { m.name = m.name.replace(/\.[a-z0-9]{1,5}$/i, "") + ".jpg"; m.size = display.size; }
+  return m;
 }
 
 const urlCache = new Map();
+async function getBlob(mediaId, variant) {
+  if (variant === "original") return (await getOne("blobs", mediaId + ":o")) || getOne("blobs", mediaId + ":d");
+  const d = await getOne("blobs", mediaId + ":d");
+  if (d) return d;
+  const o = await getOne("blobs", mediaId + ":o");
+  return o && o.type !== "application/pdf" ? o : null;
+}
 async function blobUrl(mediaId, variant) {
   const key = mediaId + ":" + (variant === "original" ? "o" : "d");
   if (urlCache.has(key)) return urlCache.get(key);
-  const blob = await getOne("blobs", key);
+  const blob = await getBlob(mediaId, variant);
   if (!blob) return null;
   const url = URL.createObjectURL(blob);
   urlCache.set(key, url);
   return url;
 }
-const getBlob = (mediaId, variant) => getOne("blobs", mediaId + ":" + (variant === "original" ? "o" : "d"));
 
 async function removeBlobs(mediaId) {
   for (const v of ["o", "d"]) {
@@ -96,7 +205,7 @@ async function removeBlobs(mediaId) {
   }
 }
 
-// ---------- lecture du texte, une image à la fois ----------
+// ---------- lecture du texte des images, une à la fois ----------
 
 const ocrState = { worker: null, starting: null, queue: [], busy: false, error: null, progress: 0 };
 
@@ -130,10 +239,12 @@ async function runQueue() {
       let text = null, err = null;
       try {
         const blob = await getBlob(job.mediaId, "display");
-        if (!blob) continue;
-        const w = await ocrWorker();
-        const res = await w.recognize(blob);
-        text = (res.data.text || "").trim();
+        if (!blob) { err = "image introuvable"; }
+        else {
+          const w = await ocrWorker();
+          const res = await w.recognize(blob);
+          text = (res.data.text || "").trim();
+        }
       } catch (e) {
         err = String((e && e.message) || e);
         ocrState.error = err;
@@ -166,44 +277,56 @@ async function resumePendingOcr() {
 
 function splitNames(v) { return (v || "").split(/[,;\n]/).map((s) => s.trim()).filter(Boolean); }
 function slugPart(t) { return (t || "").replace(/[^\p{L}\p{N}\- ]/gu, "").trim().replace(/\s+/g, "-"); }
+function expoYear(f) { const fld = f.fields || {}; return ((f.status === "vue" ? fld.visite : fld.fin || fld.debut) || "").slice(0, 4); }
 function ficheLabel(f) {
   const fld = f.fields || {};
   let parts;
   if (f.kind === "livre") {
     const first = splitNames(fld.auteur)[0] || "";
     parts = [slugPart(first.split(" ").pop()).toUpperCase(), slugPart(f.title), slugPart(fld.annee)];
+  } else if (f.kind === "expo") {
+    parts = [slugPart(f.title), slugPart(fld.ville), slugPart(expoYear(f))];
+  } else if (f.kind === "musique") {
+    parts = [slugPart(f.title)];
   } else {
-    parts = [slugPart(f.title), slugPart(fld.ville), slugPart((fld.fin || "").slice(0, 4))];
+    parts = [slugPart(f.title), slugPart(fld.annee || (fld.date_vu || fld.date || "").slice(0, 4))];
   }
   return parts.filter(Boolean).join("_");
 }
+
+const PEOPLE_CATS = [["artiste", "Artistes"], ["commissaire", "Commissaires"], ["auteur", "Auteurs"], ["musicien", "Artistes musicaux"]];
 
 function peopleIndex(fiches) {
   const idx = {};
   for (const f of fiches) {
     const fld = f.fields || {};
-    const roles = f.kind === "livre"
-      ? splitNames(fld.auteur).map((n) => [n, "auteur"])
-      : splitNames(fld.artistes).map((n) => [n, "artiste"]).concat(splitNames(fld.commissaires).map((n) => [n, "commissaire"]));
+    let roles = [];
+    if (f.kind === "livre") roles = splitNames(fld.auteur).map((n) => [n, "auteur"]);
+    else if (f.kind === "expo") roles = splitNames(fld.artistes).map((n) => [n, "artiste"]).concat(splitNames(fld.commissaires).map((n) => [n, "commissaire"]));
+    else if (f.kind === "musique" && f.title.trim()) roles = [[f.title.trim(), "musicien"]];
     for (const [name, role] of roles) {
-      const p = idx[name.toLowerCase()] = idx[name.toLowerCase()] || { name, fiches: [] };
+      const p = idx[name.toLowerCase()] = idx[name.toLowerCase()] || { name, cats: [], fiches: [] };
+      if (!p.cats.includes(role)) p.cats.push(role);
       p.fiches.push({ id: f.id, title: f.title, kind: f.kind, status: f.status, role });
     }
   }
   return Object.values(idx).sort((a, b) => a.name.localeCompare(b.name, "fr"));
 }
 
+// Recherche sans tenir compte des majuscules ni des accents.
+function fold(t) { return (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
 function summary(f) {
   const media = f.media || [];
-  const cover = media.find((m) => m.type === "couverture" || m.type === "vue") || media[0];
+  const cover = media.find((m) => ["couverture", "affiche", "pochette", "photo", "vue"].includes(m.type)) || media[0];
+  let search = [f.title, Object.values(f.fields || {}).join(" "), f.notes, f.critique, media.map((m) => m.ocr || "").join(" ")]
+    .join(" ");
+  search = fold(search);
   return { id: f.id, kind: f.kind, title: f.title, status: f.status, fields: f.fields || {}, count: media.length,
-    label: ficheLabel(f), cover: cover ? cover.id : null, updated: f.updated || "" };
+    label: ficheLabel(f), cover: cover ? cover.id : null, updated: f.updated || "", search };
 }
 
-// ---------- « api » locale : mêmes chemins que la version Mac ----------
-
-const KINDS = ["expo", "livre"];
-const MEDIA_TYPES_DB = { expo: ["vue", "oeuvre", "cartel", "texte-salle", "livret", "autre"], livre: ["page", "couverture", "autre"] };
+// ---------- « api » locale ----------
 
 async function loadFiche(id) {
   const f = await getOne("fiches", id);
@@ -211,6 +334,8 @@ async function loadFiche(id) {
   return f;
 }
 async function saveFiche(f) { f.updated = nowIso(); await putOne("fiches", f); return f; }
+
+function needsOcr(m) { return m.ocr_status === "en-attente"; }
 
 async function api(method, path, body, raw) {
   const [p, query] = path.split("?");
@@ -225,33 +350,36 @@ async function api(method, path, body, raw) {
   }
   if (method === "POST") {
     if (p === "fiches") {
-      if (!KINDS.includes(body.kind)) throw new Error("type de fiche inconnu");
+      const def = KINDS[body.kind];
+      if (!def) throw new Error("type de fiche inconnu");
       const f = { id: newId(), kind: body.kind, title: (body.title || "Sans titre").slice(0, 300),
-        status: body.kind === "expo" ? "a-voir" : "a-lire", fields: {}, themes: [], notes: "", critique: "", media: [], created: nowIso() };
+        status: def.statuses.length ? def.statuses[0][0] : "", fields: Object.assign({}, body.fields || {}),
+        themes: [], notes: "", critique: "", media: [], created: nowIso() };
       return saveFiche(f);
     }
     if (r[0] === "fiches" && r[2] === "media") {
       const f = await loadFiche(r[1]);
-      const m = await storePhoto(raw);
-      m.type = qs.get("type") || "autre";
-      f.media.push(m); await saveFiche(f); queueOcr(f.id, m.id);
+      const m = await storeFile(raw);
+      const wanted = qs.get("type") || "autre";
+      m.type = m.kind === "pdf" && f.kind === "expo" && wanted === "autre" ? "livret" : KINDS[f.kind].media.includes(wanted) ? wanted : "autre";
+      f.media.push(m); await saveFiche(f); if (needsOcr(m)) queueOcr(f.id, m.id);
       return m;
     }
     if (p === "inbox") {
-      const m = await storePhoto(raw);
-      await putOne("inbox", m); queueOcr("inbox", m.id);
+      const m = await storeFile(raw);
+      await putOne("inbox", m); if (needsOcr(m)) queueOcr("inbox", m.id);
       return m;
     }
     if (r[0] === "inbox" && r[2] === "ranger") {
       const m = await getOne("inbox", r[1]);
       if (!m) throw new Error("introuvable");
       const f = await loadFiche(body.fiche);
-      m.type = MEDIA_TYPES_DB[f.kind].includes(body.type) ? body.type : "autre";
+      m.type = KINDS[f.kind].media.includes(body.type) ? body.type : "autre";
       f.media.push(m); await saveFiche(f); await delOne("inbox", m.id);
       return f;
     }
     if (r[0] === "media" && r[3] === "relire") {
-      await updateMediaAnywhere(r[2], (m) => { m.ocr_status = "en-attente"; });
+      await updateMediaAnywhere(r[2], (m) => { m.ocr_status = "en-attente"; delete m.ocr_source; });
       queueOcr(r[1], r[2]);
       return { ok: true };
     }
@@ -284,13 +412,15 @@ async function api(method, path, body, raw) {
       const f = await loadFiche(r[1]);
       for (const m of f.media) await removeBlobs(m.id);
       await delOne("fiches", f.id);
+      const lb = (await getAll("letterboxd")).filter((e) => e.fiche === f.id);
+      for (const e of lb) { delete e.fiche; await putOne("letterboxd", e); }
       return { ok: true };
     }
   }
   throw new Error("action inconnue : " + method + " " + path);
 }
 
-// ---------- sauvegarde : un fichier .zip (sans compression) ----------
+// ---------- fichiers .zip ----------
 
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
@@ -303,15 +433,62 @@ function crc32(bytes) {
   return (c ^ 0xFFFFFFFF) >>> 0;
 }
 
+// Lit la table d'un zip. Renvoie { nom: () => Promise<Blob> }. Gère les fichiers stockés et compressés (deflate).
+async function readZip(file) {
+  const dv = async (start, len) => new DataView(await file.slice(start, start + len).arrayBuffer());
+  const tailLen = Math.min(file.size, 65557);
+  const tail = await dv(file.size - tailLen, tailLen);
+  let eocd = -1;
+  for (let i = tailLen - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("Ce fichier n'est pas un zip lisible.");
+  const count = tail.getUint16(eocd + 10, true);
+  let p = tail.getUint32(eocd + 16, true);
+  const dec = new TextDecoder();
+  const files = {};
+  for (let n = 0; n < count; n++) {
+    const hd = await dv(p, 46);
+    if (hd.getUint32(0, true) !== 0x02014b50) throw new Error("Zip abîmé.");
+    const method = hd.getUint16(10, true), size = hd.getUint32(20, true);
+    const nameLen = hd.getUint16(28, true), extraLen = hd.getUint16(30, true), commLen = hd.getUint16(32, true);
+    const localOff = hd.getUint32(42, true);
+    const name = dec.decode(await file.slice(p + 46, p + 46 + nameLen).arrayBuffer());
+    files[name] = async (mime) => {
+      const lh = await dv(localOff, 30);
+      const dataStart = localOff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+      const chunk = file.slice(dataStart, dataStart + size);
+      if (method === 0) return chunk.slice(0, chunk.size, mime || "");
+      if (method === 8) {
+        if (typeof DecompressionStream === "undefined") throw new Error("Ce téléphone ne sait pas ouvrir ce zip : mets à jour iOS, ou importe les fichiers .csv.");
+        const out = await new Response(chunk.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+        return out.slice(0, out.size, mime || "");
+      }
+      throw new Error("Format de zip non pris en charge.");
+    };
+    p += 46 + nameLen + extraLen + commLen;
+  }
+  return files;
+}
+
+function extFor(m) {
+  const fromName = /\.[a-z0-9]{1,5}$/i.exec(m.name || "");
+  if (fromName) return fromName[0].toLowerCase();
+  return ({ "image/jpeg": ".jpg", "image/png": ".png", "image/heic": ".heic", "application/pdf": ".pdf" })[m.mime] || ".jpg";
+}
+
+// ---------- sauvegarde ----------
+
 async function buildBackup(onProgress) {
   const enc = new TextEncoder();
   const fiches = await getAll("fiches");
   const inbox = await getAll("inbox");
-  const entries = [{ name: "archive.json", data: new Blob([JSON.stringify({ version: 1, exported: nowIso(), fiches, inbox }, null, 2)]) }];
+  const letterboxd = await getAll("letterboxd");
+  const entries = [{ name: "archive.json", data: new Blob([JSON.stringify({ version: 2, exported: nowIso(), fiches, inbox, letterboxd }, null, 2)]) }];
   const allMedia = inbox.concat(...fiches.map((f) => f.media || []));
   for (const m of allMedia) {
-    const b = await getBlob(m.id, "original");
-    if (b) entries.push({ name: "photos/" + m.id + "-original" + extFor(m), data: b });
+    const o = await getOne("blobs", m.id + ":o");
+    const d = await getOne("blobs", m.id + ":d");
+    if (o) entries.push({ name: "photos/" + m.id + "-original" + extFor(m), data: o });
+    if (d && (!o || m.kind === "pdf")) entries.push({ name: "photos/" + m.id + "-display.jpg", data: d });
   }
   const parts = [], central = [];
   let offset = 0, i = 0;
@@ -340,53 +517,109 @@ async function buildBackup(onProgress) {
   return new Blob(parts.concat(central, [end.buffer]), { type: "application/zip" });
 }
 
-function extFor(m) {
-  const fromName = /\.[a-z0-9]{1,5}$/i.exec(m.name || "");
-  if (fromName) return fromName[0].toLowerCase();
-  return ({ "image/jpeg": ".jpg", "image/png": ".png", "image/heic": ".heic" })[m.mime] || ".jpg";
-}
-
+// Restaure une sauvegarde : ajoute les fiches absentes et remplace celles qui sont plus récentes dans la sauvegarde.
 async function restoreBackup(file) {
-  const dv = async (start, len) => new DataView(await file.slice(start, start + len).arrayBuffer());
-  const tailLen = Math.min(file.size, 65557);
-  const tail = await dv(file.size - tailLen, tailLen);
-  let eocd = -1;
-  for (let i = tailLen - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error("Ce fichier n'est pas une sauvegarde Archive vivante.");
-  const count = tail.getUint16(eocd + 10, true);
-  let p = tail.getUint32(eocd + 16, true);
-  const dec = new TextDecoder();
-  const files = {};
-  for (let n = 0; n < count; n++) {
-    const h = await dv(p, 46);
-    if (h.getUint32(0, true) !== 0x02014b50) throw new Error("Sauvegarde abîmée.");
-    const size = h.getUint32(20, true), nameLen = h.getUint16(28, true), extraLen = h.getUint16(30, true), commLen = h.getUint16(32, true);
-    const localOff = h.getUint32(42, true);
-    const name = dec.decode(await file.slice(p + 46, p + 46 + nameLen).arrayBuffer());
-    const lh = await dv(localOff, 30);
-    const dataStart = localOff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
-    files[name] = file.slice(dataStart, dataStart + size);
-    p += 46 + nameLen + extraLen + commLen;
-  }
-  if (!files["archive.json"]) throw new Error("archive.json manquant dans la sauvegarde.");
-  const data = JSON.parse(await files["archive.json"].text());
-  let added = 0;
-  const existing = new Set((await getAll("fiches")).map((f) => f.id));
+  const files = await readZip(file);
+  if (!files["archive.json"]) throw new Error("Ce fichier n'est pas une sauvegarde Archive vivante.");
+  const data = JSON.parse(await (await files["archive.json"]()).text());
+  let added = 0, updated = 0;
+  const existing = new Map((await getAll("fiches")).map((f) => [f.id, f]));
   for (const f of data.fiches || []) {
-    if (existing.has(f.id)) continue;
+    const cur = existing.get(f.id);
+    if (cur && (cur.updated || "") >= (f.updated || "")) continue;
+    if (cur) {
+      const keep = new Set((f.media || []).map((m) => m.id));
+      for (const m of cur.media || []) if (!keep.has(m.id)) await removeBlobs(m.id);
+    }
     for (const m of f.media || []) await restoreMedia(m, files);
-    await putOne("fiches", f); added += 1;
+    await putOne("fiches", f);
+    if (cur) updated += 1; else added += 1;
   }
-  for (const m of data.inbox || []) { await restoreMedia(m, files); await putOne("inbox", m); }
-  return added;
+  const inboxIds = new Set((await getAll("inbox")).map((m) => m.id));
+  for (const m of data.inbox || []) { if (inboxIds.has(m.id)) continue; await restoreMedia(m, files); await putOne("inbox", m); }
+  for (const e of data.letterboxd || []) { if (!(await getOne("letterboxd", e.key))) await putOne("letterboxd", e); }
+  return { added, updated };
 }
 
 async function restoreMedia(m, files) {
-  const key = Object.keys(files).find((k) => k.startsWith("photos/" + m.id + "-original"));
-  if (!key) return;
-  const original = files[key].slice(0, files[key].size, m.mime || "image/jpeg");
-  await putOne("blobs", original, m.id + ":o");
-  await putOne("blobs", await makeDisplayCopy(original), m.id + ":d");
+  const oKey = Object.keys(files).find((k) => k.startsWith("photos/" + m.id + "-original"));
+  const dKey = Object.keys(files).find((k) => k.startsWith("photos/" + m.id + "-display"));
+  for (const k of ["o", "d"]) { const u = m.id + ":" + k; if (urlCache.has(u)) { URL.revokeObjectURL(urlCache.get(u)); urlCache.delete(u); } }
+  if (oKey) await putOne("blobs", await files[oKey](m.mime || "image/jpeg"), m.id + ":o");
+  if (dKey) await putOne("blobs", await files[dKey]("image/jpeg"), m.id + ":d");
+  else if (oKey && m.kind !== "pdf") {
+    const original = await getOne("blobs", m.id + ":o");
+    const d = await makeDisplayCopy(original);
+    if (d !== original) await putOne("blobs", d, m.id + ":d");
+  }
+}
+
+// ---------- Letterboxd ----------
+
+function parseCsv(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else if (c !== "\r") field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const head = (rows.shift() || []).map((x) => x.trim().replace(/^\uFEFF/, ""));
+  return rows.filter((r) => r.some((x) => x.trim())).map((r) => Object.fromEntries(head.map((k, i) => [k, r[i] || ""])));
+}
+
+// Importe watchlist.csv et watched.csv (dans le zip d'export Letterboxd, ou choisis directement).
+// Chaque import remplace le précédent, en gardant le lien vers les fiches déjà créées.
+async function importLetterboxd(fileList) {
+  const csv = {};
+  for (const file of Array.from(fileList)) {
+    if (/\.zip$/i.test(file.name) || file.type.includes("zip")) {
+      const files = await readZip(file);
+      for (const name of Object.keys(files)) {
+        const base = name.split("/").pop().toLowerCase();
+        if (base === "watchlist.csv" || base === "watched.csv") csv[base] = await (await files[name]()).text();
+      }
+    } else {
+      const base = file.name.toLowerCase();
+      if (base === "watchlist.csv" || base === "watched.csv") csv[base] = await file.text();
+    }
+  }
+  if (!csv["watchlist.csv"] && !csv["watched.csv"]) throw new Error("Je ne trouve ni watchlist.csv ni watched.csv dans ce fichier.");
+  const old = new Map((await getAll("letterboxd")).map((e) => [e.key, e]));
+  const fresh = [];
+  for (const [file, list] of [["watchlist.csv", "watchlist"], ["watched.csv", "watched"]]) {
+    if (!csv[file]) { for (const e of old.values()) if (e.list === list) fresh.push(e); continue; }
+    for (const row of parseCsv(csv[file])) {
+      const uri = row["Letterboxd URI"] || "";
+      const name = row["Name"] || "";
+      if (!name) continue;
+      const key = list + ":" + (uri || name + "-" + (row["Year"] || ""));
+      const prev = old.get(key);
+      fresh.push({ key, list, name, year: row["Year"] || "", date: row["Date"] || "", uri: /^https:\/\//.test(uri) ? uri : "",
+        fiche: prev ? prev.fiche : undefined, imported: prev ? prev.imported : nowIso() });
+    }
+  }
+  const newCount = fresh.filter((e) => !old.has(e.key)).length;
+  await clearStore("letterboxd");
+  for (const e of fresh) await putOne("letterboxd", e);
+  return { total: fresh.length, added: newCount };
+}
+
+async function letterboxdToFiche(key) {
+  const e = await getOne("letterboxd", key);
+  if (!e) throw new Error("introuvable");
+  if (e.fiche && (await getOne("fiches", e.fiche))) return e.fiche;
+  const fields = { annee: e.year };
+  if (e.list === "watched" && e.date) fields.date_vu = e.date;
+  const f = await api("POST", "fiches", { kind: "film", title: e.name, fields });
+  if (e.list === "watched") { f.status = "vu"; await saveFiche(f); }
+  e.fiche = f.id; await putOne("letterboxd", e);
+  return f.id;
 }
 
 async function requestPersistence() {
