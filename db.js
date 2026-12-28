@@ -4,7 +4,9 @@
 // n'emporte tes données : la lecture du texte (Tesseract) et des PDF (pdf.js) tourne sur le téléphone.
 
 const DB_NAME = "archive-vivante";
-const DB_VERSION = 2;
+// projets & recherches : tâches, dossiers (sections d'Écritures, projets de Curating), notes et textes, sites (Call)
+const PR_STORES = ["taches", "dossiers", "notes", "sites"];
+const DB_VERSION = 3;
 let dbPromise;
 
 function openDB() {
@@ -17,6 +19,7 @@ function openDB() {
         if (!db.objectStoreNames.contains("inbox")) db.createObjectStore("inbox", { keyPath: "id" });
         if (!db.objectStoreNames.contains("blobs")) db.createObjectStore("blobs");
         if (!db.objectStoreNames.contains("letterboxd")) db.createObjectStore("letterboxd", { keyPath: "key" });
+        for (const st of PR_STORES) if (!db.objectStoreNames.contains(st)) db.createObjectStore(st, { keyPath: "id" });
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -60,7 +63,7 @@ const KINDS = {
     media: ["vue", "oeuvre", "cartel", "texte-salle", "livret", "catalogue", "autre"] },
   livre: { one: "Livre", many: "Livres", newLabel: "Nouveau livre", placeholder: "Titre du livre",
     statuses: [["a-lire", "À lire", "À lire"], ["en-cours", "En cours", "En cours"], ["lu", "Lu", "Lus"]],
-    media: ["page", "couverture", "autre"] },
+    media: ["page", "fiche-lecture", "couverture", "autre"] },
   podcast: { one: "Podcast", many: "Podcasts", newLabel: "Nouveau podcast", placeholder: "Titre de l'épisode ou de l'émission",
     statuses: [["a-ecouter", "À écouter", "À écouter"], ["en-cours", "En cours", "En cours"], ["ecoute", "Écouté", "Écoutés"]],
     media: ["couverture", "capture", "autre"] },
@@ -275,6 +278,10 @@ async function resumePendingOcr() {
 
 // ---------- repères ----------
 
+// Lieu tapé : sans espaces en trop, première lettre en majuscule (« france  » devient « France »).
+function canonPlace(v) { const t = (v || "").replace(/\s+/g, " ").trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; }
+function joinNames(list) { return list.map((s) => s.trim()).filter(Boolean).join(", "); }
+
 function splitNames(v) { return (v || "").split(/[,;\n]/).map((s) => s.trim()).filter(Boolean); }
 function slugPart(t) { return (t || "").replace(/[^\p{L}\p{N}\- ]/gu, "").trim().replace(/\s+/g, "-"); }
 function expoYear(f) { const fld = f.fields || {}; return ((f.status === "vue" ? fld.visite : fld.fin || fld.debut) || "").slice(0, 4); }
@@ -318,7 +325,8 @@ function fold(t) { return (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g,
 
 function summary(f) {
   const media = f.media || [];
-  const cover = media.find((m) => ["couverture", "affiche", "pochette", "photo", "vue"].includes(m.type)) || media[0];
+  const cover = media.find((m) => m.star && ["couverture", "affiche"].includes(m.type)) ||
+    media.find((m) => ["couverture", "affiche", "pochette", "photo", "vue"].includes(m.type)) || media[0];
   let search = [f.title, Object.values(f.fields || {}).join(" "), f.notes, f.critique, media.map((m) => m.ocr || "").join(" ")]
     .join(" ");
   search = fold(search);
@@ -388,13 +396,16 @@ async function api(method, path, body, raw) {
     if (r[0] === "fiches" && r.length === 2) {
       const f = await loadFiche(r[1]);
       for (const k of ["title", "status", "notes", "critique"]) if (typeof body[k] === "string") f[k] = body[k];
-      if (body.fields) Object.assign(f.fields, body.fields);
+      if (body.fields) {
+        Object.assign(f.fields, body.fields);
+        for (const k of ["pays", "ville"]) if (typeof body.fields[k] === "string") f.fields[k] = canonPlace(body.fields[k]);
+      }
       return saveFiche(f);
     }
     if (r[0] === "media") {
       let out;
       await updateMediaAnywhere(r[2], (m) => {
-        for (const k of ["type", "page", "ocr"]) if (typeof body[k] === "string") m[k] = body[k];
+        for (const k of ["type", "page", "ocr", "artist"]) if (typeof body[k] === "string") m[k] = body[k];
         if ("star" in body) m.star = !!body.star;
         out = m;
       });
@@ -482,8 +493,10 @@ async function buildBackup(onProgress) {
   const fiches = await getAll("fiches");
   const inbox = await getAll("inbox");
   const letterboxd = await getAll("letterboxd");
-  const entries = [{ name: "archive.json", data: new Blob([JSON.stringify({ version: 2, exported: nowIso(), fiches, inbox, letterboxd }, null, 2)]) }];
-  const allMedia = inbox.concat(...fiches.map((f) => f.media || []));
+  const pr = {};
+  for (const st of PR_STORES) pr[st] = await getAll(st);
+  const entries = [{ name: "archive.json", data: new Blob([JSON.stringify({ version: 3, exported: nowIso(), fiches, inbox, letterboxd, projets: pr }, null, 2)]) }];
+  const allMedia = inbox.concat(...fiches.map((f) => f.media || []), pr.notes.filter((n) => n.media).map((n) => n.media));
   for (const m of allMedia) {
     const o = await getOne("blobs", m.id + ":o");
     const d = await getOne("blobs", m.id + ":d");
@@ -538,6 +551,15 @@ async function restoreBackup(file) {
   const inboxIds = new Set((await getAll("inbox")).map((m) => m.id));
   for (const m of data.inbox || []) { if (inboxIds.has(m.id)) continue; await restoreMedia(m, files); await putOne("inbox", m); }
   for (const e of data.letterboxd || []) { if (!(await getOne("letterboxd", e.key))) await putOne("letterboxd", e); }
+  for (const st of PR_STORES) {
+    for (const item of ((data.projets || {})[st] || [])) {
+      const cur = await getOne(st, item.id);
+      if (cur && (cur.updated || "") >= (item.updated || "")) continue;
+      if (item.media) await restoreMedia(item.media, files);
+      await putOne(st, item);
+      if (cur) updated += 1; else added += 1;
+    }
+  }
   return { added, updated };
 }
 
@@ -625,4 +647,68 @@ async function letterboxdToFiche(key) {
 async function requestPersistence() {
   try { if (navigator.storage && navigator.storage.persist) return await navigator.storage.persist(); } catch (e) { /* ignoré */ }
   return false;
+}
+
+// ---------- couvertures (seulement quand on touche « Chercher la couverture ») ----------
+// Le titre part vers Open Library (livres), Wikipédia (films, séries, documentaires) ou Apple (podcasts).
+// L'image choisie est téléchargée une fois et gardée sur l'appareil.
+
+async function getJson(url) {
+  const r = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
+  if (!r.ok) throw new Error("recherche impossible (" + r.status + ")");
+  return r.json();
+}
+
+async function searchCovers(kind, title, fields) {
+  const q = encodeURIComponent(title.trim());
+  if (kind === "livre") {
+    const author = splitNames((fields || {}).auteur)[0] || "";
+    const d = await getJson("https://openlibrary.org/search.json?limit=12&fields=title,author_name,first_publish_year,cover_i&title=" + q + (author ? "&author=" + encodeURIComponent(author) : ""));
+    return (d.docs || []).filter((x) => x.cover_i).slice(0, 9).map((x) => ({
+      thumb: "https://covers.openlibrary.org/b/id/" + x.cover_i + "-M.jpg", full: "https://covers.openlibrary.org/b/id/" + x.cover_i + "-L.jpg",
+      label: [x.title, (x.author_name || [])[0], x.first_publish_year].filter(Boolean).join(" · ") }));
+  }
+  if (kind === "podcast") {
+    try {
+      const d = await getJson("https://itunes.apple.com/search?media=podcast&limit=9&country=FR&term=" + q);
+      const out = (d.results || []).filter((x) => x.artworkUrl600 || x.artworkUrl100).map((x) => ({
+        thumb: x.artworkUrl100 || x.artworkUrl600, full: x.artworkUrl600 || x.artworkUrl100, label: [x.collectionName, x.artistName].filter(Boolean).join(" · ") }));
+      if (out.length) return out;
+    } catch (e) { /* on essaie Wikipédia */ }
+  }
+  const hint = { film: " film", serie: " série", doc: " documentaire", podcast: " podcast" }[kind] || "";
+  const d = await getJson("https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=9&prop=pageimages&piprop=thumbnail|original&pithumbsize=400&gsrsearch=" + encodeURIComponent(title.trim() + hint));
+  return Object.values((d.query || {}).pages || {}).sort((a, b) => a.index - b.index).filter((p) => p.thumbnail)
+    .map((p) => ({ thumb: p.thumbnail.source, full: (p.original || p.thumbnail).source, label: p.title }));
+}
+
+async function saveCover(ficheId, choice) {
+  const f = await loadFiche(ficheId);
+  const type = f.kind === "livre" || f.kind === "podcast" ? "couverture" : "affiche";
+  for (const m of f.media) if (m.type === type && m.star) m.star = false;
+  let blob;
+  try {
+    const r = await fetch(choice.full, { credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!r.ok) throw new Error(String(r.status));
+    blob = await r.blob();
+  } catch (e) { throw new Error("Le site ne laisse pas récupérer cette image. Essaie une autre, ou ajoute ta propre photo."); }
+  if (!blob.type.startsWith("image/")) throw new Error("Ce n'est pas une image.");
+  const id = newId();
+  await putOne("blobs", blob, id + ":d");
+  const m = { id, kind: "image", name: "couverture.jpg", mime: blob.type, size: blob.size, ocr: "", ocr_status: "vide", page: "", added: nowIso() };
+  Object.assign(m, { type, star: true, source: choice.label });
+  f.media.unshift(m);
+  await saveFiche(f);
+  return m;
+}
+
+// ---------- projets & recherches : petites fonctions de base ----------
+
+async function prList(store) { return getAll(store); }
+async function prSave(store, item) { item.updated = nowIso(); if (!item.id) { item.id = newId(); item.created = item.updated; } await putOne(store, item); return item; }
+async function prDelete(store, id) {
+  const item = await getOne(store, id);
+  if (item && item.media) await removeBlobs(item.media.id);
+  if (store === "dossiers") for (const n of (await getAll("notes")).filter((x) => x.dossier === id)) await prDelete("notes", n.id);
+  await delOne(store, id);
 }
