@@ -90,7 +90,10 @@ main { max-width: 1040px; margin: 0 auto; padding: 20px 16px 40px; outline: none
 .field-input { min-width: 180px; flex: 1; width: auto; }
 .group { margin-top: 10px; }
 .list .item { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
-.list a.item:hover { text-decoration: none; }
+.list a.item:hover, .item-link:hover { text-decoration: none; }
+.item-link { display: flex; gap: 14px; align-items: center; flex: 1; min-width: 0; color: var(--ink); }
+.btn.move { padding: 6px 10px; font-size: .8em; white-space: nowrap; flex-shrink: 0; }
+.badge.blue { background: var(--accent-soft); color: var(--accent); }
 .item .thumb { width: 56px; flex-shrink: 0; }
 .item .grow { flex: 1; min-width: 0; }
 .t { font-family: var(--serif); font-size: 1.15em; }

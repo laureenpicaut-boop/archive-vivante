@@ -252,7 +252,9 @@ function newFicheButton(kind) {
     const create = async () => {
       const title = input.value.trim();
       if (!title) { input.focus(); return; }
-      const f = await api("POST", "fiches", { kind, title });
+      const status = listFilter[kind] || ((KINDS[kind].statuses[0] || [""])[0]);
+      const fields = kind === "expo" && status === "vue" ? { visite: todayIso() } : {};
+      const f = await api("POST", "fiches", { kind, title, status, fields });
       location.hash = "#/fiche/" + f.id;
     };
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") create(); });
@@ -291,10 +293,24 @@ function itemFor(kind, f) {
   else if (kind === "film" || kind === "doc") { sub = [fld.realisateur, fld.annee]; right = fld.note ? h("span", { class: "badge" }, fld.note) : null; }
   else if (kind === "serie") { sub = [fld.createur, fld.saisons ? fld.saisons + " saison(s)" : ""]; right = fld.note ? h("span", { class: "badge" }, fld.note) : null; }
   else if (kind === "musique") sub = [splitNames(fld.genres).join(", ")];
-  return h("a", { class: "item", href: "#/fiche/" + f.id },
+  const link = h("a", { class: "item-link", href: "#/fiche/" + f.id },
     thumb(f.cover),
     h("div", { class: "grow" }, h("div", { class: "t" }, f.title), h("div", { class: "quiet small" }, sub.filter(Boolean).join(" · "))),
     right);
+  const move = kind === "expo" ? h("button", { class: "btn move", type: "button",
+    "aria-label": f.status === "vue" ? "Déplacer dans À voir" : "Déplacer dans Vues",
+    onclick: () => moveExpo(f, () => viewList(kind)) }, f.status === "vue" ? "→ À voir" : "→ Vue") : null;
+  return h("div", { class: "item" }, link, move);
+}
+
+// Déplace une expo entre « À voir » et « Vues ». En passant en Vue, la date de visite est mise à aujourd'hui si elle est vide.
+async function moveExpo(f, after) {
+  const toVue = f.status !== "vue";
+  const data = { status: toVue ? "vue" : "a-voir" };
+  if (toVue && !f.fields.visite) data.fields = { visite: todayIso() };
+  await api("PUT", "fiches/" + f.id, data);
+  toast(toVue ? "Déplacée dans Vues" + (data.fields ? " (visite : aujourd'hui, modifiable)" : "") : "Déplacée dans À voir");
+  after();
 }
 
 function sortIn(kind, status) {
@@ -456,7 +472,11 @@ async function viewFiche(id) {
   const save = (data) => api("PUT", "fiches/" + id, data).then(() => toast("Enregistré"));
   const title = h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
     oninput: (e) => debounce("title", () => save({ title: e.target.value })) });
-  const status = def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, label]) =>
+  const status = kind === "expo" ? h("div", { class: "row" },
+      h("span", { class: "badge blue" }, f.status === "vue" ? "Vue" : "À voir"),
+      h("button", { class: "btn", type: "button", onclick: () => moveExpo(f, () => viewFiche(id)) },
+        f.status === "vue" ? "Déplacer dans À voir" : "Déplacer dans Vues"))
+    : def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, label]) =>
     h("button", { type: "button", class: k === f.status ? "on" : "", onclick: async () => {
       const data = { status: k };
       if (kind === "expo" && k === "vue" && !f.fields.visite) { data.fields = { visite: todayIso() }; }
@@ -692,7 +712,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "2";
+const APP_VERSION = "3";
 
 async function route() {
   clearTimeout(pollTimer);

@@ -353,7 +353,7 @@ async function api(method, path, body, raw) {
       const def = KINDS[body.kind];
       if (!def) throw new Error("type de fiche inconnu");
       const f = { id: newId(), kind: body.kind, title: (body.title || "Sans titre").slice(0, 300),
-        status: def.statuses.length ? def.statuses[0][0] : "", fields: Object.assign({}, body.fields || {}),
+        status: def.statuses.some(([k]) => k === body.status) ? body.status : (def.statuses.length ? def.statuses[0][0] : ""), fields: Object.assign({}, body.fields || {}),
         themes: [], notes: "", critique: "", media: [], created: nowIso() };
       return saveFiche(f);
     }
