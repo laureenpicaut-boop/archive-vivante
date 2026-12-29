@@ -1,0 +1,2340 @@
+{
+ "maj": "2026-12-29T22:36:47Z",
+ "expositions": [
+  {
+   "id": "mep--penn-fashion",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Penn & Fashion",
+   "debut": "2026-09-30",
+   "fin": "2027-01-17",
+   "lien": "https://www.mep-fr.org/event/penn-fashion/",
+   "artistes": [
+    "Irving Penn"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [
+    {
+     "titre": "Visite guidée",
+     "date": "2027-01-07",
+     "heure": "",
+     "lien": "https://www.mep-fr.org/event/visite-guidee-10-12/"
+    },
+    {
+     "titre": "Living Stills, performance d'Olivier Saillard avec Axelle Doué",
+     "date": "2027-01-16",
+     "heure": "",
+     "lien": "https://apps.thomashammoudi.com/expositions/living-stills-une-performance-d-olivier-saillard-avec-a-paris-2027",
+     "visuel": "https://couv.apps.thomashammoudi.com/expos/i1xxynxseapvbm-400.webp"
+    }
+   ],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/ilttwb21etyfwu-400.webp"
+  },
+  {
+   "id": "mep--vetement-du-quotidien",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Vêtement du quotidien",
+   "debut": "2026-09-30",
+   "fin": "2027-01-17",
+   "lien": "https://www.mep-fr.org/event/vetement-du-quotidien/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1m36dvqaswf4g-400.webp"
+  },
+  {
+   "id": "mep--apparitions",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Apparitions",
+   "debut": "2026-12-04",
+   "fin": "2027-01-17",
+   "lien": "https://www.mep-fr.org/event/david-gilbert/",
+   "artistes": [
+    "David Gilbert"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i4n3spa1r1pnee-400.webp"
+  },
+  {
+   "id": "mep--textures-du-temps",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Textures du temps",
+   "debut": "2027-02-03",
+   "fin": "2027-04-25",
+   "lien": "https://apps.thomashammoudi.com/expositions/ishiuchi-miyako-textures-du-temps-paris-2027",
+   "artistes": [
+    "Ishiuchi Miyako"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1ibicpm1i2ol4a-400.webp"
+  },
+  {
+   "id": "mep--daily-self-portraits-1972-1973",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Daily Self-Portraits 1972-1973",
+   "debut": "2027-02-03",
+   "fin": "2027-04-25",
+   "lien": "https://apps.thomashammoudi.com/expositions/melissa-shook-daily-self-portraits-1972-1973-paris-2027",
+   "artistes": [
+    "Melissa Shook"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1rb0bgp1x03h2h-400.webp"
+  },
+  {
+   "id": "mep--hito-steyerl",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Hito Steyerl",
+   "debut": "2027-06-23",
+   "fin": "2027-09-19",
+   "lien": "https://apps.thomashammoudi.com/expositions/hito-steyerl-paris-2027",
+   "artistes": [
+    "Hito Steyerl"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/ikxvo7i1x6c04m-400.webp"
+  },
+  {
+   "id": "mep--hanako-murakami",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Hanako Murakami",
+   "debut": "2027-06-23",
+   "fin": "2027-09-19",
+   "lien": "https://apps.thomashammoudi.com/expositions/hanako-murakami-paris-2027",
+   "artistes": [
+    "Hanako Murakami"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i52jxpq1bh5pge-400.webp"
+  },
+  {
+   "id": "mep--jean-luc-moulene",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Jean-Luc Moulène",
+   "debut": "2027-06-23",
+   "fin": "2027-09-26",
+   "lien": "https://apps.thomashammoudi.com/expositions/jean-luc-moulene-paris-2027",
+   "artistes": [
+    "Jean-Luc Moulène"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "mep--akihiko-okamura",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Akihiko Okamura",
+   "debut": "2027-10-13",
+   "fin": "2028-01-23",
+   "lien": "https://apps.thomashammoudi.com/expositions/akihiko-okamura-paris-2027",
+   "artistes": [
+    "Akihiko Okamura"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "mep--olivia-arthur",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Olivia Arthur",
+   "debut": "2027-10-13",
+   "fin": "2028-01-23",
+   "lien": "https://apps.thomashammoudi.com/expositions/olivia-arthur-paris-2027",
+   "artistes": [
+    "Olivia Arthur"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "mep--akari-takenobu",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "titre": "Akari Takenobu",
+   "debut": "2027-10-13",
+   "fin": "2028-01-23",
+   "lien": "https://apps.thomashammoudi.com/expositions/akari-takenobu-paris-2027",
+   "artistes": [
+    "Akari Takenobu"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "bourse-de-commerce--remember-me",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bourse-de-commerce",
+   "titre": "Remember Me",
+   "debut": "2026-10-07",
+   "fin": "2027-01-18",
+   "lien": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me",
+   "artistes": [],
+   "commissaires": [
+    "Matthieu Humery",
+    "Lola Regard"
+   ],
+   "type": "collective",
+   "evenements": [
+    {
+     "titre": "Nocturne jusqu'à 23 h",
+     "date": "2027-01-09",
+     "heure": "",
+     "lien": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me"
+    },
+    {
+     "titre": "Nocturne jusqu'à 23 h",
+     "date": "2027-01-16",
+     "heure": "",
+     "lien": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me"
+    }
+   ],
+   "resume": "Photographies de la Collection Pinault.",
+   "visuel": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/expo/main/bkr_36911_untitled_remember_me_1988_2020.jpg?VersionId=1778576465.984608"
+  },
+  {
+   "id": "bourse-de-commerce--infini",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bourse-de-commerce",
+   "titre": "Infini",
+   "debut": "2027-03-03",
+   "fin": "2027-08-29",
+   "lien": "https://www.paris.fr/evenements/infini-127324",
+   "artistes": [
+    "Lucio Fontana",
+    "Enrico Castellani",
+    "Günther Uecker",
+    "Steve McQueen",
+    "Ann Veronica Janssens"
+   ],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://cdn.paris.fr/qfapv4/2026/11/09/huge-5595f733d212e2dcb9b80ccd9b8c3feb.png"
+  },
+  {
+   "id": "grand-palais--alive-with-shadows",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Alive with Shadows",
+   "debut": "2026-12-16",
+   "fin": "2027-03-21",
+   "lien": "https://www.grandpalais.fr/fr/programme/mika-ninagawa-eim-alive-shadows",
+   "artistes": [
+    "Mika Ninagawa"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-08/visuel_fleurs_denses_mika_ninagawa_exposition_grandpalais_2026.jpg?h=048bbf43&itok=W7vIpFTm"
+  },
+  {
+   "id": "grand-palais--girls-adolescence-mode-rebellion",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Girls. Adolescence, mode, rébellion",
+   "debut": "2026-12-09",
+   "fin": "2027-03-21",
+   "lien": "https://www.grandpalais.fr/fr/programme/girls-adolescence-mode-rebellion",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-06/visuel_expo_girls-c-jim_britt.jpg?itok=LgZZLEzS"
+  },
+  {
+   "id": "grand-palais--le-musee-imaginaire-d-oli",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Le Musée imaginaire d'Oli",
+   "debut": "2026-12-02",
+   "fin": "2027-02-21",
+   "lien": "https://www.grandpalais.fr/fr/programme/le-musee-imaginaire-doli",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-11/visuel_expo_oli.jpg?itok=haKWDIEE"
+  },
+  {
+   "id": "grand-palais--j-ai-voulu-voir",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "J'ai voulu voir",
+   "debut": "2027-03-16",
+   "fin": "2027-07-24",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/358442-gilles-caron-exhibition-at-the-grand-palais-2027-s-major-photography-show",
+   "artistes": [
+    "Gilles Caron"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "grand-palais--portrait-possible",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Portrait possible",
+   "debut": "2027-03-23",
+   "fin": "2027-08-01",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/358439-marcel-duchamp-at-the-grand-palais-the-major-retrospective-of-2027",
+   "artistes": [
+    "Marcel Duchamp"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "grand-palais--collection-bemberg-chefs-d-uvre-de-veronese-a-bonnard",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Collection Bemberg, chefs-d'œuvre de Véronèse à Bonnard",
+   "debut": "2027-05-12",
+   "fin": "2027-09-12",
+   "lien": "https://www.paris.fr/evenements/collection-bemberg-chefs-d-oeuvre-de-veronese-a-bonnard-127408",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://cdn.paris.fr/qfapv4/2026/11/10/huge-a63262afd80265c32bc34ca02d176114.jpg"
+  },
+  {
+   "id": "grand-palais--chagall",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Chagall",
+   "debut": "2027-10-05",
+   "fin": "2028-01-16",
+   "lien": "https://expo.paris/grandes-expositions-paris-a-venir",
+   "artistes": [
+    "Marc Chagall"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "a_confirmer": true
+  },
+  {
+   "id": "petit-palais--eva-gonzales-parcours-d-une-artiste-libre",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "petit-palais",
+   "titre": "Eva Gonzalès, parcours d'une artiste libre",
+   "debut": "2026-09-15",
+   "fin": "2027-01-24",
+   "lien": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/eva-gonzales",
+   "artistes": [
+    "Eva Gonzalès"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [
+    {
+     "titre": "Blind test « Art et musique » avec Élysée Moon",
+     "date": "2027-01-09",
+     "heure": "18:00",
+     "lien": "https://www.petitpalais.paris.fr/sites/default/files/document/2026-08/Agenda%20Culturel%20Septembre%202026%20-Fevrier%202027.pdf"
+    }
+   ],
+   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-07/13_Eva_Gonzales_Le_Reveil_1877.jpg.webp?h=6c5afc2f&itok=sRTc_rS7"
+  },
+  {
+   "id": "petit-palais--visionnaires-carte-blanche-a-prune-nourry",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "petit-palais",
+   "titre": "Visionnaires, carte blanche à Prune Nourry",
+   "debut": "2026-10-20",
+   "fin": "2027-01-24",
+   "lien": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/visionnaires",
+   "artistes": [
+    "Prune Nourry"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Prune%20Nourry%20-%20Jane%20Poupelet%20derni%C3%A8re%20version.png.webp?h=8981e320&itok=RKB312A9"
+  },
+  {
+   "id": "petit-palais--bruxelles-1900",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "petit-palais",
+   "titre": "Bruxelles 1900",
+   "debut": "2026-11-10",
+   "fin": "2027-04-25",
+   "lien": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/bruxelles-1900",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Format%20paysage%20site%20web%20%282%29.png.webp?h=f995c0c2&itok=KNWgZUqj"
+  },
+  {
+   "id": "petit-palais--juliette-courbet-a-l-ombre-de-gustave",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "petit-palais",
+   "titre": "Juliette Courbet, à l'ombre de Gustave",
+   "debut": "2027-02-23",
+   "fin": "2027-05-30",
+   "lien": "https://expo.paris/grandes-expositions-paris-a-venir",
+   "artistes": [
+    "Juliette Courbet"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "cite-internationale-des-arts--faire-place-au-monde",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-internationale-des-arts",
+   "titre": "Faire place au monde",
+   "debut": "2026-10-08",
+   "fin": "2027-01-16",
+   "lien": "https://75.agendaculturel.fr/exposition/faire-place-au-monde.html",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [
+    {
+     "titre": "Finissage : lecture de poésie, puis performance Caravanserá",
+     "date": "2027-01-16",
+     "heure": "14:00",
+     "lien": "https://www.citeinternationaledesarts.fr/evenements/two-birds-sleeping-caravansera/",
+     "visuel": "https://www.citeinternationaledesarts.fr/app/uploads/2026/12/5.-CARAVANSERA-_-photo-5-by-Ricardo-Lopes_036-20260214-1024x683.jpg"
+    }
+   ],
+   "resume": "Seize artistes passés en résidence à la Cité, autour du déplacement et de la mobilité.",
+   "visuel": "https://files.offi.fr/programmation/3333105/images/1000/d3c1d98074600a65bdea3a8ab19372f3.jpg"
+  },
+  {
+   "id": "institut-giacometti--alberto-giacometti-olivia-rosenthal-sortir-du-bois",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "institut-giacometti",
+   "titre": "Alberto Giacometti / Olivia Rosenthal : Sortir du bois",
+   "debut": "2026-11-11",
+   "fin": "2027-02-21",
+   "lien": "https://www.fondation-giacometti.fr/fr/evenement/400/alberto-giacometti-olivia-rosenthal",
+   "artistes": [
+    "Alberto Giacometti",
+    "Olivia Rosenthal"
+   ],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.fondation-giacometti.fr/files/poster/1/poster_488_image_fr.jpeg"
+  },
+  {
+   "id": "institut-giacometti--la-sculpture-photographiee",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "institut-giacometti",
+   "titre": "La sculpture photographiée",
+   "debut": "2027-02-02",
+   "fin": "2027-04-18",
+   "lien": "https://unidivers.fr/event/alberto-giacometti-la-sculpture-photographiee-institut-giacometti-paris-2027-02-02t1000000100/",
+   "artistes": [
+    "Alberto Giacometti"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "a_confirmer": true
+  },
+  {
+   "id": "frac-idf--the-rattlesnake-s-rattle",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "frac-idf",
+   "titre": "The Rattlesnake's Rattle",
+   "debut": "2027-01-07",
+   "fin": "2027-02-21",
+   "lien": "https://fraciledefrance.com/en/programme/le-plateau/the-rattlesnake-s-rattle",
+   "artistes": [
+    "Elias Galindo-Lopez"
+   ],
+   "commissaires": [
+    "Maëlle Dault"
+   ],
+   "type": "personnelle",
+   "evenements": [
+    {
+     "titre": "Vernissage",
+     "date": "2027-01-06",
+     "heure": "18:00",
+     "lien": "https://fraciledefrance.com/en/programme/le-plateau/the-rattlesnake-s-rattle"
+    },
+    {
+     "titre": "Plateau talks, rencontre avec l'artiste et la commissaire",
+     "date": "2027-02-03",
+     "heure": "19:30",
+     "lien": "https://fraciledefrance.com/en/programme/le-plateau/the-rattlesnake-s-rattle"
+    }
+   ],
+   "lieu": "Le Plateau, Paris",
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/le-hochet-du-serpent-a-sonnette/3ed8efd353-1797335829/capture-decran-2026-12-15-a-12.56.57-1920x.webp"
+  },
+  {
+   "id": "frac-idf--unboxing",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "frac-idf",
+   "titre": "Unboxing",
+   "debut": "2027-01-06",
+   "fin": "2027-02-20",
+   "lien": "https://fraciledefrance.com/en/programme/les-reserves/unboxing",
+   "artistes": [
+    "Léa Belooussovitch",
+    "Célia Boulesteix",
+    "Caroline Déodat",
+    "Kim Doan Quoc",
+    "Natacha Donzé",
+    "Beya Gille Gacha",
+    "Tirdad Hashemi",
+    "Soufia Erfanian",
+    "Hélène Hulak",
+    "Anne Le Troter",
+    "Daniel Otero Torres",
+    "Thomias Radin",
+    "Jean-Claude Ruggirello",
+    "Francesc Ruiz",
+    "Alain Séchas",
+    "The Bells Angels"
+   ],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "Les Réserves, Romainville",
+   "ville": "Romainville",
+   "resume": "Sélection d'acquisitions récentes (2022-2025).",
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/les-reserves/unboxing/7c39aa6431-1797514847/unboxing_retouche2-1920x.webp"
+  },
+  {
+   "id": "frac-idf--joyeuse-retraite-papa",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "frac-idf",
+   "titre": "Joyeuse retraite papa",
+   "debut": "2026-09-24",
+   "fin": "2027-02-21",
+   "lien": "https://fraciledefrance.com/en/programme/le-plateau/joyeuse-retraite-papa",
+   "artistes": [
+    "Rayane Mcirdi"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "Le Plateau, Paris",
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/joyeuse-retraite-papa/776bf8d336-1784121610/rayane-mcirdi-capture-d-ecran-du-film-le-dernier-jour-de-dino-2026-rayane-mcirdi-1920x.webp"
+  },
+  {
+   "id": "frac-idf--heavy-metals",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "frac-idf",
+   "titre": "Heavy Metals",
+   "debut": "2026-11-19",
+   "fin": "2027-01-03",
+   "lien": "https://fraciledefrance.com/en/programme/le-plateau/heavy-metals",
+   "artistes": [
+    "Joshua Merchan Rodriguez"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "Le Plateau, Paris"
+  },
+  {
+   "id": "gaite-lyrique--finally-something-good",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "gaite-lyrique",
+   "titre": "Finally, Something Good",
+   "debut": "2026-10-15",
+   "fin": "2027-04-18",
+   "lien": "https://www.gaite-lyrique.net/agenda/expositions/2026-10-15-finally-something-good/",
+   "artistes": [
+    "Stefan Sagmeister"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://osuny-1b4da.kxcdn.com/dfz2ve4icga4v738ncmpqv5pu6kr?width=1280&height=720&fit=inside&quality=80"
+  },
+  {
+   "id": "ici--le-bal-des-ogresses",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "ici",
+   "titre": "Le Bal des Ogresses",
+   "debut": "2026-09-26",
+   "fin": "2027-02-07",
+   "lien": "https://www.institut-cultures-islam.org/expositions/le-bal-des-ogresses/",
+   "artistes": [
+    "Khadija El Abyad",
+    "Rim Battal",
+    "Amina Benbouchta",
+    "Imane Elkabli",
+    "Lucile Gautier",
+    "Nadira Husain",
+    "Saodat Ismailova",
+    "Kubra Khademi",
+    "Rim Mejdi",
+    "LALLA RAMI",
+    "Lynn S.K.",
+    "Silina Syan",
+    "Nil Yalter"
+   ],
+   "commissaires": [
+    "Sonia Recasens"
+   ],
+   "type": "collective",
+   "evenements": [
+    {
+     "titre": "L'Oracle de Teryel, veillée performée avec Anysia Nefissi",
+     "date": "2027-01-14",
+     "heure": "20:00",
+     "lien": "https://www.institut-cultures-islam.org/evenements/veillee-performee-avec-anysia-nefissi-loracle-de-teryel/"
+    }
+   ],
+   "resume": "Autour de la figure de l'ogresse.",
+   "visuel": "https://www.institut-cultures-islam.org/ICI2022/fichiers/uploads/2026/07/vlcsnap-2026-07-28-15h07m23s299-2-scaled.jpg"
+  },
+  {
+   "id": "perrotin--panorama",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "perrotin",
+   "titre": "Panorama",
+   "debut": "2026-10-19",
+   "fin": "2027-01-16",
+   "lien": "https://ocula.com/art-galleries/perrotin/exhibitions/panorama/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "Perrotin Matignon",
+   "visuel": "https://www.galleriesnow.net/wp-content/uploads/2026/10/Perrotin-Matignon-Panorama-1.webp"
+  },
+  {
+   "id": "perrotin--take-turns-merging",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "perrotin",
+   "titre": "Take Turns Merging",
+   "debut": "2027-01-08",
+   "fin": "2027-03-13",
+   "lien": "https://ocula.com/art-galleries/perrotin/exhibitions/elizabeth-glaessner-take-turns-merging/",
+   "artistes": [
+    "Elizabeth Glaessner"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "76 rue de Turenne",
+   "visuel": "https://files.ocula.com/ri/04/04c5058f-3803-49b4-b4d2-9a341e9f3e5f/1200/675/untitled.jpg"
+  },
+  {
+   "id": "perrotin--l-autre-sentience",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "perrotin",
+   "titre": "L'Autre Sentience",
+   "debut": "2027-01-08",
+   "fin": "2027-02-25",
+   "lien": "https://ocula.com/art-galleries/perrotin/exhibitions/lautre-sentience/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "76 rue de Turenne"
+  },
+  {
+   "id": "lelong--music-dance",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "lelong",
+   "titre": "Music & Dance",
+   "debut": "2027-01-14",
+   "fin": "2027-03-06",
+   "lien": "https://www.galerie-lelong.com/en/exposition",
+   "artistes": [
+    "Barry Flanagan"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "13 rue de Téhéran"
+  },
+  {
+   "id": "lelong--des-machines-et-des-hommes",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "lelong",
+   "titre": "Des machines et des hommes",
+   "debut": "2027-01-14",
+   "fin": "2027-03-06",
+   "lien": "https://www.galerie-lelong.com/en/exposition/549/konrad-klapheckdes-machines-et-des-hommes",
+   "artistes": [
+    "Konrad Klapheck"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "38 avenue Matignon"
+  },
+  {
+   "id": "lelong--bon-vent",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "lelong",
+   "titre": "Bon vent",
+   "debut": "2027-01-14",
+   "fin": "2027-03-06",
+   "lien": "https://www.galerie-lelong.com/en/exposition/546/jean-dubuffet-bon-vent",
+   "artistes": [
+    "Jean Dubuffet"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "13 rue de Téhéran"
+  },
+  {
+   "id": "cartier-bresson--nicaragua-histoire-memoire",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cartier-bresson",
+   "titre": "Nicaragua, Histoire, Mémoire",
+   "debut": "2026-10-21",
+   "fin": "2027-03-07",
+   "lien": "https://www.offi.fr/expositions-musees/fondation-henri-cartier-bresson-2335/susan-meiselas-nicaragua-histoire-memoire-108358.html",
+   "artistes": [
+    "Susan Meiselas"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3363626/images/120/258fa0e1a49f764e4294c8ebf7c9afad.png"
+  },
+  {
+   "id": "cartier-bresson--images-presse-et-luttes-feministes",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cartier-bresson",
+   "titre": "Images, presse et luttes féministes",
+   "debut": "2026-10-21",
+   "fin": "2027-03-07",
+   "lien": "https://www.offi.fr/expositions-musees/fondation-henri-cartier-bresson-2335/martine-franck-images-presse-et-luttes-feministes-108359.html",
+   "artistes": [
+    "Martine Franck"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3363700/images/120/9afec6fc494c5f8755f7e1e02e4b8beb.jpg"
+  },
+  {
+   "id": "galliera--un-vestiaire-a-soi-feminites-dissidentes-au-19e-siecle",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "galliera",
+   "titre": "Un vestiaire à soi. Féminités dissidentes au 19e siècle",
+   "debut": "2026-09-26",
+   "fin": "2027-02-14",
+   "lien": "https://www.palaisgalliera.paris.fr/expositions/un-vestiaire-soi-feminites-dissidentes-au-19e-siecle",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-06/Visuel%20deux%20femmes%20assises%2C%20BD.jpg.webp?itok=GLmHHsIn"
+  },
+  {
+   "id": "galliera--en-volume-donner-corps-a-la-mode",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "galliera",
+   "titre": "En volume ! Donner corps à la mode",
+   "debut": "2026-12-12",
+   "fin": "2027-10-17",
+   "lien": "https://www.palaisgalliera.paris.fr/expositions/en-volume-donner-corps-la-mode",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-11/1.%20Heim%20Actualit%C3%A9%2C%20Robe%20de%20cocktail%2C%20printemps-%C3%A9t%C3%A9%2C%201952.%20Palais%20Galliera%2C%20mus%C3%A9e%20de%20la%20Mode%20de%20Paris..jpg.webp?itok=AMU5ea3g"
+  },
+  {
+   "id": "galliera--la-mode-revee",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "galliera",
+   "titre": "La mode rêvée",
+   "debut": "2027-04-24",
+   "fin": "2027-07-18",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/358475-lucy-mckenzie-at-the-palais-galliera-an-exhibition-on-how-museums-stage-fashion",
+   "artistes": [
+    "Lucy McKenzie"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "fondation-cartier--le-temps-des-recoltes",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "fondation-cartier",
+   "titre": "Le Temps des récoltes",
+   "debut": "2026-10-22",
+   "fin": "2027-02-28",
+   "lien": "https://www.fondationcartier.com/programme/exposition/le-temps-des-recoltes-ibrahim-mahama",
+   "artistes": [
+    "Ibrahim Mahama"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "2 place du Palais-Royal",
+   "visuel": "https://www.fondationcartier.com/img/cf4746ba-d7bd-44f8-a48c-f607a66b515c/tvoi-261021-fondation-cartier-mahama-554-2.jpg?fm=jpg&q=80&fit=max&crop=8192%2C4610%2C0%2C683&w=1000"
+  },
+  {
+   "id": "fondation-cartier--solange-pessoa-kishio-suga",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "fondation-cartier",
+   "titre": "Solange Pessoa / Kishio Suga",
+   "debut": "2027-04-24",
+   "fin": "2027-08-22",
+   "lien": "https://www.offi.fr/expositions-musees/fondation-cartier-pour-lart-contemporain-2334/solange-pessoa-kishio-suga-108982.html",
+   "artistes": [
+    "Solange Pessoa",
+    "Kishio Suga"
+   ],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "lieu": "2 place du Palais-Royal"
+  },
+  {
+   "id": "almine-rech--alchemy",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "almine-rech",
+   "titre": "Alchemy",
+   "debut": "2026-10-17",
+   "fin": "2027-01-23",
+   "lien": "https://ocula.com/art-galleries/almine-rech-gallery/exhibitions/robert-indiana-alchemy/",
+   "artistes": [
+    "Robert Indiana"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "64 rue de Turenne",
+   "visuel": "https://www.galleriesnow.net/wp-content/uploads/2026/10/Almine-Rech-Paris-Robert-Indiana-2.webp"
+  },
+  {
+   "id": "bnf--photographies-japonaises-de-la-bibliotheque-nationale-de-france",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Photographies japonaises de la Bibliothèque nationale de France",
+   "debut": "2026-09-30",
+   "fin": "2027-01-31",
+   "lien": "https://www.bnf.fr/fr/agenda/photographies-japonaises-de-la-bibliotheque-nationale-de-france",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "François-Mitterrand",
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-08/EST_EP-871-FOL_ESTNUM%25202025-3940.jpg?h=06ac0d8c&itok=IZhMeZtc"
+  },
+  {
+   "id": "bnf--georges-perec-modes-d-emploi",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Georges Perec modes d'emploi",
+   "debut": "2026-10-13",
+   "fin": "2027-02-14",
+   "lien": "https://www.bnf.fr/fr/agenda/georges-perec-modes-demploi",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "lieu": "François-Mitterrand",
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-09/expo_perecl.jpg?h=e95b51fc&itok=c234NxuL"
+  },
+  {
+   "id": "bnf--louise-bourgeois-extreme-tension",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Louise Bourgeois. Extrême tension",
+   "debut": "2026-10-20",
+   "fin": "2027-02-21",
+   "lien": "https://www.bnf.fr/fr/agenda/louise-bourgeois-extreme-tension",
+   "artistes": [
+    "Louise Bourgeois"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "Richelieu",
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-08/visuel_expo_Louise_Bourgeois.jpg?h=06ac0d8c&itok=MIijFSXs"
+  },
+  {
+   "id": "bnf--richard-wagner-les-revolutions-du-ring",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Richard Wagner, les Révolutions du « Ring »",
+   "debut": "2026-10-27",
+   "fin": "2027-02-20",
+   "lien": "https://www.bnf.fr/fr/agenda/richard-wagner-les-revolutions-du-ring",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "lieu": "Opéra",
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-10/Cosmos-VII_c_Beatrice-Helg_2014.jpg?h=e95b51fc&itok=scjqyOyF"
+  },
+  {
+   "id": "bnf--de-mimi-cracra-a-l-alphabet-fou-agnes-rosenstiehl-60-ans-de-creation",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "De Mimi Cracra à L'Alphabet fou : Agnès Rosenstiehl, 60 ans de création",
+   "debut": "2026-11-03",
+   "fin": "2027-01-24",
+   "lien": "https://www.bnf.fr/fr/agenda/de-mimi-cracra-lalphabet-fou-agnes-rosenstiehl-60-ans-de-creation",
+   "artistes": [
+    "Agnès Rosenstiehl"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "François-Mitterrand",
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-09/121_Alphabet%20Fou_W.jpg?h=e95b51fc&itok=0VGBNljs"
+  },
+  {
+   "id": "bnf--julio-ribera-un-crayon-en-liberte",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Julio Ribera : un crayon en liberté",
+   "debut": "2027-03-16",
+   "fin": "2027-05-16",
+   "lien": "https://www.bnf.fr/sites/default/files/2026-10/DP-Programmation-2027-BnF.pdf",
+   "artistes": [
+    "Julio Ribera"
+   ],
+   "commissaires": [
+    "Thomas Creusot",
+    "Carine Picaud"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "François-Mitterrand",
+   "a_confirmer": true
+  },
+  {
+   "id": "bnf--albert-camus-empecher-que-le-monde-se-defasse",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Albert Camus, empêcher que le monde se défasse",
+   "debut": "2027-04-01",
+   "fin": "2027-07-04",
+   "lien": "https://www.bnf.fr/sites/default/files/2026-10/DP-Programmation-2027-BnF.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Thomas Cazentre",
+    "Elisabeth Maisondieu-Camus"
+   ],
+   "type": "",
+   "evenements": [],
+   "lieu": "Richelieu"
+  },
+  {
+   "id": "bnf--dans-le-plus-simple-appareil-200-ans-de-photographies-de-nus",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Dans le plus simple appareil. 200 ans de photographies de nus",
+   "debut": "2027-04-06",
+   "fin": "2027-07-18",
+   "lien": "https://www.bnf.fr/sites/default/files/2026-10/DP-Programmation-2027-BnF.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Flora Triebel"
+   ],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "François-Mitterrand"
+  },
+  {
+   "id": "bnf--wajdi-mouawad",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Wajdi Mouawad",
+   "debut": "2027-06-22",
+   "fin": "2027-09-05",
+   "lien": "https://www.bnf.fr/sites/default/files/2026-10/DP-Programmation-2027-BnF.pdf",
+   "artistes": [
+    "Wajdi Mouawad"
+   ],
+   "commissaires": [
+    "Mathilde Hallot-Charmasson",
+    "Hélène Keller"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "François-Mitterrand",
+   "a_confirmer": true
+  },
+  {
+   "id": "bnf--pompei-la-couleur-retrouvee",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "Pompéi, la couleur retrouvée",
+   "debut": "2027-09-29",
+   "fin": "2028-01-30",
+   "lien": "https://www.bnf.fr/sites/default/files/2026-10/DP-Programmation-2027-BnF.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Corinne Le Bitouzé",
+    "Gennaro Toscano"
+   ],
+   "type": "",
+   "evenements": [],
+   "lieu": "François-Mitterrand",
+   "a_confirmer": true
+  },
+  {
+   "id": "bnf--d-or-et-de-gemmes-mille-ans-de-reliures-precieuses",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bnf",
+   "titre": "D'or et de gemmes. Mille ans de reliures précieuses",
+   "debut": "2027-10-19",
+   "fin": "2028-02-27",
+   "lien": "https://www.bnf.fr/sites/default/files/2026-10/DP-Programmation-2027-BnF.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Maxence Hermant"
+   ],
+   "type": "",
+   "evenements": [],
+   "lieu": "Richelieu",
+   "a_confirmer": true
+  },
+  {
+   "id": "musee-picasso--kurt-schwitters-le-chaos-monde-1918-1948",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "titre": "Kurt Schwitters, Le chaos-monde. 1918-1948",
+   "debut": "2026-10-06",
+   "fin": "2027-02-07",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/kurt-schwitters-le-chaos-monde-1918-1948/",
+   "artistes": [
+    "Kurt Schwitters"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "musee-picasso--bacon-face-a-picasso",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "titre": "Bacon face à Picasso",
+   "debut": "2027-01-12",
+   "fin": "2027-05-16",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/bacon-face-a-picasso-2/",
+   "artistes": [
+    "Francis Bacon",
+    "Pablo Picasso"
+   ],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/BD-Oeuvre-affiche-2.png"
+  },
+  {
+   "id": "musee-du-luxembourg--la-ligne-et-l-image",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-du-luxembourg",
+   "titre": "La ligne et l'image",
+   "debut": "2026-09-16",
+   "fin": "2027-01-10",
+   "lien": "https://museeduluxembourg.fr/fr/agenda/evenement/andy-warhol",
+   "artistes": [
+    "Andy Warhol"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://museeduluxembourg.fr/sites/museeduluxembourg/files/styles/crop_vignette/public/2026-06/Visuel_%C5%93uvre_AndyWarhol_Self-Portrait_1978_The_Andy_Warhol_Museum.jpg?itok=95_gybMF"
+  },
+  {
+   "id": "musee-du-luxembourg--marie-laurencin-s-ur-des-poetes",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-du-luxembourg",
+   "titre": "Marie Laurencin, sœur des poètes",
+   "debut": "2027-02-17",
+   "fin": "2027-07-04",
+   "lien": "https://museeduluxembourg.fr/fr/agenda/evenement/marie-laurencin",
+   "artistes": [
+    "Marie Laurencin"
+   ],
+   "commissaires": [
+    "Camille Morineau"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://museeduluxembourg.fr/sites/museeduluxembourg/files/2026-10/visuel_banniere_zoom_oeuvre_femmesauchien_marielaurencin_exposition_museeduluxembourg_2026_0.png"
+  },
+  {
+   "id": "musee-du-luxembourg--chagall-et-l-amerique",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-du-luxembourg",
+   "titre": "Chagall et l'Amérique",
+   "debut": "",
+   "fin": "2028-01-16",
+   "lien": "https://expo.paris/grandes-expositions-paris-a-venir",
+   "artistes": [
+    "Marc Chagall"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "a_confirmer": true,
+   "resume": "Annoncée à partir de septembre 2027."
+  },
+  {
+   "id": "beaux-arts-paris--collectif-26-nulle-part-ailleurs-premier-volet",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "beaux-arts-paris",
+   "titre": "Collectif 26, Nulle part ailleurs, premier volet",
+   "debut": "2026-12-16",
+   "fin": "2027-01-24",
+   "lien": "https://beauxartsparis.fr/en/exposition-simple/collectif-26-nulle-part-ailleurs-premier-volet",
+   "artistes": [],
+   "commissaires": [
+    "Sophie Legrandjacques"
+   ],
+   "type": "collective",
+   "evenements": [
+    {
+     "titre": "Performances",
+     "date": "2027-01-13",
+     "heure": "19:00",
+     "lien": "https://beauxartsparis.fr/en/evenement/collectif-26-nulle-part-ailleurs-performances"
+    },
+    {
+     "titre": "Performances",
+     "date": "2027-01-20",
+     "heure": "19:00",
+     "lien": "https://beauxartsparis.fr/en/evenement/collectif-26-nulle-part-ailleurs-performances-0"
+    }
+   ],
+   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais",
+   "visuel": "https://beauxartsparis.fr/sites/default/files/styles/large/public/2026-11/collectif_26_beaux_arts_banniere_web_03.jpg?itok=P5gU7jhR",
+   "resume": "Les diplômées et diplômés 2026."
+  },
+  {
+   "id": "beaux-arts-paris--utopies-a-l-etat-liquide-dessins-d-architecture-1900-1968",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "beaux-arts-paris",
+   "titre": "Utopies à l'état liquide. Dessins d'architecture, 1900-1968",
+   "debut": "2027-03-23",
+   "fin": "2027-07-04",
+   "lien": "https://beauxartsparis.fr/sites/default/files/2026-06/20260624_CP_rdv_2026-2027_BA_def.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Hélène Gasnault",
+    "Bérénice Gaussuin",
+    "Alice Thomine-Berrada"
+   ],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "Cabinet des dessins et estampes",
+   "a_confirmer": true
+  },
+  {
+   "id": "beaux-arts-paris--diplomees-et-diplomes-2026-volet-2",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "beaux-arts-paris",
+   "titre": "Diplômées et diplômés 2026, volet 2",
+   "debut": "2027-05-05",
+   "fin": "2027-06-27",
+   "lien": "https://beauxartsparis.fr/sites/default/files/2026-06/20260624_CP_rdv_2026-2027_BA_def.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Zahia Rahmani"
+   ],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais"
+  },
+  {
+   "id": "beaux-arts-paris--diplomees-et-diplomes-2026-volet-3",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "beaux-arts-paris",
+   "titre": "Diplômées et diplômés 2026, volet 3",
+   "debut": "2027-11-10",
+   "fin": "2028-01-02",
+   "lien": "https://beauxartsparis.fr/sites/default/files/2026-06/20260624_CP_rdv_2026-2027_BA_def.pdf",
+   "artistes": [],
+   "commissaires": [
+    "Marc Desgrandchamps"
+   ],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais"
+  },
+  {
+   "id": "quai-branly--premieres-nations",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "quai-branly",
+   "titre": "Premières Nations",
+   "debut": "2026-09-29",
+   "fin": "2027-01-17",
+   "lien": "https://www.quaibranly.fr/fr/expositions/premieres-nations",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/RVB_Premi%C3%A8res-Nations_Pack-WEB-5-1440x615.jpg.avif?itok=qkTysW9F"
+  },
+  {
+   "id": "quai-branly--voir-tahiti",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "quai-branly",
+   "titre": "Voir Tahiti",
+   "debut": "2026-09-29",
+   "fin": "2027-01-31",
+   "lien": "https://www.quaibranly.fr/fr/expositions/voir-tahiti",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/affiche_voir-tahiti_01.jpg.avif?itok=by6w8jbu"
+  },
+  {
+   "id": "quai-branly--violence-silencieuse-sous-le-regard-de-romeo-mivekannin",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "quai-branly",
+   "titre": "Violence silencieuse, sous le regard de Roméo Mivekannin",
+   "debut": "2026-11-10",
+   "fin": "2027-04-04",
+   "lien": "https://www.quaibranly.fr/fr/expositions/violence-silencieuse",
+   "artistes": [
+    "Roméo Mivekannin"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-11/RVB_Violence-Silencieuse_Pack-WEB-1-390x390_1.jpg.avif?itok=6Grcc-3u"
+  },
+  {
+   "id": "quai-branly--le-sentiment-du-monde",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "quai-branly",
+   "titre": "Le sentiment du monde",
+   "debut": "2027-01-19",
+   "fin": "2027-08-26",
+   "lien": "https://www.quaibranly.fr/fr/expositions/le-sentiment-du-monde",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/4N04541.jpg.avif?itok=ccrCLg5r"
+  },
+  {
+   "id": "quai-branly--ainous-une-voix-du-japon",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "quai-branly",
+   "titre": "Aïnous, une voix du Japon",
+   "debut": "2027-01-26",
+   "fin": "2027-06-27",
+   "lien": "https://www.quaibranly.fr/fr/expositions/ainous",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/RVB_A%C3%AFnous_D%C3%A9clinaisons_1920x1080.jpg.avif?itok=IBctBRIh"
+  },
+  {
+   "id": "quai-branly--rois-et-reines-d-afrique-formes-et-figures-du-pouvoir",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "quai-branly",
+   "titre": "Rois et reines d'Afrique, formes et figures du pouvoir",
+   "debut": "2027-04-06",
+   "fin": "2027-07-11",
+   "lien": "https://www.quaibranly.fr/fr/expositions/rois-et-reines-dafrique",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "chasse-nature--ce-qui-reste",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "chasse-nature",
+   "titre": "Ce qui reste",
+   "debut": "2026-10-15",
+   "fin": "2027-02-21",
+   "lien": "https://www.chassenature.org/en/expositions/ce-qui-reste",
+   "artistes": [
+    "Lionel Sabatté"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "chasse-nature--sans-reserve",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "chasse-nature",
+   "titre": "Sans réserve",
+   "debut": "2026-12-04",
+   "fin": "2027-01-10",
+   "lien": "https://www.chassenature.org/en/expositions/sans-reserve",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://www.chassenature.org/storage/1599/%C2%A9-Chang-Ching-Su-.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--toi-et-ta-bande",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Toi et ta bande",
+   "debut": "2026-10-21",
+   "fin": "2027-02-14",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/toi-et-ta-bande-107580.html",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366706/images/120/bf8044765f04c920e4b5d802d2a6f92e.jpeg"
+  },
+  {
+   "id": "palais-de-tokyo--c-ur-sauvage",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Cœur sauvage",
+   "debut": "2026-10-21",
+   "fin": "2027-02-14",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/sonia-gomes-coeur-sauvage-108385.html",
+   "artistes": [
+    "Sonia Gomes"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366707/images/120/2b4ef43aa47da0652e39c41759c7bc2c.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--i-telman-nwe-ki-e-ble-c-est-si-noir-que-cela-en-devient-bleu",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "I telman nwè ki é blé (C'est si noir que cela en devient bleu)",
+   "debut": "2026-10-21",
+   "fin": "2027-02-14",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/valerie-john-108386.html",
+   "artistes": [
+    "Valérie John"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366709/images/120/9ea4ecbec8f9e0fd45f5f78e6e09a42d.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--photoromance",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Photoromance",
+   "debut": "2026-10-21",
+   "fin": "2027-02-14",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/paul-kodjo-photoromance-108410.html",
+   "artistes": [
+    "Paul Kodjo"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366750/images/120/83eab425f19deff6d72d6e635544be6a.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--today-is-ok",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Today is ok",
+   "debut": "2026-10-21",
+   "fin": "2027-02-14",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/ali-cherri-today-is-ok-108413.html",
+   "artistes": [
+    "Ali Cherri"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366761/images/120/f57faac1796f92002a40ce2fcc3ac1e2.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--la-source-de-la-loire-et-autres-films",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "La Source de la Loire et autres films",
+   "debut": "2026-10-21",
+   "fin": "2027-02-14",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/la-source-de-la-loire-et-autres-films-108414.html",
+   "artistes": [
+    "Rose Lowder"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366765/images/120/16e6ab6a5d07f73e0d1b76bc2b1b0fb5.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--toutes-les-colonnes-n-ont-pas-un-c-ur-de-pierre",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Toutes les colonnes n'ont pas un cœur de pierre",
+   "debut": "2026-10-21",
+   "fin": "2027-01-10",
+   "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/celeste-richard-zimmermann-toutes-les-colonnes-nont-pas-un-coeur-de-pierre-108415.html",
+   "artistes": [
+    "Céleste Richard-Zimmermann"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3366767/images/120/c8c45569751f30b5b5c5f3dc87d63e24.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--exposition-de-thu-van-tran",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Exposition de Thu-Van Tran",
+   "debut": "2027-04-02",
+   "fin": "2027-06-27",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/360171-palais-de-tokyo-thu-van-tran-s-exhibition-a-garden-haunted-by-the-ghosts-of-history",
+   "artistes": [
+    "Thu-Van Tran"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://cdn.sortiraparis.com/images/80/66131/1347946-palais-de-tokyo-l-exposition-de-thu-van-tran-un-jardin-hante-par-les-fantomes-de-l-histoire.jpg"
+  },
+  {
+   "id": "palais-de-tokyo--denouement-en-suspens-en-suspens",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Dénouement en suspens, en suspens…",
+   "debut": "2027-04-02",
+   "fin": "2027-06-27",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/360309-palais-de-tokyo-exhibition-suspended-denouement-in-suspense-jimmy-robert-in-dialogue-with-marianne-wex",
+   "artistes": [
+    "Jimmy Robert",
+    "Marianne Wex"
+   ],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "palais-de-tokyo--meditations-sur-l-universel",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "Méditations sur l'universel",
+   "debut": "2027-04-02",
+   "fin": "2027-06-27",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/360173-palais-de-tokyo-meditations-on-the-universal-15-artists-and-900-m-to-challenge-a-contested-ideal",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": []
+  },
+  {
+   "id": "palais-de-tokyo--la-quinquennale",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "palais-de-tokyo",
+   "titre": "La Quinquennale",
+   "debut": "",
+   "fin": "",
+   "lien": "https://expo.paris/grandes-expositions-paris-a-venir",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "a_confirmer": true,
+   "resume": "Annoncée d'octobre à décembre 2027."
+  },
+  {
+   "id": "jeu-de-paume--parallax",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Parallax",
+   "debut": "2026-10-20",
+   "fin": "2027-01-10",
+   "lien": "https://jeudepaume.org/evenement/stan-douglas/",
+   "artistes": [
+    "Stan Douglas"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [
+    {
+     "titre": "Les rendez-vous Stan Douglas, visite",
+     "date": "2027-01-06",
+     "heure": "12:30",
+     "lien": "https://jeudepaume.org/evenement/les-rendez-vous-stan-douglas/"
+    },
+    {
+     "titre": "Les rendez-vous Stan Douglas, visite",
+     "date": "2027-01-08",
+     "heure": "17:15",
+     "lien": "https://jeudepaume.org/evenement/les-rendez-vous-stan-douglas/"
+    },
+    {
+     "titre": "Off the record : DJ set, performances, projection",
+     "date": "2027-01-08",
+     "heure": "20:00",
+     "lien": "https://jeudepaume.org/evenement/off-the-record/"
+    },
+    {
+     "titre": "Projection de Suspiria, choisie par Stan Douglas",
+     "date": "2027-01-09",
+     "heure": "11:30",
+     "lien": "https://jeudepaume.org/evenement/suspiria/"
+    }
+   ],
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/02/2008_1955_Rounders03_REPRO-scaled-900x603.jpg"
+  },
+  {
+   "id": "jeu-de-paume--revoir-new-york",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Revoir New York",
+   "debut": "2027-01-26",
+   "fin": "2027-05-30",
+   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/360315-revisiting-new-york-william-klein-takes-us-on-a-tour-of-1950s-new-york-at-the-jeu-de-paume",
+   "artistes": [
+    "William Klein"
+   ],
+   "commissaires": [
+    "Quentin Bajac"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://files.offi.fr/programmation/3319855/images/1000/a47b6f88a235a8c300b022945150eb00.jpeg"
+  },
+  {
+   "id": "jeu-de-paume--gueule-de-bois-tropicale-et-autres-histoires",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Gueule de bois tropicale et autres histoires",
+   "debut": "2027-01-26",
+   "fin": "2027-05-30",
+   "lien": "https://jeudepaume.org/evenement/jonathas-de-andrade-paris/",
+   "artistes": [
+    "Jonathas de Andrade"
+   ],
+   "commissaires": [
+    "Marta Ponsa"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/07/Jangadeiros-e-Canoeiros_JdA2025_2-900x504.png"
+  },
+  {
+   "id": "jeu-de-paume--le-parti-de-la-revolte-tours",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Le parti de la révolte (Tours)",
+   "debut": "2026-12-04",
+   "fin": "2027-05-09",
+   "lien": "https://jeudepaume.org/evenement/stanley-greene-tours/",
+   "artistes": [
+    "Stanley Greene"
+   ],
+   "commissaires": [
+    "Clara Bouveresse",
+    "Matthieu Rivallin"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "Château de Tours",
+   "ville": "Tours",
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/10/20-602x900.jpeg"
+  },
+  {
+   "id": "jeu-de-paume--le-parti-de-la-revolte-paris",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Le parti de la révolte (Paris)",
+   "debut": "2027-06-15",
+   "fin": "2027-09-19",
+   "lien": "https://jeudepaume.org/wp-content/uploads/2026/07/DP-Saison-2027-V1.pdf",
+   "artistes": [
+    "Stanley Greene"
+   ],
+   "commissaires": [
+    "Clara Bouveresse",
+    "Matthieu Rivallin"
+   ],
+   "type": "personnelle",
+   "evenements": [],
+   "a_confirmer": true,
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/10/20-602x900.jpeg"
+  },
+  {
+   "id": "jeu-de-paume--poison-remede",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Poison / Remède",
+   "debut": "2027-06-15",
+   "fin": "2027-09-19",
+   "lien": "https://jeudepaume.org/wp-content/uploads/2026/07/DP-Saison-2027-V1.pdf",
+   "artistes": [
+    "Laura Huertas Millán"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "a_confirmer": true
+  },
+  {
+   "id": "jeu-de-paume--j-d-okhai-ojeikere",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "J. D. 'Okhai Ojeikere",
+   "debut": "2027-10-12",
+   "fin": "2028-01-23",
+   "lien": "https://jeudepaume.org/wp-content/uploads/2026/07/DP-Saison-2027-V1.pdf",
+   "artistes": [
+    "J. D. 'Okhai Ojeikere"
+   ],
+   "commissaires": [
+    "Damarice Amao",
+    "Kerstin Meincke",
+    "Pia Viewing"
+   ],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "jeu-de-paume--pictures-generation-et-no-wave-new-york-1977-1981",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "jeu-de-paume",
+   "titre": "Pictures Generation et No Wave, New York, 1977-1981",
+   "debut": "2027-10-12",
+   "fin": "2028-01-23",
+   "lien": "https://jeudepaume.org/wp-content/uploads/2026/07/DP-Saison-2027-V1.pdf",
+   "artistes": [],
+   "commissaires": [
+    "François Aubart"
+   ],
+   "type": "collective",
+   "evenements": [],
+   "a_confirmer": true
+  },
+  {
+   "id": "templon--hors-champ",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "templon",
+   "titre": "Hors-champ",
+   "debut": "2027-01-07",
+   "fin": "2027-03-06",
+   "lien": "https://www.templon.com/exhibitions/hors-champ/",
+   "artistes": [
+    "Philippe Cognée"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "30 rue Beaubourg",
+   "visuel": "https://cdn.templon.com/wp-content/uploads/2026/12/10123839/featured-image-hors-champ-site-1.jpg"
+  },
+  {
+   "id": "templon--a-place-between-places",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "templon",
+   "titre": "A Place Between Places",
+   "debut": "2027-01-09",
+   "fin": "2027-03-06",
+   "lien": "https://www.templon.com/exhibitions/a-place-between-places/",
+   "artistes": [
+    "Chiharu Shiota"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "28 rue du Grenier-Saint-Lazare",
+   "visuel": "https://cdn.templon.com/wp-content/uploads/2026/12/01121201/2026-two-home-countries-asian-art-museum-of-san-francisco-photo-kevin-candland.jpg"
+  },
+  {
+   "id": "maison-populaire--come-back-as-a-flower",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "maison-populaire",
+   "titre": "Come Back as a Flower",
+   "debut": "2027-01-20",
+   "fin": "2027-03-20",
+   "lien": "https://www.maisonpop.fr/come-back-as-a-flower",
+   "artistes": [
+    "Bantan Kante",
+    "Elias Galindo-Lopez",
+    "Lorena Almario Rojas",
+    "Maeva Totolehibe",
+    "Papiyon",
+    "Sabrina Da Silva Medeiros"
+   ],
+   "commissaires": [
+    "Noemi Borges Martins"
+   ],
+   "type": "collective",
+   "evenements": [
+    {
+     "titre": "Vernissage, avec une performance d'Elias Galindo-Lopez",
+     "date": "2027-01-19",
+     "heure": "18:00",
+     "lien": "https://www.maisonpop.fr/come-back-as-a-flower"
+    },
+    {
+     "titre": "Atelier d'écriture et performances",
+     "date": "2027-03-19",
+     "heure": "20:30",
+     "lien": "https://www.maisonpop.fr/-expositions-"
+    }
+   ],
+   "resume": "Première exposition du cycle « Commencement, Milieu, Commencement ».",
+   "visuel": "https://www.maisonpop.fr/IMG/jpg/mp_mail_ac_def.jpg"
+  },
+  {
+   "id": "ferme-du-buisson--abraz",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "ferme-du-buisson",
+   "titre": "Abraz",
+   "debut": "2026-10-10",
+   "fin": "2027-01-24",
+   "lien": "https://www.lafermedubuisson.com/fr/maissane-alibrahimi-abraz",
+   "artistes": [
+    "Maïssane Alibrahimi"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "ferme-du-buisson--destin-vogoya",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "ferme-du-buisson",
+   "titre": "Destin Vogoya",
+   "debut": "2026-10-10",
+   "fin": "2027-01-24",
+   "lien": "https://www.lafermedubuisson.com/fr/brandon-gercara",
+   "artistes": [
+    "Brandon Gercara"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "ferme-du-buisson--16h45",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "ferme-du-buisson",
+   "titre": "16h45",
+   "debut": "2027-03-07",
+   "fin": "2027-06-27",
+   "lien": "https://www.lafermedubuisson.com/fr/16-h-45",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [
+    {
+     "titre": "Vernissage",
+     "date": "2027-03-06",
+     "heure": "16:00",
+     "lien": "https://www.lafermedubuisson.com/fr/16-h-45"
+    }
+   ],
+   "visuel": "https://medias.artishoc.coop/fdb/Ll22IPKQYhkjzKftlqetC5gQMq_pAbqGjcJU9BSwISI/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNPVFV6IiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--6628630e0a12d7f838fa010fbed7dceeeb7d9e69a13ab29a550731804838469d/59739ab6a1a4/visuel_brochure_sheperd_gate_clock-1.jpg"
+  },
+  {
+   "id": "espace-niemeyer--retrospective-rajak-ohanian",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "espace-niemeyer",
+   "titre": "Rétrospective Rajak Ohanian",
+   "debut": "2027-03-01",
+   "fin": "2027-06-12",
+   "lien": "https://unidivers.fr/event/retrospective-rajak-ohanian-espace-niemeyer-siege-du-parti-communiste-francais-paris-2027-03-01t1200000100/",
+   "artistes": [
+    "Rajak Ohanian"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "cite-architecture--patrimoines-en-resistance",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Patrimoines en résistance",
+   "debut": "2026-05-20",
+   "fin": "2027-01-03",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/heritage-resistance",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "cite-architecture--traits-d-esprit",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Traits d'esprit",
+   "debut": "2026-10-16",
+   "fin": "2027-01-03",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/francois-morellet-traits-desprit",
+   "artistes": [
+    "François Morellet"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/visuel-morellet.png"
+  },
+  {
+   "id": "cite-architecture--ce-qui-nous-rassemble",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Ce qui nous rassemble",
+   "debut": "2026-10-16",
+   "fin": "2027-01-03",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/kennedy-yanko",
+   "artistes": [
+    "Kennedy Yanko"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "cite-architecture--ma-kelu",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Ma Kelu",
+   "debut": "2026-10-16",
+   "fin": "2027-01-03",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/ma-kelu",
+   "artistes": [
+    "Ma Kelu"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "cite-architecture--turbulence-empreintes-invisibles",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Turbulence / Empreintes invisibles",
+   "debut": "2026-10-16",
+   "fin": "2027-01-03",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/benoit-marini",
+   "artistes": [
+    "Benoit Marini"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": []
+  },
+  {
+   "id": "cite-architecture--perraudin-grand-prix-national-de-l-architecture-2024",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Perraudin, Grand Prix national de l'architecture 2024",
+   "debut": "2026-10-16",
+   "fin": "2027-01-10",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/perraudin-architecture-studio-2024-national-architecture-grand-prix",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/560x560_perreaudin.jpg"
+  },
+  {
+   "id": "cite-architecture--chefs-d-uvre-en-resonance-avec-le-centre-pompidou",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-architecture",
+   "titre": "Chefs-d'œuvre en résonance, avec le Centre Pompidou",
+   "debut": "2027-02-03",
+   "fin": "2027-06-14",
+   "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/let-resonances-resound",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-12/chefs_d_oeuvre_en_ry_sonance_1200x1200.jpg"
+  },
+  {
+   "id": "arc-de-triomphe--triomphe-la-nuit",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "arc-de-triomphe",
+   "titre": "Triomphe, la nuit",
+   "debut": "2026-10-28",
+   "fin": "2027-03-26",
+   "lien": "https://www.paris-arc-de-triomphe.fr/agenda/triomphe-la-nuit",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [
+    {
+     "titre": "Visite conférence",
+     "date": "2027-01-02",
+     "heure": "17:00",
+     "lien": "https://www.paris-arc-de-triomphe.fr/agenda/triomphe-la-nuit/visite-conference-triomphe-la-nuit"
+    },
+    {
+     "titre": "L'heure bleue, initiation à la photo nocturne",
+     "date": "2027-01-09",
+     "heure": "16:00",
+     "lien": "https://www.paris-arc-de-triomphe.fr/agenda/triomphe-la-nuit/atelier-photo-l-heure-bleue-initiation-a-la-photo-nocturne"
+    },
+    {
+     "titre": "Lecture : Présence de l'imaginaire à l'Arc, par Sophie Loizeau",
+     "date": "2027-01-21",
+     "heure": "19:00",
+     "lien": "https://www.paris-arc-de-triomphe.fr/agenda/triomphe-la-nuit/nuits-de-la-lecture-lecture-presence-de-l-imaginaire-a-l-arc-par-sophie-loizeau"
+    }
+   ],
+   "visuel": "https://www.paris-arc-de-triomphe.fr/var/cmn_inter/storage/images/_aliases/social_network_image/4/2/1/0/122820124-2-fre-FR/2f1ab65dd63f-28.jpg"
+  },
+  {
+   "id": "arc-de-triomphe--l-arc-de-triomphe-deux-siecles-d-images-et-de-memoire",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "arc-de-triomphe",
+   "titre": "L'Arc de triomphe. Deux siècles d'images et de mémoire",
+   "debut": "2027-04-02",
+   "fin": "2027-09-24",
+   "lien": "https://unidivers.fr/event/larc-de-triomphe-deux-siecles-dimages-et-de-memoire-arc-de-triomphe-paris-2027-04-02t1000000200/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": []
+  },
+  {
+   "id": "mep--le-temps-d-une-image-rencontre-avec-lorraine-de-sagazan-2027-01-07",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "mep",
+   "genre": "evenement",
+   "titre": "Le temps d'une image, rencontre avec Lorraine de Sagazan",
+   "debut": "2027-01-07",
+   "fin": "2027-01-07",
+   "heure": "",
+   "lien": "https://www.mep-fr.org/event/le-temps-dune-image-rencontre-avec-lorraine-de-sagazan-autrice-et-metteuse-en-scene/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i8md4ne11iqnic-400.webp"
+  },
+  {
+   "id": "bourse-de-commerce--the-history-of-tears",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "bourse-de-commerce",
+   "titre": "The History of Tears",
+   "debut": "",
+   "fin": "2027-01-18",
+   "lien": "https://www.pinaultcollection.com/en/boursedecommerce/history-tears",
+   "artistes": [
+    "Barbara Kruger"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/expo/main/bdc_remember_me-1-c-11h45-bd-2.jpg?VersionId=1791299868.470590"
+  },
+  {
+   "id": "grand-palais--cezanne-et-nous",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "grand-palais",
+   "titre": "Cezanne et nous",
+   "debut": "2026-09-23",
+   "fin": "2027-01-17",
+   "lien": "https://www.grandpalais.fr/fr/programme/cezanne-et-nous",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-05/visuel_oeuvre_cezanne_exposition_grandpalaisrmn_2026.jpg?itok=pjLM2VX_"
+  },
+  {
+   "id": "cite-internationale-des-arts--en-roue-libre",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-internationale-des-arts",
+   "titre": "En roue libre",
+   "debut": "2027-01-06",
+   "fin": "2027-02-07",
+   "lien": "https://www.citeinternationaledesarts.fr/evenements/en-roue-libre-alexia-ghinwa-bezain/",
+   "artistes": [
+    "Alexia Ghinwa Bezain"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "lieu": "Site du Marais, vitrine",
+   "visuel": "https://www.citeinternationaledesarts.fr/app/uploads/2026/12/261201_BEZAIN_Alexia_vitrine_Image2-683x1024.jpg"
+  },
+  {
+   "id": "cite-internationale-des-arts--ateliers-ouverts-les-rencontres-de-montmartre-2027-02-06",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "cite-internationale-des-arts",
+   "genre": "evenement",
+   "titre": "Ateliers ouverts, Les Rencontres de Montmartre",
+   "debut": "2027-02-06",
+   "fin": "2027-02-07",
+   "heure": "",
+   "lien": "https://www.citeinternationaledesarts.fr/evenements/ateliers-ouverts-les-rencontres-de-montmartre-hiver-2027/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "lieu": "Site de Montmartre"
+  },
+  {
+   "id": "villa-datris--diseuses-de-silence",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "villa-datris",
+   "titre": "Diseuses de silence",
+   "debut": "2026-04-18",
+   "fin": "2027-03-28",
+   "lien": "https://fondationvilladatris.fr/espace-monte-cristo/exposition/",
+   "artistes": [],
+   "commissaires": [
+    "Pauline Ruiz",
+    "Jules Fourtine"
+   ],
+   "type": "collective",
+   "evenements": [],
+   "lieu": "Espace Monte-Cristo, Paris 20e",
+   "ville": "Paris",
+   "resume": "Sculpture contemporaine. Exposition prolongée jusqu'au 28 mars.",
+   "visuel": "https://fondationvilladatris.fr/wp-content/uploads/2026/05/3.jpg"
+  },
+  {
+   "id": "ici--from-rasht",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "ici",
+   "titre": "From Rasht",
+   "debut": "2026-10-17",
+   "fin": "2027-02-07",
+   "lien": "https://www.institut-cultures-islam.org/expositions/from-rasht-darius-dolatyari-dolatdoust/",
+   "artistes": [
+    "Darius Dolatyari-Dolatdoust"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.institut-cultures-islam.org/ICI2022/fichiers/uploads/2026/09/Carre-web-1024x1024.jpg"
+  },
+  {
+   "id": "fondation-cartier--le-style-dans-le-viseur",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "fondation-cartier",
+   "titre": "Le Style dans le viseur",
+   "debut": "2026-10-19",
+   "fin": "2027-03-31",
+   "lien": "https://www.fondationcartier.com/programme/exposition/james-barnor-le-style-dans-le-viseur",
+   "artistes": [
+    "James Barnor"
+   ],
+   "commissaires": [],
+   "type": "personnelle",
+   "evenements": [],
+   "visuel": "https://www.fondationcartier.com/img/11060a95-9211-4d53-b4e8-045a6c48a055/rosemarie-thompson-cover-girl-de-drum-photographie-e-sur-grays-inn-road-londres-pour-la-couverture-de-l-e-dition-nige-riane-de-drum-de-juin-1967.jpg?fm=jpg&q=80&fit=max&crop=1000%2C562%2C0%2C151&w=1000"
+  },
+  {
+   "id": "fondation-cartier--la-nocturne-avec-flur-2027-01-08",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "fondation-cartier",
+   "genre": "evenement",
+   "titre": "La nocturne avec FLUR",
+   "debut": "2027-01-08",
+   "fin": "2027-01-08",
+   "heure": "19:00",
+   "lien": "https://www.fondationcartier.com/programme/evenements/nocturne/la-nocturne-avec-flur",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://www.fondationcartier.com/img/b5b6d4df-1dba-49a8-bed0-fbd718712dad/flur-credits-photo-olivier-brissett.jpeg?fm=jpg&q=80&fit=max&crop=1280%2C719%2C0%2C27&w=1000"
+  },
+  {
+   "id": "musee-picasso--harlem-renaissance-modernites-noires",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "titre": "Harlem Renaissance, modernités noires",
+   "debut": "2027-03-31",
+   "fin": "2027-08-29",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/harlem-renaissance-modernites-noires/",
+   "artistes": [
+    "Aaron Douglas",
+    "William H. Johnson",
+    "Elizabeth Catlett",
+    "Charles White",
+    "Archibald Motley",
+    "Beauford Delaney",
+    "Jacob Lawrence"
+   ],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/0261_johnson_jitterbugs-III_bridgeman.jpg"
+  },
+  {
+   "id": "musee-picasso--soiree-poesie-jerome-game-et-michele-metail-2027-01-14",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "genre": "evenement",
+   "titre": "Soirée poésie : Jérôme Game et Michèle Métail",
+   "debut": "2027-01-14",
+   "fin": "2027-01-14",
+   "heure": "",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/soiree-poesie-jerome-game-sonate-process-et-michele-metail-a-la-lettre-extrait-du-poeme-infini/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "musee-picasso--conference-d-alain-schnapp-la-resistance-des-ruines-de-la-prehistoire--2027-01-27",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "genre": "evenement",
+   "titre": "Conférence d'Alain Schnapp : La résistance des ruines, de la préhistoire au XXIe siècle",
+   "debut": "2027-01-27",
+   "fin": "2027-01-27",
+   "heure": "",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/conference-dalain-schnapp-la-resistance-des-ruines-de-la-prehistoire-au-xxie-siecle/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "musee-picasso--les-hybrides-nicolas-huchard-2027-02-01",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "genre": "evenement",
+   "titre": "Les Hybrides : Nicolas Huchard",
+   "debut": "2027-02-01",
+   "fin": "2027-02-01",
+   "heure": "",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/nicolas-huchard-les-hybrides/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "musee-picasso--les-hybrides-sophye-soliveau-2027-04-26",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "musee-picasso",
+   "genre": "evenement",
+   "titre": "Les Hybrides : Sophye Soliveau",
+   "debut": "2027-04-26",
+   "fin": "2027-04-26",
+   "heure": "",
+   "lien": "https://www.museepicassoparis.fr/fr/agenda/sophye-soliveau-les-hybrides/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "beaux-arts-paris--gina-pane-a-hot-afternoon-2027-01-30",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "beaux-arts-paris",
+   "genre": "evenement",
+   "titre": "Gina Pane. A Hot Afternoon",
+   "debut": "2027-01-30",
+   "fin": "2027-01-30",
+   "heure": "12:00",
+   "lien": "https://beauxartsparis.fr/en/exposition-simple/gina-pane-hot-afternoon",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": [],
+   "visuel": "https://beauxartsparis.fr/sites/default/files/styles/large/public/2026-11/Header-actu-gina-pane-1170x500.jpg?itok=1zSwg7kX"
+  },
+  {
+   "id": "chasse-nature--les-visites-particulieres-2027-01-13",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "chasse-nature",
+   "genre": "evenement",
+   "titre": "Les visites particulières",
+   "debut": "2027-01-13",
+   "fin": "2027-01-13",
+   "heure": "19:00",
+   "lien": "https://www.chassenature.org/en/rendez-vous/les-visites-particulieres-2",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--presentation-du-livre-de-jean-baptiste-carobolante-la-peinture-de-mass-2027-01-05",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Présentation du livre de Jean-Baptiste Carobolante, La peinture de masse",
+   "debut": "2027-01-05",
+   "fin": "2027-01-05",
+   "heure": "12:45",
+   "lien": "https://www.inha.fr/agenda/presentation-de-louvrage-de-jean-baptiste-carobolante-la-peinture-de-masse-art-et-societe-de-consommation-2026/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--objets-minoritaires-etudier-et-exposer-des-vies-non-normatives-2027-01-13",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Objets minoritaires ? Étudier et exposer des vies non-normatives",
+   "debut": "2027-01-13",
+   "fin": "2027-01-13",
+   "heure": "16:00",
+   "lien": "https://www.inha.fr/agenda/objets-minoritaires-etudier-et-exposer-des-vies-non-normatives/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--desaliener-l-art-brut-entre-soin-et-reparation-2027-01-14",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Désaliéner l'art brut : entre soin et réparation",
+   "debut": "2027-01-14",
+   "fin": "2027-01-14",
+   "heure": "18:30",
+   "lien": "https://www.inha.fr/agenda/desaliener-lart-brut-entre-soin-et-reparation/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--presentation-du-livre-de-juliette-bessette-pop-ecologie-le-design-glob-2027-01-19",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Présentation du livre de Juliette Bessette, Pop Écologie. Le design global de John McHale",
+   "debut": "2027-01-19",
+   "fin": "2027-01-19",
+   "heure": "12:45",
+   "lien": "https://www.inha.fr/agenda/presentation-de-louvrage-de-juliette-bessette-pop-ecologie-le-design-global-de-john-mchale-2026/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--nuits-de-la-lecture-grandir-et-devenir-poete-au-liban-d-etel-adnan-2027-01-23",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Nuits de la lecture : Grandir et devenir poète au Liban, d'Etel Adnan",
+   "debut": "2027-01-23",
+   "fin": "2027-01-23",
+   "heure": "21:00",
+   "lien": "https://www.inha.fr/agenda/les-nuits-de-la-lecture-lenfance/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--faire-ecrire-et-transmettre-l-histoire-des-arts-a-madagascar-2027-01-26",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Faire, écrire et transmettre l'histoire des arts à Madagascar",
+   "debut": "2027-01-26",
+   "fin": "2027-01-26",
+   "heure": "17:00",
+   "lien": "https://www.inha.fr/agenda/faire-ecrire-et-transmettre-lhistoire-des-arts-a-madagascar-autour-de-la-bourse-yavarhoussen/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--notes-preliminaires-pour-un-manifeste-noir-de-rasheed-araeen-presentat-2027-02-02",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Notes préliminaires pour un manifeste noir, de Rasheed Araeen : présentation de l'édition critique",
+   "debut": "2027-02-02",
+   "fin": "2027-02-02",
+   "heure": "12:45",
+   "lien": "https://www.inha.fr/agenda/presentation-de-ledition-critique-des-notes-preliminaires-pour-un-manifeste-noir-de-rasheed-araeen-2026/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--debat-public-de-la-revue-perspective-formes-animales-2027-02-02",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Débat public de la revue Perspective : Formes animales",
+   "debut": "2027-02-02",
+   "fin": "2027-02-02",
+   "heure": "18:30",
+   "lien": "https://www.inha.fr/agenda/debat-public-de-perspective-no-2027-2-formes-animales/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "inha--espaces-de-solidarite-socialiste-art-et-architecture-entre-l-est-et-le-2027-02-10",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "inha",
+   "genre": "evenement",
+   "titre": "Espaces de solidarité socialiste : art et architecture entre l'Est et le Sud",
+   "debut": "2027-02-10",
+   "fin": "2027-02-10",
+   "heure": "14:00",
+   "lien": "https://www.inha.fr/agenda/espaces-de-solidarite-socialiste-art-et-architecture-entre-lest-et-le-sud/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "",
+   "evenements": []
+  },
+  {
+   "id": "espace-niemeyer--1936-2026-resonances-le-monde-en-question",
+   "vu_le": "2026-12-29T22:36:47Z",
+   "inst": "espace-niemeyer",
+   "titre": "1936/2026, Résonances. Le monde en question",
+   "debut": "2026-10-22",
+   "fin": "2027-01-11",
+   "lien": "https://espace-niemeyer.fr/evenements/1936-2026-resonances/",
+   "artistes": [],
+   "commissaires": [],
+   "type": "collective",
+   "evenements": [],
+   "visuel": "https://espace-niemeyer.fr/wp-content/uploads/2026/10/slide8resonnace.jpg"
+  }
+ ]
+}

@@ -283,7 +283,7 @@ function itemFor(kind, f) {
       sub = [fld.institution, fld.ville];
       right = h("span", { class: "year" }, (fld.visite || "").slice(0, 4) || "—");
     } else {
-      sub = [fld.institution, fld.ville, fld.debut || fld.fin ? (fld.debut ? "du " + fmtDate(fld.debut) + " " : "") + (fld.fin ? "au " + fmtDate(fld.fin) : "") : ""];
+      sub = [fld.institution, fld.ville, fld.debut && fld.debut === fld.fin ? "le " + fmtDate(fld.debut) + (fld.heure ? " à " + fld.heure.replace(":", "h") : "") : fld.debut || fld.fin ? (fld.debut ? "du " + fmtDate(fld.debut) + " " : "") + (fld.fin ? "au " + fmtDate(fld.fin) : "") : ""];
       right = endBadge(fld.fin);
     }
   } else if (kind === "livre") sub = [fld.annee, fld.editeur];
@@ -293,7 +293,7 @@ function itemFor(kind, f) {
   else if (kind === "musique") sub = [splitNames(fld.genres).join(", ")];
   if (kind === "expo" && fld.type) sub.unshift(fld.type === "collective" ? "Collective" : "Personnelle");
   return h("a", { class: "item", href: "#/fiche/" + f.id },
-    thumb(f.cover),
+    !f.cover && fld.visuel ? remoteThumb(fld.visuel, "") : thumb(f.cover),
     h("div", { class: "grow" }, h("div", { class: "t" }, f.title), h("div", { class: "quiet small" }, sub.filter(Boolean).join(" · "))),
     right);
 }
@@ -350,6 +350,7 @@ async function viewList(kind) {
     h("div", { class: "row between" }, h("h1", {}, def.many), newFicheButton(kind)),
     kind === "film" ? h("div", { class: "seg" }, h("button", { type: "button", class: "on" }, "Mes films"),
       h("button", { type: "button", onclick: () => { location.hash = "#/letterboxd"; } }, "Letterboxd")) : null,
+    kind === "expo" ? await veilleCard() : null,
     seg, search, results));
 }
 
@@ -916,7 +917,7 @@ async function viewSettings() {
       h("button", { class: "btn", type: "button", onclick: () => restoreInput.click() }, "Choisir un fichier .zip"), restoreInput),
     h("div", { class: "card stack", style: "gap:6px" },
       h("div", { class: "t" }, "Stockage"),
-      h("div", { class: "quiet small" }, "Tes fiches et tes fichiers sont enregistrés sur cet appareil uniquement. Rien n'est envoyé sur internet."),
+      h("div", { class: "quiet small" }, "Tes fiches et tes fichiers sont enregistrés sur cet appareil uniquement. Rien n'est envoyé sur internet. La veille des expositions télécharge seulement une liste publique, et affiche ses miniatures depuis les sites des lieux."),
       est ? h("div", { class: "quiet small" }, "Espace utilisé : " + mo(est.usage || 0) + (est.quota ? " sur " + mo(est.quota) + " disponibles pour l'app" : "")) : null,
       h("div", { class: "quiet small" }, etat.persisted ? "Stockage permanent accordé par iOS." : "Stockage permanent pas encore accordé : ouvre l'app depuis l'écran d'accueil et fais des sauvegardes régulières."),
       h("div", { class: "quiet small" }, fiches.length + " fiches · version " + APP_VERSION))));
@@ -924,7 +925,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "4";
+const APP_VERSION = "5";
 
 async function route() {
   clearTimeout(pollTimer);
@@ -948,6 +949,8 @@ async function route() {
     else if (page === "dossier" && arg) await viewDossier(arg);
     else if (page === "texte" && arg) await viewTexte(arg);
     else if (page === "call") await viewCall();
+    else if (page === "veille") await viewVeille();
+    else if (page === "institutions") await viewInstitutions();
     else await viewArchive();
   } catch (e) {
     app.replaceChildren(h("div", { class: "note" }, "Un problème est survenu : " + e.message));

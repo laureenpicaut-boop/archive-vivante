@@ -1,0 +1,349 @@
+{
+ "pages_generales": [
+  "https://expo.paris/grandes-expositions-paris-a-venir",
+  "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/guides/58381-which-exhibitions-to-see-in-2027-the-most-anticipated-shows-at-paris-museums"
+ ],
+ "institutions": [
+  {
+   "id": "mep",
+   "nom": "MEP, Maison européenne de la photographie",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.mep-fr.org",
+   "pages": [
+    "https://www.mep-fr.org",
+    "https://apps.thomashammoudi.com/expositions/lieu/mep-paris",
+    "https://www.offi.fr/expositions-musees/maison-europeenne-de-la-photographie-2699.html"
+   ]
+  },
+  {
+   "id": "bourse-de-commerce",
+   "nom": "Bourse de Commerce, Pinault Collection",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.pinaultcollection.com",
+   "pages": [
+    "https://www.pinaultcollection.com",
+    "https://www.offi.fr/expositions-musees/bourse-de-commerce-pinault-collection-6929.html"
+   ]
+  },
+  {
+   "id": "grand-palais",
+   "nom": "Grand Palais",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.grandpalais.fr",
+   "pages": [
+    "https://www.grandpalais.fr",
+    "https://www.offi.fr/expositions-musees/grand-palais-5399.html"
+   ]
+  },
+  {
+   "id": "petit-palais",
+   "nom": "Petit Palais",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.petitpalais.paris.fr",
+   "pages": [
+    "https://www.petitpalais.paris.fr",
+    "https://www.petitpalais.paris.fr/en/expositions",
+    "https://www.offi.fr/expositions-musees/petit-palais-2991.html"
+   ]
+  },
+  {
+   "id": "cite-internationale-des-arts",
+   "nom": "Cité internationale des arts",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.citeinternationaledesarts.fr",
+   "pages": [
+    "https://www.citeinternationaledesarts.fr",
+    "https://www.citeinternationaledesarts.fr/en/type/group-exhibition/"
+   ]
+  },
+  {
+   "id": "villa-datris",
+   "nom": "Fondation Villa Datris",
+   "ville": "L'Isle-sur-la-Sorgue",
+   "pays": "France",
+   "site": "https://fondationvilladatris.fr",
+   "pages": [
+    "https://fondationvilladatris.fr",
+    "https://fondationvilladatris.fr/espace-monte-cristo/exposition/"
+   ]
+  },
+  {
+   "id": "institut-giacometti",
+   "nom": "Institut Giacometti",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.fondation-giacometti.fr",
+   "pages": [
+    "https://www.fondation-giacometti.fr",
+    "https://www.offi.fr/expositions-musees/institut-giacometti-6815.html"
+   ]
+  },
+  {
+   "id": "frac-idf",
+   "nom": "Frac Île-de-France",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://fraciledefrance.com",
+   "pages": [
+    "https://fraciledefrance.com",
+    "https://fraciledefrance.com/en/programme"
+   ]
+  },
+  {
+   "id": "gaite-lyrique",
+   "nom": "Gaîté Lyrique",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.gaite-lyrique.net",
+   "pages": [
+    "https://www.gaite-lyrique.net"
+   ]
+  },
+  {
+   "id": "ici",
+   "nom": "Institut des Cultures d'Islam",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.institut-cultures-islam.org",
+   "pages": [
+    "https://www.institut-cultures-islam.org",
+    "https://www.offi.fr/expositions-musees/institut-des-cultures-dislam-3645.html",
+    "https://75.agendaculturel.fr/institut-des-cultures-de-l-islam"
+   ]
+  },
+  {
+   "id": "perrotin",
+   "nom": "Galerie Perrotin",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.perrotin.com",
+   "pages": [
+    "https://www.perrotin.com",
+    "https://ocula.com/art-galleries/perrotin/exhibitions/",
+    "https://www.galleriesnow.net/exhibitions/paris/"
+   ]
+  },
+  {
+   "id": "lelong",
+   "nom": "Galerie Lelong",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.galerie-lelong.com",
+   "pages": [
+    "https://www.galerie-lelong.com",
+    "https://www.galerie-lelong.com/en/exposition"
+   ]
+  },
+  {
+   "id": "cartier-bresson",
+   "nom": "Fondation Henri Cartier-Bresson",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.henricartierbresson.org",
+   "pages": [
+    "https://www.henricartierbresson.org",
+    "https://www.offi.fr/expositions-musees/fondation-henri-cartier-bresson-2335.html"
+   ]
+  },
+  {
+   "id": "galliera",
+   "nom": "Palais Galliera",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.palaisgalliera.paris.fr",
+   "pages": [
+    "https://www.palaisgalliera.paris.fr"
+   ]
+  },
+  {
+   "id": "fondation-cartier",
+   "nom": "Fondation Cartier pour l'art contemporain",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.fondationcartier.com",
+   "pages": [
+    "https://www.fondationcartier.com",
+    "https://www.sortiraparis.com/lieux/51695-fondation-cartier-pour-l-art-contemporain"
+   ]
+  },
+  {
+   "id": "almine-rech",
+   "nom": "Galerie Almine Rech",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.alminerech.com",
+   "pages": [
+    "https://www.alminerech.com",
+    "https://ocula.com/art-galleries/almine-rech-gallery/"
+   ]
+  },
+  {
+   "id": "bnf",
+   "nom": "BnF, Bibliothèque nationale de France",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.bnf.fr",
+   "pages": [
+    "https://www.bnf.fr",
+    "https://www.bnf.fr/fr/agenda/expositions",
+    "https://www.bnf.fr/fr/agenda/evenements"
+   ]
+  },
+  {
+   "id": "musee-picasso",
+   "nom": "Musée Picasso",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.museepicassoparis.fr",
+   "pages": [
+    "https://www.museepicassoparis.fr",
+    "https://www.offi.fr/expositions-musees/musee-picasso-2998.html"
+   ]
+  },
+  {
+   "id": "musee-du-luxembourg",
+   "nom": "Musée du Luxembourg",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://museeduluxembourg.fr",
+   "pages": [
+    "https://museeduluxembourg.fr"
+   ]
+  },
+  {
+   "id": "beaux-arts-paris",
+   "nom": "Beaux-Arts de Paris",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://beauxartsparis.fr",
+   "pages": [
+    "https://beauxartsparis.fr",
+    "https://www.beauxartsparis.fr/en/agenda"
+   ]
+  },
+  {
+   "id": "quai-branly",
+   "nom": "Musée du quai Branly – Jacques Chirac",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.quaibranly.fr",
+   "pages": [
+    "https://www.quaibranly.fr",
+    "https://www.quaibranly.fr/fr/expositions-evenements/au-musee/expositions",
+    "https://quaibranly.fr/fr/agenda"
+   ]
+  },
+  {
+   "id": "chasse-nature",
+   "nom": "Musée de la Chasse et de la Nature",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.chassenature.org",
+   "pages": [
+    "https://www.chassenature.org",
+    "https://chassenature.org/en"
+   ]
+  },
+  {
+   "id": "palais-de-tokyo",
+   "nom": "Palais de Tokyo",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://palaisdetokyo.com",
+   "pages": [
+    "https://palaisdetokyo.com",
+    "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905.html"
+   ]
+  },
+  {
+   "id": "jeu-de-paume",
+   "nom": "Jeu de Paume",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://jeudepaume.org",
+   "pages": [
+    "https://jeudepaume.org",
+    "https://jeudepaume.org/agenda"
+   ]
+  },
+  {
+   "id": "inha",
+   "nom": "INHA, Institut national d'histoire de l'art",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.inha.fr",
+   "pages": [
+    "https://www.inha.fr"
+   ]
+  },
+  {
+   "id": "templon",
+   "nom": "Galerie Templon",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.templon.com",
+   "pages": [
+    "https://www.templon.com",
+    "https://www.templon.com/exhibitions/"
+   ]
+  },
+  {
+   "id": "maison-populaire",
+   "nom": "Maison populaire",
+   "ville": "Montreuil",
+   "pays": "France",
+   "site": "https://www.maisonpop.fr",
+   "pages": [
+    "https://www.maisonpop.fr",
+    "https://www.maisonpop.fr/-expositions-"
+   ]
+  },
+  {
+   "id": "ferme-du-buisson",
+   "nom": "La Ferme du Buisson",
+   "ville": "Noisiel",
+   "pays": "France",
+   "site": "https://www.lafermedubuisson.com",
+   "pages": [
+    "https://www.lafermedubuisson.com",
+    "https://www.lafermedubuisson.com/fr/centre_d_art"
+   ]
+  },
+  {
+   "id": "espace-niemeyer",
+   "nom": "Espace Niemeyer",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://espace-niemeyer.fr",
+   "pages": [
+    "https://espace-niemeyer.fr"
+   ]
+  },
+  {
+   "id": "cite-architecture",
+   "nom": "Cité de l'architecture et du patrimoine",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.citedelarchitecture.fr",
+   "pages": [
+    "https://www.citedelarchitecture.fr",
+    "https://www.citedelarchitecture.fr/en/agenda?date=tout"
+   ]
+  },
+  {
+   "id": "arc-de-triomphe",
+   "nom": "Arc de Triomphe",
+   "ville": "Paris",
+   "pays": "France",
+   "site": "https://www.paris-arc-de-triomphe.fr",
+   "pages": [
+    "https://www.paris-arc-de-triomphe.fr"
+   ]
+  }
+ ]
+}

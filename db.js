@@ -83,7 +83,7 @@ const BIBLIO_KINDS = ["livre", "podcast", "film", "serie", "doc", "musique"];
 
 // ---------- préférences (sur cet appareil) ----------
 
-const PREF_DEFAULTS = { theme: "beige", accent: "bleu", font: "systeme", size: "normale", quality: "allegee", lastBackup: "" };
+const PREF_DEFAULTS = { theme: "beige", accent: "bleu", font: "systeme", size: "normale", quality: "allegee", lastBackup: "", veilleVue: "" };
 function getPref(k) { try { return localStorage.getItem("av-" + k) || PREF_DEFAULTS[k]; } catch (e) { return PREF_DEFAULTS[k]; } }
 function setPref(k, v) { try { localStorage.setItem("av-" + k, v); } catch (e) { /* ignoré */ } }
 
@@ -327,7 +327,7 @@ function summary(f) {
   const media = f.media || [];
   const cover = media.find((m) => m.star && ["couverture", "affiche"].includes(m.type)) ||
     media.find((m) => ["couverture", "affiche", "pochette", "photo", "vue"].includes(m.type)) || media[0];
-  let search = [f.title, Object.values(f.fields || {}).join(" "), f.notes, f.critique, media.map((m) => m.ocr || "").join(" ")]
+  let search = [f.title, Object.entries(f.fields || {}).filter(([k]) => k !== "veille" && k !== "visuel").map(([, v]) => v).join(" "), f.notes, f.critique, media.map((m) => m.ocr || "").join(" ")]
     .join(" ");
   search = fold(search);
   return { id: f.id, kind: f.kind, title: f.title, status: f.status, fields: f.fields || {}, count: media.length,
