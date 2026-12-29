@@ -319,3 +319,5 @@ a.t { color: var(--ink); }
 .cartel-choice .thumb { width: 100%; }
 .cartel-choice.on { border-color: var(--accent); background: var(--accent-soft); }
 .cartel-choice.none { justify-content: center; align-items: center; color: var(--quiet); flex-basis: 110px; }
+.cover-remote.wide .thumb { width: 120px; aspect-ratio: 4/3; }
+.note .cartel-choice { background: var(--card); }

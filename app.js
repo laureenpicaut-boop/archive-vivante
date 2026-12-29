@@ -675,7 +675,12 @@ function cartelCaption(f, m) {
   const c = cartelOf(f, m);
   return c ? h("div", { class: "caption" }, cartelLines(c, 2).join(" · ") || "Cartel lié") : null;
 }
-const looksLikeCartel = (m) => m.kind !== "pdf" && m.type === "autre" && (m.ocr || "").replace(/\s+/g, " ").trim().length >= 25;
+// Un cartel : un peu de texte (25 à 500 signes, 12 lignes au plus). Au-delà, c'est plutôt un texte de salle.
+const looksLikeCartel = (m) => {
+  if (m.kind === "pdf" || m.type !== "autre") return false;
+  const t = (m.ocr || "").replace(/[ \t]+/g, " ").trim();
+  return t.length >= 25 && t.length <= 500 && t.split("\n").filter((l) => l.trim()).length <= 12;
+};
 
 // Propose pour chaque œuvre le cartel le plus probable : celui photographié juste avant ou juste après,
 // pas déjà pris, avec un bonus quand le cartel nomme un artiste de l'expo.
@@ -746,8 +751,17 @@ async function openCartels(ficheId, rerender) {
   viewer.replaceChildren(h("div", { class: "side cover-side" },
     h("div", { class: "row between" }, h("strong", {}, "Cartels et œuvres"), h("button", { class: "btn", type: "button", onclick: close }, "Fermer")),
     h("div", { class: "quiet small" }, "L'app lit le texte des cartels sur ton téléphone. Elle propose pour chaque œuvre le cartel photographié juste avant ou juste après. Le texte du cartel devient la légende de la photo."),
-    guess.length ? h("div", { class: "note row between" }, h("span", {}, guess.length + (guess.length > 1 ? " photos ressemblent à des cartels (elles contiennent du texte)." : " photo ressemble à un cartel (elle contient du texte).")),
-      h("button", { class: "btn primary", type: "button", onclick: async () => { for (const m of guess) await api("PUT", "media/" + f.id + "/" + m.id, { type: "cartel" }); again(); } }, "Les classer en cartels")) : null,
+    guess.length ? (() => {
+      const keep = new Set(guess.map((m) => m.id));
+      return h("div", { class: "note stack", style: "gap:8px" },
+        h("span", {}, guess.length + (guess.length > 1 ? " photos ressemblent à des cartels (un peu de texte). Décoche celles qui n'en sont pas." : " photo ressemble à un cartel (un peu de texte).")),
+        h("div", { class: "cartel-strip" }, guess.map((m) => h("label", { class: "cartel-choice on" },
+          h("span", { class: "thumb", "data-media": m.id }),
+          h("span", { class: "row", style: "gap:6px;flex-wrap:nowrap;align-items:flex-start" },
+            h("input", { type: "checkbox", checked: true, onchange: (e) => { if (e.target.checked) keep.add(m.id); else keep.delete(m.id); e.target.closest(".cartel-choice").classList.toggle("on", e.target.checked); } }),
+            h("span", { class: "small" }, cartelLines(m, 2).join(" · ")))))),
+        h("div", {}, h("button", { class: "btn primary", type: "button", onclick: async () => { for (const id of keep) await api("PUT", "media/" + f.id + "/" + id, { type: "cartel" }); again(); } }, "Classer en cartels")));
+    })() : null,
     !oeuvres.length ? h("div", { class: "empty" }, "Classe d'abord tes photos d'œuvres dans « Œuvres » (sous la vignette, ou avec « Sélectionner »).") : null,
     nProps > 1 ? h("div", {}, h("button", { class: "btn primary", type: "button", onclick: async () => { for (const o of oeuvres) if (props[o.id]) await linkCartel(f, o, props[o.id]); again(); } }, "Accepter les " + nProps + " propositions")) : null,
     oeuvres.length && !cartels.length && !guess.length ? h("div", { class: "quiet small" }, "Aucun cartel dans cette fiche pour l'instant.") : null,
@@ -791,13 +805,13 @@ function expoPresentation(f, save) {
         await save({ fields: { resume: ta.value.trim(), source: u && u.startsWith("https://") ? u : "" } }); viewFiche(f.id);
       } }, "Enregistrer"), h("button", { class: "btn", type: "button", onclick: () => viewFiche(f.id) }, "Annuler")));
   };
-  box.append(
+  box.append(...[
     h("div", { class: "row between" }, h("div", { class: "label" }, "Présentation"), h("button", { class: "btn ghost", type: "button", onclick: edit }, fld.resume ? "Modifier" : "Ajouter un résumé")),
     lieu ? h("div", { class: "t" }, lieu) : null,
     dates ? h("div", { class: "quiet small" }, dates) : null,
     fld.resume ? text : h("div", { class: "quiet small" }, "La veille remplit le résumé depuis le site du lieu quand elle le trouve. Tu peux aussi l'ajouter toi-même."),
     fld.resume ? more : null,
-    /^https:\/\//.test(fld.source || "") ? h("a", { class: "small", href: fld.source, target: "_blank", rel: "noopener noreferrer" }, "Source : " + siteHost(fld.source) + " ↗") : null);
+    /^https:\/\//.test(fld.source || "") ? h("a", { class: "small", href: fld.source, target: "_blank", rel: "noopener noreferrer" }, "Source : " + siteHost(fld.source) + " ↗") : null].filter(Boolean));
   return box;
 }
 
@@ -920,7 +934,8 @@ async function viewFiche(id) {
   let f;
   try { f = await api("GET", "fiches/" + id); }
   catch (e) { app.replaceChildren(h("div", { class: "empty" }, "Fiche introuvable.")); return; }
-  const rerender = () => { if (location.hash === "#/fiche/" + id && viewer.hidden) viewFiche(id); };
+  // Pas de rafraîchissement automatique pendant que tu modifies la présentation : ton brouillon resterait perdu.
+  const rerender = () => { if (location.hash === "#/fiche/" + id && viewer.hidden && !document.querySelector(".presentation textarea")) viewFiche(id); };
   if (mediaSel.fiche && mediaSel.fiche !== id) { mediaSel.fiche = null; mediaSel.ids.clear(); }
   const kind = f.kind;
   const placeKind = kind === "expo" || kind === "spectacle";
@@ -962,7 +977,8 @@ async function viewFiche(id) {
       h("span", {}, h("span", { class: "t" }, "Cartels et œuvres"), h("span", { class: "quiet small", style: "display:block" },
         nOeuvres ? nLinked + " sur " + nOeuvres + (nOeuvres > 1 ? " œuvres ont leur cartel" : " œuvre a son cartel") : nGuess + (nGuess > 1 ? " photos ressemblent à des cartels" : " photo ressemble à un cartel"))),
       h("span", {}, "Lier ›")) : null;
-    body = tab === "notes" ? [tabs, h("div", { class: "card stack", style: "gap:10px" }, h("div", { class: "label" }, "Ma note"), heartsInput(f, () => viewFiche(id))),
+    body = tab === "notes" ? [tabs, h("div", { class: "card stack", style: "gap:10px" }, h("div", { class: "label" }, "Ma note"),
+        f.status === "vue" ? heartsInput(f, () => viewFiche(id)) : h("div", { class: "quiet small" }, "Tu pourras noter l'expo une fois vue. Note déjà ici ce que tu en attends.")),
       h("div", { class: "label" }, "Mes commentaires"), notesArea(f, "notes", "Ce que tu en as pensé, ce qui t'a marquée, des liens…")]
       : [tabs, mediaSections(f, rerender, upload("autre", f.status === "vue" ? "Ajoute tes photos de l'expo : vues, œuvres, cartels, le livret ou le catalogue en PDF" : "Ajoute l'affiche, le livret ou des documents ; tes photos de visite s'ajouteront ici aussi"),
         "Chaque fichier arrive dans « Autres » (un PDF dans « Livret ») : choisis son type sous la vignette. Une photo avec du texte peut être un cartel : « Cartels et œuvres » les repère et les lie aux œuvres."), cartelBtn];
@@ -1013,7 +1029,7 @@ async function viewFiche(id) {
     backLink(listHref(kind), def.many),
     h("div", { class: "row", style: "align-items:flex-start;flex-wrap:nowrap;gap:14px" },
       coverMedia ? h("button", { class: "thumb cover", type: "button", "aria-label": "Voir la couverture", "data-media": coverMedia.id, onclick: () => openViewer(id, coverMedia, f, rerender) })
-        : f.fields.couverture_url ? h("div", { class: "cover-remote" }, remoteThumb(f.fields.couverture_url, "")) : null,
+        : f.fields.couverture_url || f.fields.visuel ? h("div", { class: "cover-remote" + (f.fields.visuel && !f.fields.couverture_url ? " wide" : "") }, remoteThumb(f.fields.couverture_url || f.fields.visuel, f.fields.institution || "")) : null,
       h("div", { class: "stack", style: "gap:8px;flex:1;min-width:0" }, title,
       h("div", { class: "row" }, status, expoType,
         kind === "expo" ? h("button", { type: "button", class: "heart-btn inline" + (f.fields.coeur === "1" ? " on" : ""), "aria-pressed": f.fields.coeur === "1" ? "true" : "false",
