@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-29T22:36:47Z",
+ "maj": "2026-12-29T22:58:24Z",
  "expositions": [
   {
    "id": "mep--penn-fashion",
@@ -12,7 +12,10 @@
    "artistes": [
     "Irving Penn"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Pascal Hoël",
+    "Frédérique Dolivet"
+   ],
    "type": "personnelle",
    "evenements": [
     {
@@ -39,7 +42,13 @@
    "debut": "2026-09-30",
    "fin": "2027-01-17",
    "lien": "https://www.mep-fr.org/event/vetement-du-quotidien/",
-   "artistes": [],
+   "artistes": [
+    "Despatin & Gobeli",
+    "Ralph Gibson",
+    "August Sander",
+    "Albrecht Tübke",
+    "Xavier Zimmermann"
+   ],
    "commissaires": [],
    "type": "",
    "evenements": [],
@@ -193,7 +202,89 @@
    "debut": "2026-10-07",
    "fin": "2027-01-18",
    "lien": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me",
-   "artistes": [],
+   "artistes": [
+    "Laure Albin Guillot",
+    "Manuel Alvarez Bravo",
+    "Eugène Atget",
+    "Richard Avedon",
+    "Edmond Bacot",
+    "Cecil Beaton",
+    "Werner Bischof",
+    "Erwin Blumenfeld",
+    "Constantin Brancusi",
+    "Steffi Brandl",
+    "Claude Cahun",
+    "Julia Margaret Cameron",
+    "George Frederic Cannons",
+    "Robert Capa",
+    "Henri Cartier-Bresson",
+    "Maurizio Cattelan",
+    "Coleman Collins",
+    "Robert Cumming",
+    "Imogen Cunningham",
+    "Raymond Depardon",
+    "Máté Dobokay",
+    "Robert Doisneau",
+    "František Drtikol",
+    "Pierre Dubreuil",
+    "Guillaume Duchenne de Boulogne",
+    "John Edmonds",
+    "El Lissitzky",
+    "Walker Evans",
+    "Roger Fenton",
+    "Jaromír Funke",
+    "Maurice Goldberg",
+    "Nan Goldin",
+    "Horst P. Horst",
+    "Peter Hujar",
+    "Constantin Joffé",
+    "André Kertész",
+    "Rudolf Koppitz",
+    "Tarrah Krajnak",
+    "Barbara Kruger",
+    "Germaine Krull",
+    "Dorothea Lange",
+    "Louise Lawler",
+    "Gustave Le Gray",
+    "Annie Leibovitz",
+    "Zoe Leonard",
+    "Sherrie Levine",
+    "Dora Maar",
+    "Man Ray",
+    "Boris Mikhaïlov",
+    "Lee Miller",
+    "Tyler Mitchell",
+    "Zanele Muholi",
+    "Ugo Mulas",
+    "Youssef Nabil",
+    "Lusha Nelson",
+    "Helmut Newton",
+    "Meret Oppenheim",
+    "Paul Outerbridge",
+    "Irving Penn",
+    "Eileen Quinlan",
+    "Wladimir Rehbinder",
+    "Jack Robinson",
+    "Aleksandr Rodchenko",
+    "August Sander",
+    "Francesco Scavullo",
+    "Sherril Schell",
+    "Karl Schenker",
+    "Ernst Schneider",
+    "Cindy Sherman",
+    "Dayanita Singh",
+    "Edward Steichen",
+    "Alfred Stieglitz",
+    "Paul Strand",
+    "Paul Stone Raymor",
+    "Hiroshi Sugimoto",
+    "Wolfgang Tillmans",
+    "Deborah Turbeville",
+    "Danh Võ",
+    "Weegee",
+    "Edward Weston",
+    "Francesca Woodman"
+   ],
    "commissaires": [
     "Matthieu Humery",
     "Lola Regard"
@@ -247,7 +338,9 @@
    "artistes": [
     "Mika Ninagawa"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Lena Fritsch"
+   ],
    "type": "personnelle",
    "evenements": [],
    "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-08/visuel_fleurs_denses_mika_ninagawa_exposition_grandpalais_2026.jpg?h=048bbf43&itok=W7vIpFTm"
@@ -260,8 +353,20 @@
    "debut": "2026-12-09",
    "fin": "2027-03-21",
    "lien": "https://www.grandpalais.fr/fr/programme/girls-adolescence-mode-rebellion",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Louise Bourgeois",
+    "Sofia Coppola",
+    "Martin Margiela",
+    "Simone Rocha",
+    "Jenny Fax",
+    "Nathanaëlle Herbelin",
+    "Roni Horn",
+    "Micaiah Carter",
+    "Jim Britt"
+   ],
+   "commissaires": [
+    "Elisa De Wyngaert"
+   ],
    "type": "collective",
    "evenements": [],
    "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-06/visuel_expo_girls-c-jim_britt.jpg?itok=LgZZLEzS"
@@ -351,7 +456,11 @@
    "artistes": [
     "Eva Gonzalès"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Annick Lemoine",
+    "Stéphanie Cantarutti",
+    "Fleur Roos Rosa de Carvalho"
+   ],
    "type": "personnelle",
    "evenements": [
     {
@@ -374,7 +483,9 @@
    "artistes": [
     "Prune Nourry"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Sixtine de Saint-Léger"
+   ],
    "type": "personnelle",
    "evenements": [],
    "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Prune%20Nourry%20-%20Jane%20Poupelet%20derni%C3%A8re%20version.png.webp?h=8981e320&itok=RKB312A9"
@@ -387,8 +498,20 @@
    "debut": "2026-11-10",
    "fin": "2027-04-25",
    "lien": "https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/bruxelles-1900",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Fernand Khnopff",
+    "James Ensor",
+    "Théo Van Rysselberghe"
+   ],
+   "commissaires": [
+    "Géraldine David",
+    "Sara Lammens",
+    "Annick Lemoine",
+    "Kim Oosterlinck",
+    "Anne-Charlotte Cathelineau",
+    "Davy Depelchin",
+    "Benjamin Foudral"
+   ],
    "type": "collective",
    "evenements": [],
    "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Format%20paysage%20site%20web%20%282%29.png.webp?h=f995c0c2&itok=KNWgZUqj"
@@ -625,7 +748,34 @@
    "debut": "2026-10-19",
    "fin": "2027-01-16",
    "lien": "https://ocula.com/art-galleries/perrotin/exhibitions/panorama/",
-   "artistes": [],
+   "artistes": [
+    "Jean-Marie Appriou",
+    "Iván Argote",
+    "Hernan Bas",
+    "Anna-Eva Bergman",
+    "Sophie Calle",
+    "Maurizio Cattelan",
+    "Johan Creten",
+    "Jean-Philippe Delhomme",
+    "Wim Delvoye",
+    "Mathilde Denize",
+    "Bernard Frize",
+    "Rao Fu",
+    "Nick Goss",
+    "Laurent Grasso",
+    "Hans Hartung",
+    "Jeppe Hein",
+    "Thilo Heinzmann",
+    "Devin B. Johnson",
+    "Klara Kristalova",
+    "Holly Lowen",
+    "Jean-Michel Othoniel",
+    "Jesús Rafael Soto",
+    "Josh Sperling",
+    "Xavier Veilhan",
+    "Bernar Venet",
+    "Wang Fanseng"
+   ],
    "commissaires": [],
    "type": "collective",
    "evenements": [],
@@ -657,11 +807,31 @@
    "debut": "2027-01-08",
    "fin": "2027-02-25",
    "lien": "https://ocula.com/art-galleries/perrotin/exhibitions/lautre-sentience/",
-   "artistes": [],
+   "artistes": [
+    "Jean-Marie Appriou",
+    "Iván Argote",
+    "Adam Bilardi",
+    "Serena Carone",
+    "Lynn Chadwick",
+    "Mark Dion",
+    "Jens Fänge",
+    "Alice Guittard",
+    "Charles Hascoët",
+    "Klara Kristalova",
+    "Xolo Cuintle",
+    "Hugo Canoilas",
+    "Maude Maris",
+    "Emilie-louise Gossiaux",
+    "Claudio Coltorti",
+    "Aline Bouvy",
+    "Joseph Beuys",
+    "Yayoi Kusama"
+   ],
    "commissaires": [],
    "type": "collective",
    "evenements": [],
-   "lieu": "76 rue de Turenne"
+   "lieu": "76 rue de Turenne",
+   "visuel": "https://files.ocula.com/ri/b4/b478a1fb-7b09-48b9-9c90-06e09939102a/1200/675/untitled.jpg"
   },
   {
    "id": "lelong--music-dance",
@@ -752,7 +922,10 @@
    "fin": "2027-02-14",
    "lien": "https://www.palaisgalliera.paris.fr/expositions/un-vestiaire-soi-feminites-dissidentes-au-19e-siecle",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Émilie Hammen",
+    "Marine Kisiel"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-06/Visuel%20deux%20femmes%20assises%2C%20BD.jpg.webp?itok=GLmHHsIn"
@@ -766,7 +939,10 @@
    "fin": "2027-10-17",
    "lien": "https://www.palaisgalliera.paris.fr/expositions/en-volume-donner-corps-la-mode",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Émilie Hammen",
+    "Marie-Laure Gutton"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-11/1.%20Heim%20Actualit%C3%A9%2C%20Robe%20de%20cocktail%2C%20printemps-%C3%A9t%C3%A9%2C%201952.%20Palais%20Galliera%2C%20mus%C3%A9e%20de%20la%20Mode%20de%20Paris..jpg.webp?itok=AMU5ea3g"
@@ -795,9 +971,21 @@
    "fin": "2027-02-28",
    "lien": "https://www.fondationcartier.com/programme/exposition/le-temps-des-recoltes-ibrahim-mahama",
    "artistes": [
-    "Ibrahim Mahama"
+    "Ibrahim Mahama",
+    "Dorothy Akpene Amenuke",
+    "Gideon Appah",
+    "James Barnor",
+    "Cercle d'Art des Travailleurs de Plantation Congolaise",
+    "Courage Dzidula Kpodo & Postbox Ghana",
+    "Zohra Opoku",
+    "Tjaša Rener",
+    "Feda Wardak"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Aby Gaye-Duparc",
+    "Jeanne Barral",
+    "Chiara Agradi"
+   ],
    "type": "personnelle",
    "evenements": [],
    "lieu": "2 place du Palais-Royal",
@@ -845,8 +1033,42 @@
    "debut": "2026-09-30",
    "fin": "2027-01-31",
    "lien": "https://www.bnf.fr/fr/agenda/photographies-japonaises-de-la-bibliotheque-nationale-de-france",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Shoji Ueda",
+    "Hiroshi Hamaya",
+    "Hiromi Tsuchida",
+    "Yoko Yamamoto",
+    "Shigeo Gocho",
+    "Tokuko Ushioda",
+    "Eikō Hosoe",
+    "Yuki Onodera",
+    "Mami Kiyoshi",
+    "Kenzo Takashima",
+    "Ihei Kimura",
+    "Yoshi Takata",
+    "Keiichi Tahara",
+    "Mamoru Sakamoto",
+    "Jun Shiraoka",
+    "Shōmei Tōmatsu",
+    "Yasuhiro Ishimoto",
+    "Takehiko Nakafuji",
+    "Sayuri Ichida",
+    "Hiroto Fujimoto",
+    "Kazuo Amemiya",
+    "Koichiro Kurita",
+    "Sayuki Inoue",
+    "Miho Kajioka",
+    "Mika Horie",
+    "Eriko Koga",
+    "Toshio Shibata",
+    "Satoru Kondo",
+    "Ken Domon",
+    "Yukari Chikura"
+   ],
+   "commissaires": [
+    "Héloïse Conésa",
+    "Dominique Versavel"
+   ],
    "type": "collective",
    "evenements": [],
    "lieu": "François-Mitterrand",
@@ -861,7 +1083,10 @@
    "fin": "2027-02-14",
    "lien": "https://www.bnf.fr/fr/agenda/georges-perec-modes-demploi",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Claire Lesage",
+    "Jean-Luc Joly"
+   ],
    "type": "",
    "evenements": [],
    "lieu": "François-Mitterrand",
@@ -878,7 +1103,11 @@
    "artistes": [
     "Louise Bourgeois"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Marie-Laure Bernadac",
+    "Cécile Pocheau-Lesteven",
+    "Anne Monfort-Tanguy"
+   ],
    "type": "personnelle",
    "evenements": [],
    "lieu": "Richelieu",
@@ -1035,9 +1264,13 @@
    "artistes": [
     "Kurt Schwitters"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Cécile Godefroy",
+    "Johan Popelard"
+   ],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/09/Merzbild-Einunddreissig-1920-edited.jpg"
   },
   {
    "id": "musee-picasso--bacon-face-a-picasso",
@@ -1051,7 +1284,9 @@
     "Francis Bacon",
     "Pablo Picasso"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Virginie Perdrisot-Cassan"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/BD-Oeuvre-affiche-2.png"
@@ -1067,7 +1302,9 @@
    "artistes": [
     "Andy Warhol"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Alain Cueff"
+   ],
    "type": "personnelle",
    "evenements": [],
    "visuel": "https://museeduluxembourg.fr/sites/museeduluxembourg/files/styles/crop_vignette/public/2026-06/Visuel_%C5%93uvre_AndyWarhol_Self-Portrait_1978_The_Andy_Warhol_Museum.jpg?itok=95_gybMF"
@@ -1198,7 +1435,10 @@
    "fin": "2027-01-17",
    "lien": "https://www.quaibranly.fr/fr/expositions/premieres-nations",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Steve Bourget",
+    "Nika Collison"
+   ],
    "type": "collective",
    "evenements": [],
    "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/RVB_Premi%C3%A8res-Nations_Pack-WEB-5-1440x615.jpg.avif?itok=qkTysW9F"
@@ -1211,8 +1451,14 @@
    "debut": "2026-09-29",
    "fin": "2027-01-31",
    "lien": "https://www.quaibranly.fr/fr/expositions/voir-tahiti",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Gustave Viaud",
+    "Paul Émile Miot"
+   ],
+   "commissaires": [
+    "Christine Barthe",
+    "Annabelle Lacour"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/affiche_voir-tahiti_01.jpg.avif?itok=by6w8jbu"
@@ -1228,7 +1474,9 @@
    "artistes": [
     "Roméo Mivekannin"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Gaëlle Beaujean"
+   ],
    "type": "personnelle",
    "evenements": [],
    "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-11/RVB_Violence-Silencieuse_Pack-WEB-1-390x390_1.jpg.avif?itok=6Grcc-3u"
@@ -1241,8 +1489,17 @@
    "debut": "2027-01-19",
    "fin": "2027-08-26",
    "lien": "https://www.quaibranly.fr/fr/expositions/le-sentiment-du-monde",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Hervé Télémaque",
+    "Omar Ba",
+    "Bang Hai Ja",
+    "Jaider Esbell"
+   ],
+   "commissaires": [
+    "Alicia Knock",
+    "Laure Chauvelot",
+    "Sarah Ligner"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/4N04541.jpg.avif?itok=ccrCLg5r"
@@ -1256,7 +1513,10 @@
    "fin": "2027-06-27",
    "lien": "https://www.quaibranly.fr/fr/expositions/ainous",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Adrien Bossard",
+    "Jules Ogier"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/RVB_A%C3%AFnous_D%C3%A9clinaisons_1920x1080.jpg.avif?itok=IBctBRIh"
@@ -1287,7 +1547,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "visuel": "https://www.chassenature.org/storage/1538/2.png"
   },
   {
    "id": "chasse-nature--sans-reserve",
@@ -1311,7 +1572,13 @@
    "debut": "2026-10-21",
    "fin": "2027-02-14",
    "lien": "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905/toi-et-ta-bande-107580.html",
-   "artistes": [],
+   "artistes": [
+    "Pacôme Ricciardi",
+    "Olga Boudin",
+    "Angèle Dumont",
+    "Léa Lerma",
+    "Magali Paulin"
+   ],
    "commissaires": [],
    "type": "collective",
    "evenements": [],
@@ -1484,7 +1751,10 @@
    "artistes": [
     "Stan Douglas"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Gloria Moure",
+    "Marta Ponsa"
+   ],
    "type": "personnelle",
    "evenements": [
     {
@@ -1724,9 +1994,12 @@
    "artistes": [
     "Maïssane Alibrahimi"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Juliette Hage"
+   ],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "visuel": "https://medias.artishoc.coop/fdb/nhgyBmye2N84nt8JkrAyHvLR3tr4WP2LQTCUp2ruXCU/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNOVFk0IiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--896b34d38f730a6408b99e84d01ec28d56707e99abd38256eca502482bedbab7/2aae092b1c3a/maissane_alibrahimi_cur_juliette_hage_abraz_2026_fermedubuisson_photo_emile_ouroumov-9.jpg"
   },
   {
    "id": "ferme-du-buisson--destin-vogoya",
@@ -1741,7 +2014,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "visuel": "https://medias.artishoc.coop/fdb/yrxMeHu_Zbccdx_Qv_bGx3tFCte44m2tYtIGzcVOtlo/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNOVGMxIiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--0ac436faa41ab2e2399fb7b909c1e1aa9fe58763f194e51a4428b39860b14ec9/0e190432e0d7/salle_c_brandon_gercara_destin_vogoya_2026_fermedubuisson_photo_emile_ouroumov-5.jpg"
   },
   {
    "id": "ferme-du-buisson--16h45",
@@ -1967,8 +2241,22 @@
    "debut": "2026-09-23",
    "fin": "2027-01-17",
    "lien": "https://www.grandpalais.fr/fr/programme/cezanne-et-nous",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Paul Cezanne",
+    "Paul Gauguin",
+    "Henri Matisse",
+    "Pablo Picasso",
+    "Piet Mondrian",
+    "Joan Mitchell",
+    "Bridget Riley",
+    "Peter Doig"
+   ],
+   "commissaires": [
+    "Claire Bernardi",
+    "Michel Gauthier",
+    "Xavier Rey",
+    "Jean-Rémi Touzet"
+   ],
    "type": "",
    "evenements": [],
    "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-05/visuel_oeuvre_cezanne_exposition_grandpalaisrmn_2026.jpg?itok=pjLM2VX_"
@@ -2014,7 +2302,29 @@
    "debut": "2026-04-18",
    "fin": "2027-03-28",
    "lien": "https://fondationvilladatris.fr/espace-monte-cristo/exposition/",
-   "artistes": [],
+   "artistes": [
+    "Raymonde Arcier",
+    "Cathryn Boch",
+    "Katia Bourdarel",
+    "Andrea Bowers",
+    "Céline Cléron",
+    "Beya Gille Gacha",
+    "Suzanne Husky",
+    "Rym Karoui",
+    "Kubra Khademi",
+    "Daria Krotova",
+    "Rachel Labastie",
+    "Miss.Tic",
+    "Anita Molinero",
+    "Yosra Mojtahedi",
+    "Prune Nourry",
+    "Anila Rubiku",
+    "Niki de Saint Phalle",
+    "Jeanne Susplugas",
+    "Laure Tixier",
+    "Jeanne Vicerial",
+    "Cajsa von Zeipel"
+   ],
    "commissaires": [
     "Pauline Ruiz",
     "Jules Fourtine"
@@ -2091,7 +2401,11 @@
     "Beauford Delaney",
     "Jacob Lawrence"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Cécile Debray",
+    "Gabriel Montua",
+    "Juliette Pozzo"
+   ],
    "type": "collective",
    "evenements": [],
    "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/0261_johnson_jitterbugs-III_bridgeman.jpg"

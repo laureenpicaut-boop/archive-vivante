@@ -26,6 +26,7 @@ function veilleNew(v, since) { return since ? v.shown.filter((e) => e.vu_le > si
 async function veilleCard() {
   try {
     const v = await loadVeille();
+    await completeFromVeille(v, await getAll("fiches"));
     const n = veilleNew(v, getPref("veilleVue")).length;
     return h("a", { class: "card row between" + (n ? " accent-card" : ""), href: "#/veille", style: n ? null : "color:var(--ink)" },
       h("span", {}, h("span", { class: "t" }, "Veille des expositions"),
@@ -54,28 +55,67 @@ function remoteThumb(url, label) {
 
 // Une exposition ou un événement va dans « À voir ». x : l'événement d'une exposition ; sans x, la trouvaille e elle-même.
 const veilleKey = (e, x) => x ? e.id + "#" + x.date + "#" + fold(x.titre) : e.id;
-async function addFromVeille(e, inst, x) {
+// visite : date de visite pour ranger directement dans « Vues » ; sans elle, la fiche va dans « À voir ».
+async function addFromVeille(e, inst, x, visite) {
   const evs = x ? [] : upcomingEvents(e);
   const notes = [x ? "Autour de l'exposition « " + e.titre + " »" : e.resume, x && x.heure ? "Heure : " + x.heure.replace(":", "h") : !x && e.heure ? "Heure : " + e.heure.replace(":", "h") : "",
     evs.length ? "Événements :\n" + evs.map((v) => "- " + eventWhen(v) + " : " + v.titre).join("\n") : "", "Source : " + ((x && x.lien) || e.lien)].filter(Boolean).join("\n\n");
-  const f = await api("POST", "fiches", { kind: "expo", title: x ? x.titre + " · " + e.titre : e.titre, status: "a-voir", fields: {
+  const f = await api("POST", "fiches", { kind: "expo", title: x ? x.titre + " · " + e.titre : e.titre, status: visite ? "vue" : "a-voir", fields: {
     institution: inst.nom + (e.lieu ? " (" + e.lieu + ")" : ""), ville: e.ville || inst.ville, pays: inst.pays,
     debut: (x ? x.date : e.debut) || "", fin: (x ? x.fin || x.date : e.fin) || "", heure: (x ? x.heure : e.heure) || "",
     artistes: joinNames(e.artistes || []), commissaires: joinNames(e.commissaires || []), type: e.type || "",
-    visuel: (x && x.visuel) || e.visuel || "", veille: veilleKey(e, x) } });
+    visuel: (x && x.visuel) || e.visuel || "", veille: veilleKey(e, x), ...(visite ? { visite } : {}) } });
   await api("PUT", "fiches/" + f.id, { notes });
   return f;
 }
 
-function addButton(e, x, v, added, rerender) {
-  const key = veilleKey(e, x);
-  if (added[key]) return h("a", { class: "btn", href: "#/fiche/" + added[key] }, "✓ Dans À voir");
-  const b = h("button", { class: "btn primary", type: "button", onclick: async () => {
-    b.disabled = true;
-    try { added[key] = (await addFromVeille(e, v.insts[e.inst], x)).id; toast("Dans tes expos à voir"); rerender(); }
-    catch (err) { b.disabled = false; toast(err.message); }
-  } }, "+ À voir");
-  return b;
+// Les boutons d'une trouvaille : « + À voir » et « Vu ». « Vu » demande la date (aujourd'hui par défaut), qui reste modifiable ensuite.
+function addButtons(e, x, v, added, rerender) {
+  const key = veilleKey(e, x), box = h("div", { class: "row veille-add" });
+  const have = added[key];
+  const link = (label) => h("a", { class: "btn", href: "#/fiche/" + have.id }, label);
+  const start = () => {
+    if (have && have.vue) { box.replaceChildren(link("✓ Vue le " + fmtDate(have.visite))); return; }
+    const seen = h("button", { class: "btn", type: "button", onclick: ask }, "Vu");
+    if (have) { box.replaceChildren(link("✓ Dans À voir"), seen); return; }
+    const add = h("button", { class: "btn primary", type: "button", onclick: async () => {
+      add.disabled = true;
+      try { added[key] = { id: (await addFromVeille(e, v.insts[e.inst], x)).id }; toast("Dans tes expos à voir"); rerender(); }
+      catch (err) { add.disabled = false; toast(err.message); }
+    } }, "+ À voir");
+    box.replaceChildren(add, seen);
+  };
+  const ask = () => {
+    const date = h("input", { type: "date", value: todayIso(), max: todayIso(), "aria-label": "Date de visite" });
+    const ok = h("button", { class: "btn primary", type: "button", onclick: async () => {
+      const visite = date.value;
+      if (!visite || visite > todayIso()) { toast("Choisis une date passée ou aujourd'hui"); return; }
+      ok.disabled = true;
+      try {
+        if (have) await api("PUT", "fiches/" + have.id, { status: "vue", fields: { visite } });
+        added[key] = { id: have ? have.id : (await addFromVeille(e, v.insts[e.inst], x, visite)).id, vue: true, visite };
+        toast("Rangée dans tes expos vues"); rerender();
+      } catch (err) { ok.disabled = false; toast(err.message); }
+    } }, "Ranger dans Vues");
+    box.replaceChildren(h("label", { class: "row small" }, "Vue le", date), ok, h("button", { class: "btn ghost", type: "button", onclick: start }, "Annuler"));
+  };
+  start();
+  return box;
+}
+
+// Complète une fois les fiches venues de la veille quand la source donne enfin les artistes ou les commissaires.
+// Ne remplit que les champs vides, et n'y revient pas ensuite : une correction faite à la main n'est jamais écrasée.
+async function completeFromVeille(v, fiches) {
+  const byId = Object.fromEntries(v.expos.map((e) => [e.id, e]));
+  for (const f of fiches) {
+    const fld = f.fields || {}, e = byId[(fld.veille || "").split("#")[0]];
+    if (!e) continue;
+    const done = splitNames(fld.veille_complete), plus = {};
+    for (const k of ["artistes", "commissaires"]) if (!fld[k] && !done.includes(k) && (e[k] || []).length) { plus[k] = joinNames(e[k]); done.push(k); }
+    if (!Object.keys(plus).length) continue;
+    plus.veille_complete = joinNames(done);
+    await api("PUT", "fiches/" + f.id, { fields: plus });
+  }
 }
 
 function veilleItem(e, v, added, since, rerender) {
@@ -88,14 +128,15 @@ function veilleItem(e, v, added, since, rerender) {
       h("div", { class: "grow" },
         h("div", { class: "label" }, inst.nom),
         h("h2", {}, e.titre), who && fold(who) !== fold(e.titre) ? h("div", {}, who) : null,
+        (e.commissaires || []).length ? h("div", { class: "quiet small" }, "Commissariat : " + e.commissaires.join(", ")) : null,
         h("div", { class: "quiet small" }, [when, e.lieu || (e.ville || inst.ville)].join(" · ")),
         e.a_confirmer ? h("div", { class: "quiet small" }, "Dates à confirmer") : null,
         h("div", { class: "row", style: "gap:6px;margin-top:6px" }, isNew ? h("span", { class: "badge soon" }, "Nouveau") : null,
           solo ? h("span", { class: "badge blue" }, "Événement") : e.debut && e.debut > todayIso() ? h("span", { class: "badge" }, "À venir") : endBadge(e.fin)))),
     e.resume ? h("div", { class: "small" }, e.resume) : null,
     evs.length ? h("details", {}, h("summary", {}, evs.length + (evs.length > 1 ? " événements associés" : " événement associé")),
-      h("ul", { class: "veille-ev small" }, evs.map((x) => h("li", {}, h("div", { class: "grow" }, h("strong", {}, eventWhen(x)), " ", extLink(x.lien, x.titre) || x.titre), addButton(e, x, v, added, rerender))))) : null,
-    h("div", { class: "row between" }, addButton(e, null, v, added, rerender),
+      h("ul", { class: "veille-ev small" }, evs.map((x) => h("li", {}, h("div", { class: "grow" }, h("strong", {}, eventWhen(x)), " ", extLink(x.lien, x.titre) || x.titre), addButtons(e, x, v, added, rerender))))) : null,
+    h("div", { class: "row between" }, addButtons(e, null, v, added, rerender),
       h("div", { class: "row" }, extLink(e.lien, "Source ↗"),
         added[e.id] ? null : h("button", { class: "btn ghost", type: "button", onclick: () => { v.hidden.add(e.id); saveVeilleSet("masquees", v.hidden); toast("Masquée du fil"); rerender(); } }, "Masquer"))));
 }
@@ -106,7 +147,7 @@ function veilleEvent(e, x, v, added, since, rerender) {
     h("div", { class: "veille-top" }, remoteThumb(x.visuel || e.visuel, inst.nom),
       h("div", { class: "grow" }, h("div", { class: "label accent" }, eventWhen(x)), h("h2", {}, x.titre), h("div", { class: "quiet small" }, e.titre + " · " + inst.nom),
         since && x.vu_le > since ? h("span", { class: "badge soon" }, "Nouveau") : null)),
-    h("div", { class: "row between" }, addButton(e, x, v, added, rerender), extLink(x.lien, "Source ↗")));
+    h("div", { class: "row between" }, addButtons(e, x, v, added, rerender), extLink(x.lien, "Source ↗")));
 }
 
 async function viewVeille() {
@@ -119,8 +160,9 @@ async function viewVeille() {
   if (veilleUi.since === null) veilleUi.since = getPref("veilleVue") || "";
   const since = veilleUi.since;
   setPref("veilleVue", v.maj);
+  await completeFromVeille(v, await getAll("fiches"));
   const added = {};
-  for (const f of await getAll("fiches")) if (f.fields && f.fields.veille) added[f.fields.veille] = f.id;
+  for (const f of await getAll("fiches")) if (f.fields && f.fields.veille) added[f.fields.veille] = { id: f.id, vue: f.status === "vue", visite: f.fields.visite || "" };
   const body = h("div", { class: "stack" });
   const today = todayIso();
   const TABS = [["fil", "Fil"], ["encours", "En cours"], ["avenir", "À venir"], ["evenements", "Événements"]];
