@@ -1,7 +1,7 @@
 "use strict";
 // projets & recherches : To do list, Écritures, Curating, Call. Tout reste sur l'appareil, comme le reste de l'archive.
 
-const TODO_CATS = [["ecritures", "Écritures"], ["curating", "Curating"], ["call", "Call"], ["autre", "Autre"]];
+const TODO_CATS = [["ecritures", "Écritures"], ["curating", "Curating"], ["call", "Call"], ["contacter", "Artistes à contacter"], ["autre", "Autre"]];
 const NOTE_TAGS = [["artiste", "Artiste"], ["reflexion", "Réflexion"], ["expo", "Expo"], ["auteur", "Auteur"], ["projet", "Projet"]];
 const SITE_TYPES = [["candidature", "Candidatures"], ["residence", "Résidences"], ["poste", "Postes"]];
 const SPACES = {
@@ -48,7 +48,9 @@ function taskAdder(after, cat) {
 async function viewProjets() {
   setTab("projets");
   await seedSpaces();
-  const [taches, dossiers, notes, sites] = await Promise.all(["taches", "dossiers", "notes", "sites"].map(prList));
+  const [taches, dossiers, notes, sites, artistes] = await Promise.all(["taches", "dossiers", "notes", "sites", "artistes"].map(prList));
+  const nCreuser = artistes.filter((a) => a.status === "creuser").length;
+  const nContact = taches.filter((t) => t.cat === "contacter" && !t.done).length, nMet = taches.filter((t) => t.cat === "contacter" && t.done).length;
   const open = taches.filter((t) => !t.done).sort((a, b) => (a.created || "").localeCompare(b.created || ""));
   const card = (href, name, sub) => h("a", { class: "card rub pr", href }, h("div", {}, h("div", { class: "t" }, name), h("div", { class: "quiet small" }, sub)));
   const space = (k) => {
@@ -66,7 +68,9 @@ async function viewProjets() {
     h("div", { class: "grid" },
       card("#/ecritures", "Écritures", space("ecritures")),
       card("#/curating", "Curating", space("curating")),
-      card("#/call", "Call", plural(sites.length, "site suivi", "sites suivis")))));
+      card("#/call", "Call", plural(sites.length, "site suivi", "sites suivis")),
+      card("#/creuser", "Artistes à creuser", plural(nCreuser, "nom", "noms")),
+      card("#/rencontres", "Rencontres", nContact + " à contacter · " + nMet + (nMet > 1 ? " contactés" : " contacté")))));
 }
 
 let todoCat = "";
@@ -143,10 +147,15 @@ async function viewDossier(id) {
     oninput: (e) => debounce("dossier" + id, async () => { d.name = e.target.value.trim() || d.name; await prSave("dossiers", d); toast("Enregistré"); }) });
   const textes = notes.filter((n) => n.kind !== "vrac").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
   const vrac = notes.filter((n) => n.kind === "vrac").sort((a, b) => (b.created || "").localeCompare(a.created || ""));
-  const tabs = h("div", { class: "seg" }, [["textes", "Textes · " + textes.length], ["vrac", "En vrac · " + vrac.length]].map(([k, l]) =>
+  const envisages = (await prList("artistes")).filter((a) => a.dossier === id).sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  const tabs = h("div", { class: "seg wrap" }, [["textes", "Textes · " + textes.length], ["vrac", "En vrac · " + vrac.length], ["artistes", "Artistes à envisager · " + envisages.length]].map(([k, l]) =>
     h("button", { type: "button", class: k === tab ? "on" : "", onclick: () => { dossierTab[id] = k; viewDossier(id); } }, l)));
   let body;
-  if (tab === "textes") {
+  if (tab === "artistes") {
+    body = [artistAdder((name, note) => prSave("artistes", { name, note, status: "envisager", dossier: id }).then(again), "Pourquoi pour ce " + (d.space === "ecritures" ? "texte" : "projet") + " (facultatif)"),
+      h("div", { class: "quiet small" }, "Ces noms s'ajoutent aussi à ta liste Personnes."),
+      envisages.length ? h("div", { class: "stack", style: "gap:8px" }, envisages.map((a) => artistCard(a, again))) : h("div", { class: "empty card" }, "Pas encore d'artiste à envisager ici.")];
+  } else if (tab === "textes") {
     const pick = h("input", { type: "file", accept: "application/pdf,.pdf", multiple: true, hidden: true, onchange: async () => {
       const files = Array.from(pick.files); pick.value = "";
       for (const file of files) {
@@ -313,4 +322,93 @@ async function viewCall() {
         l + " · " + sites.filter((x) => !k || x.type === k).length))),
     form,
     shown.length ? shown.map(card) : h("div", { class: "empty card" }, sites.length ? "Aucun site de ce type." : "Ajoute les sites que tu consultes souvent.")));
+}
+
+// ---------- artistes : à creuser, à envisager, à contacter ----------
+
+function artistAdder(onAdd, notePlaceholder, extra) {
+  const name = h("input", { type: "text", placeholder: "Prénom et nom", "aria-label": "Prénom et nom", autocomplete: "off" });
+  const note = h("input", { type: "text", placeholder: notePlaceholder, "aria-label": notePlaceholder });
+  const add = async () => {
+    const n = name.value.trim();
+    if (!n) { name.focus(); return; }
+    await onAdd(n, note.value.trim());
+    toast("Ajouté");
+  };
+  for (const el of [name, note]) el.addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
+  return h("div", { class: "card stack", style: "gap:8px" }, name, note, extra || null, h("div", {}, h("button", { class: "btn primary", type: "button", onclick: add }, "Ajouter")));
+}
+
+function artistCard(a, after, actions) {
+  const note = h("textarea", { rows: 2, placeholder: "Notes, liens, œuvres vues…", "aria-label": "Notes sur " + a.name }, a.note || "");
+  note.addEventListener("input", () => debounce("art" + a.id, async () => { a.note = note.value; await prSave("artistes", a); toast("Enregistré"); }));
+  const links = linksIn(a.note);
+  return h("div", { class: "card stack site", style: "gap:6px" },
+    h("div", { class: "row between", style: "flex-wrap:nowrap" },
+      h("div", { class: "grow" }, h("a", { class: "t", href: "#/personne/" + encodeURIComponent(a.name) }, a.name),
+        a.source ? h("div", { class: "quiet small" }, "Découvert·e : " + a.source) : null),
+      h("button", { class: "btn ghost danger-text", type: "button", "aria-label": "Retirer " + a.name, onclick: async () => {
+        if (!confirm("Retirer « " + a.name + " » ?")) return;
+        await prDelete("artistes", a.id); after();
+      } }, "×")),
+    note,
+    links.length ? h("div", { class: "chips" }, links.map((u) => h("a", { class: "chip", href: u, target: "_blank", rel: "noopener noreferrer" }, siteHost(u) + " ↗"))) : null,
+    actions || null);
+}
+
+const SOURCES = ["Lecture", "Podcast", "Exposition", "Rencontre", "Conversation", "Réseaux", "Autre"];
+let creuserSource = "";
+async function viewCreuser() {
+  setTab("projets");
+  const [artistes, taches] = await Promise.all([prList("artistes"), prList("taches")]);
+  const list = artistes.filter((a) => a.status === "creuser" && (!creuserSource || a.source === creuserSource))
+    .sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+  const src = h("select", { "aria-label": "Où tu en as entendu parler" }, h("option", { value: "" }, "Où ? (facultatif)"), SOURCES.map((x) => h("option", { value: x }, x)));
+  const toContact = (a) => taches.find((t) => t.cat === "contacter" && fold(t.text) === fold(a.name));
+  app.replaceChildren(h("div", { class: "stack" },
+    backLink("#/projets", "projets & recherches"),
+    h("div", {}, h("h1", {}, "Artistes à creuser"), h("div", { class: "quiet" }, "Les noms entendus, lus ou croisés, à regarder de plus près")),
+    artistAdder(async (name, note) => { await prSave("artistes", { name, note, source: src.value, status: "creuser" }); viewCreuser(); }, "Une note, un lien, une œuvre (facultatif)", src),
+    artistes.some((a) => a.status === "creuser") ? h("div", { class: "seg wrap" }, [["", "Tout"]].concat(SOURCES.map((x) => [x, x])).map(([k, l]) =>
+      h("button", { type: "button", class: k === creuserSource ? "on" : "", onclick: () => { creuserSource = k; viewCreuser(); } },
+        l + " · " + artistes.filter((a) => a.status === "creuser" && (!k || a.source === k)).length))) : null,
+    list.length ? h("div", { class: "stack", style: "gap:8px" }, list.map((a) => artistCard(a, viewCreuser,
+      toContact(a) ? h("a", { class: "small", href: "#/rencontres" }, "Dans Rencontres ›")
+        : h("div", {}, h("button", { class: "btn", type: "button", onclick: async () => {
+          await prSave("taches", { text: a.name, cat: "contacter", done: false, note: a.note || "" });
+          toast("Ajouté·e à Rencontres et à la To do"); viewCreuser();
+        } }, "À contacter")))))
+      : h("div", { class: "empty card" }, "Pas encore de nom. Note ici les artistes dont on te parle ou sur lesquels tu tombes.")));
+}
+
+let rencontresTab = "contacter";
+async function viewRencontres() {
+  setTab("projets");
+  const taches = (await prList("taches")).filter((t) => t.cat === "contacter");
+  const todo = taches.filter((t) => !t.done).sort((a, b) => (a.created || "").localeCompare(b.created || ""));
+  const met = taches.filter((t) => t.done).sort((a, b) => (b.doneAt || "").localeCompare(a.doneAt || ""));
+  const shown = rencontresTab === "contacter" ? todo : met;
+  const card = (t) => {
+    const note = h("textarea", { rows: 2, placeholder: t.done ? "Comment s'est passée la rencontre, ce qui en ressort…" : "Comment la ou le contacter, par qui, pour quoi…", "aria-label": "Notes sur " + t.text }, t.note || "");
+    note.addEventListener("input", () => debounce("rc" + t.id, async () => { t.note = note.value; await prSave("taches", t); toast("Enregistré"); }));
+    return h("div", { class: "card stack site", style: "gap:6px" },
+      h("div", { class: "task", style: "border:0;padding:0" },
+        h("button", { class: "check", type: "button", "aria-pressed": t.done ? "true" : "false", "aria-label": t.done ? "Remettre à contacter" : "Marquer comme contacté·e",
+          onclick: async () => { t.done = !t.done; t.doneAt = t.done ? nowIso() : ""; await prSave("taches", t); viewRencontres(); } }, t.done ? "✓" : ""),
+        h("div", { class: "grow" }, h("a", { class: "t", href: "#/personne/" + encodeURIComponent(t.text) }, t.text),
+          t.done ? h("div", { class: "quiet small" }, "Contacté·e le " + fmtDate(t.doneAt)) : null),
+        h("button", { class: "btn ghost danger-text", type: "button", "aria-label": "Retirer", onclick: async () => {
+          if (!confirm("Retirer « " + t.text + " » ?")) return;
+          await prDelete("taches", t.id); viewRencontres();
+        } }, "×")),
+      note);
+  };
+  app.replaceChildren(h("div", { class: "stack" },
+    backLink("#/projets", "projets & recherches"),
+    h("div", {}, h("h1", {}, "Rencontres"), h("div", { class: "quiet" }, "Les artistes à contacter, puis ceux que tu as rencontrés. Ils apparaissent aussi dans la To do.")),
+    artistAdder(async (name, note) => { await prSave("taches", { text: name, cat: "contacter", done: false, note }); rencontresTab = "contacter"; viewRencontres(); }, "Comment, par qui, pour quoi (facultatif)"),
+    h("div", { class: "seg" }, [["contacter", "À contacter · " + todo.length], ["fait", "Contactés · " + met.length]].map(([k, l]) =>
+      h("button", { type: "button", class: k === rencontresTab ? "on" : "", onclick: () => { rencontresTab = k; viewRencontres(); } }, l))),
+    shown.length ? h("div", { class: "stack", style: "gap:8px" }, shown.map(card))
+      : h("div", { class: "empty card" }, rencontresTab === "contacter" ? "Personne à contacter pour l'instant." : "Coche un nom quand tu l'as contacté·e : il arrive ici.")));
 }

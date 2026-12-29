@@ -8,7 +8,7 @@ const viewer = document.getElementById("viewer");
 const TYPE_LABELS = {
   vue: "Vues d'exposition", oeuvre: "Œuvres", cartel: "Cartels", "texte-salle": "Textes de salle",
   livret: "Livret", catalogue: "Catalogue de l'exposition", page: "Pages", "fiche-lecture": "Fiches de lecture", couverture: "Couverture",
-  affiche: "Affiche", capture: "Captures", photo: "Photos", pochette: "Pochettes", autre: "Autres",
+  affiche: "Affiche", capture: "Captures", photo: "Photos", pochette: "Pochettes", programme: "Programme", captation: "Captations", autre: "Autres",
 };
 
 const FIELDS = {
@@ -21,9 +21,12 @@ const FIELDS = {
     ["resume", "Résumé (quatrième de couverture)", "textarea"]],
   podcast: [["emission", "Émission"], ["episode", "Épisode"], ["invites", "Invités"], ["date", "Date d'écoute", "date"], ["lien", "Lien"]],
   film: [["realisateur", "Réalisation"], ["annee", "Année"], ["date_vu", "Date de visionnage", "date"],
-    ["note", "Ma note", "select", ["", "★", "★★", "★★★", "★★★★", "★★★★★"]]],
+    ["note", "Ma note", "select", ["", "★", "★★", "★★★", "★★★★", "★★★★★"]], ["acteurs", "Acteurs et actrices", "people", "acteur"]],
   serie: [["createur", "Création"], ["saisons", "Saisons vues"], ["date_vu", "Date de visionnage", "date"],
-    ["note", "Ma note", "select", ["", "★", "★★", "★★★", "★★★★", "★★★★★"]]],
+    ["note", "Ma note", "select", ["", "★", "★★", "★★★", "★★★★", "★★★★★"]], ["acteurs", "Acteurs et actrices", "people", "acteur"]],
+  spectacle: [["discipline", "Discipline", "select", ["", "Théâtre", "Danse", "Performance", "Musique live", "Opéra", "Cirque", "Autre"]],
+    ["lieu", "Lieu"], ["ville", "Ville", "place"], ["pays", "Pays", "place"], ["date", "Date", "date"],
+    ["artistes", "Artistes, compagnie", "people", "artiste"], ["mise_en_scene", "Mise en scène, chorégraphie"]],
   doc: [["realisateur", "Réalisation"], ["annee", "Année"], ["sujet", "Sujet"], ["date_vu", "Date de visionnage", "date"]],
   musique: [["genres", "Genres musicaux (séparés par des virgules)"], ["bio", "Biographie", "textarea"]],
 };
@@ -184,6 +187,7 @@ function setTab(tab) {
 
 function backLink(href, label) { return h("a", { href, class: "back" }, "‹ " + label); }
 function listHref(kind) { return kind === "expo" ? "#/expos" : "#/liste/" + kind; }
+function parentOf(kind) { return BIBLIO_KINDS.includes(kind) ? ["#/bibliotheque", "Bibliothèque"] : ["#/", "Archive"]; }
 
 function backupReminder(nFiches) {
   if (!nFiches) return null;
@@ -216,7 +220,9 @@ async function viewArchive() {
       h("span", { class: "t" }, inbox.length + (inbox.length > 1 ? " fichiers à ranger" : " fichier à ranger")), h("span", {}, "Ranger ›")) : null,
     h("div", { class: "grid" },
       rub("#/expos", "Expositions", nVues + (nVues > 1 ? " vues · " : " vue · ") + (expos.length - nVues) + " à voir", expos),
-      rub("#/bibliotheque", "Bibliothèque", biblio.length + (biblio.length > 1 ? " fiches" : " fiche"), biblio)),
+      rub("#/bibliotheque", "Bibliothèque", biblio.length + (biblio.length > 1 ? " fiches" : " fiche"), biblio),
+      rub("#/liste/spectacle", "Arts vivants", (() => { const l = fiches.filter((f) => f.kind === "spectacle"); const v = l.filter((f) => f.status === "vu").length;
+        return "Spectacles, performances · " + v + (v > 1 ? " vus" : " vu"); })(), fiches.filter((f) => f.kind === "spectacle"))),
     h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "label" }, "Repères"),
       h("div", { class: "chips" }, h("a", { class: "chip", href: "#/personnes" }, "Personnes · " + people.length))),
     h("a", { class: "quiet small", href: "#/reglages" }, "Tes données restent sur cet appareil. Réglages et sauvegarde ›")));
@@ -272,6 +278,7 @@ function groupFor(kind, f) {
   if (kind === "livre") return [fld.auteur || "Auteur à préciser"];
   if (kind === "podcast") return [fld.emission || "Émission à préciser"];
   if (kind === "musique") { const g = splitNames(fld.genres); return g.length ? g : ["Genre à préciser"]; }
+  if (kind === "spectacle") return [fld.discipline || "Discipline à préciser"];
   return [""];
 }
 
@@ -291,9 +298,10 @@ function itemFor(kind, f) {
   else if (kind === "film" || kind === "doc") { sub = [fld.realisateur, fld.annee]; right = fld.note ? h("span", { class: "badge" }, fld.note) : null; }
   else if (kind === "serie") { sub = [fld.createur, fld.saisons ? fld.saisons + " saison(s)" : ""]; right = fld.note ? h("span", { class: "badge" }, fld.note) : null; }
   else if (kind === "musique") sub = [splitNames(fld.genres).join(", ")];
+  else if (kind === "spectacle") { sub = [fld.lieu, fld.ville, splitNames(fld.artistes).slice(0, 2).join(", ")]; right = fld.date ? h("span", { class: "year" }, fld.date.slice(0, 4)) : null; }
   if (kind === "expo" && fld.type) sub.unshift(fld.type === "collective" ? "Collective" : "Personnelle");
   return h("a", { class: "item", href: "#/fiche/" + f.id },
-    !f.cover && fld.visuel ? remoteThumb(fld.visuel, "") : thumb(f.cover),
+    !f.cover && (fld.visuel || fld.couverture_url) ? remoteThumb(fld.visuel || fld.couverture_url, "") : thumb(f.cover),
     h("div", { class: "grow" }, h("div", { class: "t" }, f.title), h("div", { class: "quiet small" }, sub.filter(Boolean).join(" · "))),
     right);
 }
@@ -312,6 +320,7 @@ function sortIn(kind, status) {
   if (kind === "expo" && status === "vue") return (a, b) => (b.fields.visite || "").localeCompare(a.fields.visite || "");
   if (kind === "expo") return (a, b) => (a.fields.fin || "9999").localeCompare(b.fields.fin || "9999");
   if (kind === "livre") return (a, b) => (a.fields.annee || "").localeCompare(b.fields.annee || "");
+  if (kind === "spectacle") return (a, b) => (b.fields.date || "").localeCompare(a.fields.date || "");
   return (a, b) => (b.updated || "").localeCompare(a.updated || "");
 }
 
@@ -346,12 +355,21 @@ async function viewList(kind) {
       label + " · " + fiches.filter((f) => f.status === k).length))) : null;
   fill();
   app.replaceChildren(h("div", { class: "stack" },
-    backLink(kind === "expo" ? "#/" : "#/bibliotheque", kind === "expo" ? "Archive" : "Bibliothèque"),
+    backLink(...parentOf(kind)),
     h("div", { class: "row between" }, h("h1", {}, def.many), newFicheButton(kind)),
-    kind === "film" ? h("div", { class: "seg" }, h("button", { type: "button", class: "on" }, "Mes films"),
-      h("button", { type: "button", onclick: () => { location.hash = "#/letterboxd"; } }, "Letterboxd")) : null,
+    BIBLIO_KINDS.includes(kind) ? await biblioSeg(kind, "fiches") : null,
     kind === "expo" ? await veilleCard() : null,
     seg, search, results));
+}
+
+// Onglets en haut de chaque rubrique de la Bibliothèque : les fiches, les citations (et Letterboxd pour les films).
+async function biblioSeg(kind, on) {
+  const n = (await getAll("citations")).filter((c) => c.section === kind).length;
+  const tabs = [["fiches", kind === "film" ? "Mes films" : "Fiches", listHref(kind)]];
+  if (kind === "film") tabs.push(["letterboxd", "Letterboxd", "#/letterboxd"]);
+  tabs.push(["citations", "Citations · " + n, "#/citations/" + kind]);
+  return h("div", { class: "seg" }, tabs.map(([k, l, href]) => h("button", { type: "button", class: k === on ? "on" : "",
+    onclick: () => { if (k !== on) location.hash = href; } }, l)));
 }
 
 // ---------- Letterboxd ----------
@@ -375,8 +393,7 @@ async function viewLetterboxd() {
   app.replaceChildren(h("div", { class: "stack" },
     backLink("#/bibliotheque", "Bibliothèque"),
     h("div", { class: "row between" }, h("h1", {}, "Films"), h("button", { class: "btn primary", type: "button", onclick: () => input.click() }, "Importer depuis Letterboxd"), input),
-    h("div", { class: "seg" }, h("button", { type: "button", onclick: () => { location.hash = "#/liste/film"; } }, "Mes films"),
-      h("button", { type: "button", class: "on" }, "Letterboxd")),
+    await biblioSeg("film", "letterboxd"),
     h("div", { class: "quiet small" }, "Un bonus à côté de tes propres fiches. Sur letterboxd.com : Settings, Data, « Export your data ». Choisis ensuite ici le fichier zip reçu. Chaque import remplace le précédent."),
     h("div", { class: "seg" }, [["watchlist", "Watchlist"], ["watched", "Vus"]].map(([k, l]) =>
       h("button", { type: "button", class: k === lbFilter ? "on" : "", onclick: () => { lbFilter = k; viewLetterboxd(); } },
@@ -458,7 +475,7 @@ function mediaCard(f, m, rerender) {
         h("span", { class: "tick" }, on ? "✓" : ""), m.kind === "pdf" ? h("span", { class: "pdf-tag" }, "PDF") : null),
       h("div", { class: "status" }, TYPE_LABELS[m.type] + (m.artist ? " · " + m.artist : "")));
   }
-  const artists = f.kind === "expo" && f.fields.type === "collective" ? splitNames(f.fields.artistes) : [];
+  const artists = f.kind === "expo" && (f.fields.type === "collective" || f.media.some((x) => x.artist)) ? splitNames(f.fields.artistes) : [];
   return h("div", { class: "media" },
     h("button", { class: "thumb" + (m.kind === "pdf" ? " pdf" : ""), type: "button", "aria-label": "Ouvrir " + (m.name || "le fichier"),
       "data-media": m.id, onclick: () => openViewer(owner, m, f, rerender) }, m.kind === "pdf" ? h("span", { class: "pdf-tag" }, "PDF") : null),
@@ -513,7 +530,7 @@ let mediaGroup = {};
 
 function mediaSections(f, rerender, upload, hint) {
   const selecting = mediaSel.fiche === f.id;
-  const collective = f.kind === "expo" && f.fields.type === "collective";
+  const collective = f.kind === "expo" && (f.fields.type === "collective" || f.media.some((m) => m.artist));
   const by = collective ? (mediaGroup[f.id] || "type") : "type";
   const starred = f.media.filter((m) => m.star);
   const block = (label, items) => items.length ? h("div", { class: "stack", style: "gap:8px" }, h("div", { class: "label" }, label + " · " + items.length),
@@ -550,7 +567,19 @@ function selectionBar(f, rerender) {
     for (const id of ids) await api("PUT", "media/" + f.id + "/" + id, data);
     toast(msg); rerender();
   };
-  const artists = f.kind === "expo" && f.fields.type === "collective" ? splitNames(f.fields.artistes) : [];
+  // Lier à un artiste : on tape le nom (ou on le choisit dans les suggestions) ; il s'ajoute aux artistes de l'expo.
+  const artistInput = h("input", { type: "text", list: "dl-selbar-artistes", autocomplete: "off", placeholder: "Nom de l'artiste", "aria-label": "Nom de l'artiste" });
+  const suggestions = splitNames(f.fields.artistes).concat(peopleCache.filter((p) => p.cats.includes("artiste")).map((p) => p.name));
+  const linkArtist = async (name) => {
+    if (!n) { toast("Sélectionne d'abord des fichiers"); return; }
+    const known = splitNames(f.fields.artistes);
+    const same = known.find((x) => fold(x) === fold(name));
+    const finalName = same || name;
+    if (name && !same) await api("PUT", "fiches/" + f.id, { fields: { artistes: joinNames(known.concat([name])) } });
+    if (name && f.fields.type !== "collective" && known.length && !same) await api("PUT", "fiches/" + f.id, { fields: { type: "collective" } });
+    mediaGroup[f.id] = "artiste";
+    await apply({ artist: finalName }, finalName ? n + (n > 1 ? " fichiers liés à " : " fichier lié à ") + finalName : "Artiste retiré");
+  };
   return h("div", { class: "selbar" },
     h("div", { class: "row between" }, h("strong", {}, n + (n > 1 ? " sélectionnés" : " sélectionné")),
       h("div", { class: "row" },
@@ -559,14 +588,16 @@ function selectionBar(f, rerender) {
     h("div", { class: "row" },
       h("select", { "aria-label": "Classer dans le type", onchange: (e) => { if (e.target.value) apply({ type: e.target.value }, "Classé dans « " + TYPE_LABELS[e.target.value] + " »"); } },
         h("option", { value: "" }, "Type…"), KINDS[f.kind].media.map((t) => h("option", { value: t }, TYPE_LABELS[t]))),
-      artists.length ? h("select", { "aria-label": "Attribuer à l'artiste", onchange: (e) => { if (e.target.value !== "-") apply({ artist: e.target.value }, e.target.value ? "Attribué à " + e.target.value : "Artiste retiré"); } },
-        h("option", { value: "-" }, "Artiste…"), artists.map((a) => h("option", { value: a }, a)), h("option", { value: "" }, "Aucun artiste")) : null,
       h("button", { class: "btn danger", type: "button", onclick: async () => {
         if (!n) { toast("Sélectionne d'abord des fichiers"); return; }
         if (!confirm("Supprimer définitivement " + n + (n > 1 ? " fichiers" : " fichier") + " de l'app ?")) return;
         for (const id of ids) await api("DELETE", "media/" + f.id + "/" + id);
         mediaSel.ids.clear(); toast(n > 1 ? "Fichiers supprimés" : "Fichier supprimé"); rerender();
-      } }, "Supprimer")));
+      } }, "Supprimer")),
+    f.kind === "expo" ? h("div", { class: "row", style: "flex-wrap:nowrap" }, artistInput,
+      h("button", { class: "btn primary", type: "button", onclick: () => { const v = artistInput.value.trim(); if (!v) { artistInput.focus(); return; } linkArtist(v); } }, "Lier"),
+      h("datalist", { id: "dl-selbar-artistes" }, suggestions.filter((x, i) => suggestions.findIndex((y) => fold(y) === fold(x)) === i).map((x) => h("option", { value: x })))) : null,
+    f.kind === "expo" && f.media.some((m) => mediaSel.ids.has(m.id) && m.artist) ? h("button", { class: "btn ghost", type: "button", onclick: () => linkArtist("") }, "Retirer l'artiste des fichiers choisis") : null);
 }
 
 async function viewFiche(id) {
@@ -577,8 +608,9 @@ async function viewFiche(id) {
   const rerender = () => { if (location.hash === "#/fiche/" + id && viewer.hidden) viewFiche(id); };
   if (mediaSel.fiche && mediaSel.fiche !== id) { mediaSel.fiche = null; mediaSel.ids.clear(); }
   const kind = f.kind;
-  const allFiches = kind === "expo" ? await api("GET", "fiches") : [];
-  if (kind === "expo") peopleCache = await api("GET", "personnes");
+  const placeKind = kind === "expo" || kind === "spectacle";
+  const allFiches = placeKind ? await api("GET", "fiches") : [];
+  if (FIELDS[kind === "expo" ? "expoVue" : kind].some((d) => d[2] === "people")) peopleCache = await api("GET", "personnes");
   const def = KINDS[kind];
   const save = (data) => api("PUT", "fiches/" + id, data).then(() => toast("Enregistré"));
   const title = h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
@@ -616,7 +648,8 @@ async function viewFiche(id) {
     const tab = ficheTab[id] || "extraits";
     const pages = f.media.filter((m) => !["couverture", "fiche-lecture"].includes(m.type)).sort((a, b) => (parseInt(a.page, 10) || 1e9) - (parseInt(b.page, 10) || 1e9));
     const lectures = f.media.filter((m) => m.type === "fiche-lecture");
-    const tabs = h("div", { class: "seg wrap" }, [["extraits", "Extraits · " + pages.length], ["lecture", "Fiches de lecture · " + lectures.length], ["critique", "Critique"], ["notes", "Notes"]].map(([k, l]) =>
+    const cites = await citationsFor(f);
+    const tabs = h("div", { class: "seg wrap" }, [["extraits", "Extraits · " + pages.length], ["lecture", "Fiches de lecture · " + lectures.length], ["citations", "Citations · " + cites.length], ["critique", "Critique"], ["notes", "Notes"]].map(([k, l]) =>
       h("button", { type: "button", class: k === tab ? "on" : "", onclick: () => { ficheTab[id] = k; viewFiche(id); } }, l)));
     if (tab === "lecture") body = [tabs, upload("fiche-lecture", "Ajoute tes fiches de lecture en PDF (ou en photo)"),
       lectures.length ? h("div", { class: "list" }, lectures.map((m) => h("div", { class: "item" },
@@ -626,6 +659,9 @@ async function viewFiche(id) {
           h("div", { class: "quiet small" }, [m.kind === "pdf" ? (m.pages || "?") + (m.pages > 1 ? " pages" : " page") : "", fmtDate(m.added)].filter(Boolean).join(" · "))),
         m.kind === "pdf" ? h("button", { class: "btn ghost", type: "button", onclick: () => openPdf(m) }, "Ouvrir") : null)))
         : h("div", { class: "empty card" }, "Pas encore de fiche de lecture.")];
+    else if (tab === "citations") body = [tabs, citationForm(kind, f.title, f.id, rerender),
+      cites.length ? h("div", { class: "stack", style: "gap:8px" }, cites.map((c) => citationCard(c, rerender))) : h("div", { class: "empty card" }, "Pas encore de citation pour ce livre."),
+      h("a", { class: "small", href: "#/citations/livre" }, "Toutes les citations de Livres ›")];
     else if (tab === "critique") body = [tabs, notesArea(f, "critique", "Ton avis en quelques lignes…")];
     else if (tab === "notes") body = [tabs, notesArea(f, "notes", "Résumés, réflexions, liens avec d'autres lectures…")];
     else body = [tabs, upload("page", "Ajoute les photos des pages qui t'ont marquée"),
@@ -652,9 +688,10 @@ async function viewFiche(id) {
   const fieldsDefs = kind === "expo" ? (f.status === "vue" ? FIELDS.expoVue : FIELDS.expoAvoir) : FIELDS[kind];
   const firstKey = fieldsDefs[0][0];
   app.replaceChildren(h("div", { class: "stack" },
-    backLink(kind === "film" ? "#/liste/film" : listHref(kind), def.many),
+    backLink(listHref(kind), def.many),
     h("div", { class: "row", style: "align-items:flex-start;flex-wrap:nowrap;gap:14px" },
-      coverMedia ? h("button", { class: "thumb cover", type: "button", "aria-label": "Voir la couverture", "data-media": coverMedia.id, onclick: () => openViewer(id, coverMedia, f, rerender) }) : null,
+      coverMedia ? h("button", { class: "thumb cover", type: "button", "aria-label": "Voir la couverture", "data-media": coverMedia.id, onclick: () => openViewer(id, coverMedia, f, rerender) })
+        : f.fields.couverture_url ? h("div", { class: "cover-remote" }, remoteThumb(f.fields.couverture_url, "")) : null,
       h("div", { class: "stack", style: "gap:8px;flex:1;min-width:0" }, title,
       h("div", { class: "row" }, status, expoType,
         kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : null,
@@ -662,7 +699,10 @@ async function viewFiche(id) {
         h("span", { class: "quiet small mono" }, f.label)),
       coverBtn ? h("div", {}, coverBtn) : null)),
     chips,
-    kind === "expo" ? placeLists(allFiches) : null,
+    placeKind ? placeLists(allFiches) : null,
+    kind === "film" || kind === "serie" ? h("div", {}, h("button", { class: "btn", type: "button", onclick: () => openCastSearch(f, rerender) },
+      f.fields.acteurs ? "Mettre à jour les acteurs et actrices" : "Trouver les acteurs et actrices")) : null,
+    BIBLIO_KINDS.includes(kind) && kind !== "livre" ? await citationsLink(f) : null,
     h("details", { class: "card", open: !f.fields[firstKey] },
       h("summary", {}, "Informations"),
       h("div", { class: "fields", style: "margin-top:12px" }, fieldsDefs.map((d) => fieldInput(f, d)))),
@@ -677,7 +717,7 @@ async function viewFiche(id) {
 // ---------- couverture ----------
 
 const COVER_KINDS = ["livre", "film", "serie", "doc", "podcast"];
-const COVER_SOURCE = { livre: "Open Library", podcast: "Apple Podcasts, puis Wikipédia", film: "Wikipédia", serie: "Wikipédia", doc: "Wikipédia" };
+const COVER_SOURCE = { livre: "Open Library, Google Livres et Wikipédia", podcast: "Apple Podcasts et Wikipédia", film: "Wikipédia et Apple", serie: "Wikipédia et Apple", doc: "Wikipédia et Apple" };
 
 function openCoverSearch(f, rerender) {
   const q = h("input", { type: "search", value: f.title, "aria-label": "Titre à chercher" });
@@ -687,12 +727,19 @@ function openCoverSearch(f, rerender) {
     results.replaceChildren(h("div", { class: "quiet small" }, "Recherche…"));
     try {
       const found = await searchCovers(f.kind, q.value || f.title, f.fields);
-      results.replaceChildren(...(found.length ? found.map((c) => h("button", { class: "cover-pick", type: "button", onclick: async () => {
-        results.replaceChildren(h("div", { class: "quiet small" }, "Enregistrement de l'image…"));
-        try { await saveCover(f.id, c); toast("Couverture ajoutée"); close(); }
-        catch (e) { toast(e.message); run(); }
-      } }, h("img", { src: c.thumb, alt: "", loading: "lazy", referrerpolicy: "no-referrer" }), h("span", { class: "small" }, c.label)))
-        : [h("div", { class: "empty" }, "Rien trouvé. Essaie avec moins de mots, ou ajoute ta propre photo.")]));
+      const picks = found.map((c) => {
+        const img = h("img", { alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+        const btn = h("button", { class: "cover-pick", type: "button", onclick: async () => {
+          results.replaceChildren(h("div", { class: "quiet small" }, "Enregistrement de l'image…"));
+          try { const r = await saveCover(f.id, c); toast(r.remote ? "Couverture ajoutée (affichée avec internet)" : "Couverture ajoutée"); close(); }
+          catch (e) { toast(e.message); run(); }
+        } }, img, h("span", { class: "small" }, c.label), h("span", { class: "quiet small" }, c.src));
+        // Une image qui ne se charge pas n'est pas proposée.
+        img.addEventListener("error", () => { btn.remove(); if (!results.querySelector(".cover-pick")) results.replaceChildren(h("div", { class: "empty" }, "Aucune image disponible. Essaie avec moins de mots, ou ajoute ta propre photo.")); });
+        img.src = c.thumb;
+        return btn;
+      });
+      results.replaceChildren(...(picks.length ? picks : [h("div", { class: "empty" }, "Rien trouvé. Essaie avec moins de mots, ou ajoute ta propre photo.")]));
     } catch (e) { results.replaceChildren(h("div", { class: "note" }, "Pas de réponse (" + e.message + "). Il faut une connexion internet.")); }
   };
   q.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
@@ -709,6 +756,179 @@ function notesArea(f, key, placeholder) {
   const ta = h("textarea", { class: "big", placeholder, "aria-label": placeholder }, f[key] || "");
   ta.addEventListener("input", () => debounce(key + f.id, () => api("PUT", "fiches/" + f.id, { [key]: ta.value }).then(() => toast("Enregistré"))));
   return ta;
+}
+
+// ---------- citations ----------
+
+const CITE_PAGE = { livre: "Page", podcast: "Minute", film: "Minute", serie: "Épisode", doc: "Minute", musique: "Morceau" };
+
+async function citationsFor(f) {
+  return (await getAll("citations")).filter((c) => c.section === f.kind && (c.fiche === f.id || fold(c.ouvrage).trim() === fold(f.title).trim()))
+    .sort(citeOrder);
+}
+function citeOrder(a, b) { return (parseInt(a.page, 10) || 1e9) - (parseInt(b.page, 10) || 1e9) || (a.created || "").localeCompare(b.created || ""); }
+
+async function citationsLink(f) {
+  const n = (await citationsFor(f)).length;
+  return h("a", { class: "card row between", href: "#/citations/" + f.kind, onclick: () => { citeQuery[f.kind] = f.title; } },
+    h("span", { class: "t" }, "Citations · " + n), h("span", {}, n ? "Voir ›" : "Ajouter ›"));
+}
+
+// Formulaire : titre de l'ouvrage en haut, puis la citation et sa page. Le titre reste pour enchaîner plusieurs citations.
+function citationForm(kind, ouvrage, ficheId, after) {
+  const titles = Array.from(new Set(ouvrageTitles[kind] || []));
+  const title = h("input", { type: "text", value: ouvrage || citeLastTitle[kind] || "", list: "dl-ouvrages", placeholder: "Titre de l'ouvrage", "aria-label": "Titre de l'ouvrage", readonly: ficheId ? true : null });
+  const text = h("textarea", { rows: 4, placeholder: "La citation", "aria-label": "Citation" });
+  const page = h("input", { type: "text", inputmode: kind === "livre" ? "numeric" : null, placeholder: CITE_PAGE[kind] || "Page", "aria-label": CITE_PAGE[kind] || "Page", class: "page-input" });
+  const add = async () => {
+    if (!text.value.trim()) { text.focus(); return; }
+    const o = title.value.trim();
+    let fiche = ficheId || "";
+    if (!fiche && o) { const match = (await getAll("fiches")).find((x) => x.kind === kind && fold(x.title).trim() === fold(o)); if (match) fiche = match.id; }
+    await prSave("citations", { section: kind, ouvrage: o, fiche, text: text.value.trim(), page: page.value.trim() });
+    citeLastTitle[kind] = o;
+    toast("Citation ajoutée"); after();
+  };
+  return h("div", { class: "card stack cite-form", style: "gap:10px" },
+    title, h("datalist", { id: "dl-ouvrages" }, titles.map((t) => h("option", { value: t }))),
+    text,
+    h("div", { class: "row", style: "flex-wrap:nowrap" }, page, h("button", { class: "btn primary", type: "button", onclick: add }, "Ajouter la citation")));
+}
+
+function citationCard(c, after, showTitle) {
+  const view = () => h("div", { class: "cite" },
+    showTitle && c.ouvrage ? h("div", { class: "quiet small" }, c.ouvrage) : null,
+    h("blockquote", {}, c.text),
+    h("div", { class: "row between" }, h("span", { class: "quiet small" }, c.page ? (CITE_PAGE[c.section] === "Page" ? "p. " + c.page : (CITE_PAGE[c.section] || "") + " " + c.page) : ""),
+      h("div", { class: "row", style: "gap:2px" },
+        h("button", { class: "btn ghost", type: "button", onclick: () => copyText(c.text + (c.page ? " (" + (CITE_PAGE[c.section] === "Page" ? "p. " : "") + c.page + ")" : "")) }, "Copier"),
+        h("button", { class: "btn ghost", type: "button", onclick: () => box.replaceChildren(edit()) }, "Modifier"))));
+  const edit = () => {
+    const ta = h("textarea", { rows: 4, "aria-label": "Citation" }, c.text);
+    const o = h("input", { type: "text", value: c.ouvrage || "", "aria-label": "Titre de l'ouvrage", placeholder: "Titre de l'ouvrage" });
+    const pg = h("input", { type: "text", value: c.page || "", "aria-label": "Page", placeholder: CITE_PAGE[c.section] || "Page", class: "page-input" });
+    return h("div", { class: "stack", style: "gap:8px" }, o, ta,
+      h("div", { class: "row" }, pg,
+        h("button", { class: "btn primary", type: "button", onclick: async () => { Object.assign(c, { text: ta.value.trim(), ouvrage: o.value.trim(), page: pg.value.trim() }); await prSave("citations", c); toast("Enregistré"); after(); } }, "Enregistrer"),
+        h("button", { class: "btn", type: "button", onclick: () => box.replaceChildren(view()) }, "Annuler"),
+        h("button", { class: "btn danger", type: "button", onclick: async () => { if (!confirm("Supprimer cette citation ?")) return; await prDelete("citations", c.id); after(); } }, "Supprimer")));
+  };
+  const box = h("div", { class: "card" }, view());
+  return box;
+}
+
+let citeQuery = {}, citeLastTitle = {}, ouvrageTitles = {};
+async function viewCitations(kind) {
+  if (!BIBLIO_KINDS.includes(kind)) { location.hash = "#/bibliotheque"; return; }
+  setTab("archive");
+  const [all, fiches] = await Promise.all([getAll("citations"), api("GET", "fiches")]);
+  const mine = all.filter((c) => c.section === kind);
+  ouvrageTitles[kind] = fiches.filter((f) => f.kind === kind).map((f) => f.title).concat(mine.map((c) => c.ouvrage).filter(Boolean));
+  const again = () => { if (location.hash === "#/citations/" + kind && viewer.hidden) viewCitations(kind); };
+  const results = h("div", { class: "stack", style: "gap:14px" });
+  const fill = () => {
+    const q = fold((citeQuery[kind] || "").trim());
+    const shown = mine.filter((c) => !q || fold(c.text + " " + c.ouvrage + " " + c.page).includes(q));
+    const groups = {}, names = {};
+    for (const c of shown) { const k = fold(c.ouvrage || "").trim(); names[k] = names[k] || c.ouvrage || "Sans titre"; (groups[k] = groups[k] || []).push(c); }
+    const keys = Object.keys(groups).sort((a, b) => names[a].localeCompare(names[b], "fr"));
+    results.replaceChildren(...(keys.length ? keys.map((k) => {
+      const fiche = fiches.find((f) => f.kind === kind && fold(f.title).trim() === k);
+      return h("div", { class: "stack", style: "gap:8px" },
+        h("div", { class: "row between" }, h("div", { class: "t" }, names[k] + " · " + groups[k].length), fiche ? h("a", { class: "small", href: "#/fiche/" + fiche.id }, "Fiche ›") : null),
+        groups[k].sort(citeOrder).map((c) => citationCard(c, again)));
+    }) : [h("div", { class: "empty card" }, q ? "Aucun résultat." : "Pas encore de citation.")]));
+  };
+  const search = h("input", { type: "search", class: "search", placeholder: "Chercher un mot, un titre", value: citeQuery[kind] || "",
+    oninput: (e) => { citeQuery[kind] = e.target.value; fill(); } });
+  const pick = h("input", { type: "file", accept: ".docx,.pdf,.txt,.md,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document", hidden: true,
+    onchange: async () => { const file = pick.files[0]; pick.value = ""; if (file) openCitationImport(kind, file, again); } });
+  fill();
+  app.replaceChildren(h("div", { class: "stack" },
+    backLink("#/bibliotheque", "Bibliothèque"),
+    h("div", { class: "row between" }, h("h1", {}, KINDS[kind].many), h("button", { class: "btn", type: "button", onclick: () => pick.click() }, "Importer un fichier"), pick),
+    await biblioSeg(kind, "citations"),
+    citationForm(kind, "", "", again),
+    h("div", { class: "quiet small" }, "Tu peux aussi importer un fichier Word (.docx), PDF ou texte : chaque paragraphe devient une citation, et « p. 12 » à la fin donne la page."),
+    mine.length ? search : null,
+    results));
+}
+
+async function openCitationImport(kind, file, after) {
+  let text;
+  try { toast("Lecture du fichier…"); text = await fileText(file); }
+  catch (e) { toast(e.message); return; }
+  const base = (file.name || "").replace(/\.[a-z0-9]+$/i, "");
+  let items = splitCitations(text, "");
+  const keep = new Set(items.map((_, i) => i));
+  const title = h("input", { type: "text", value: items.some((c) => c.ouvrage) ? "" : base, placeholder: "Titre de l'ouvrage (si le fichier n'en donne pas)", "aria-label": "Titre de l'ouvrage par défaut" });
+  const list = h("div", { class: "stack", style: "gap:8px" });
+  const close = () => { viewer.hidden = true; viewer.replaceChildren(); after(); };
+  const draw = () => list.replaceChildren(...items.map((c, i) => h("label", { class: "card row import-item", style: "align-items:flex-start;flex-wrap:nowrap" },
+    h("input", { type: "checkbox", checked: keep.has(i), onchange: (e) => { if (e.target.checked) keep.add(i); else keep.delete(i); count.textContent = keep.size + " à importer"; } }),
+    h("div", { class: "stack", style: "gap:4px;min-width:0" },
+      h("div", { class: "quiet small" }, [c.ouvrage || title.value || "Sans titre", c.page ? "p. " + c.page : ""].filter(Boolean).join(" · ")),
+      h("div", { class: "serif" }, c.text.length > 400 ? c.text.slice(0, 400) + "…" : c.text)))));
+  const count = h("span", { class: "quiet small" }, items.length + " à importer");
+  title.addEventListener("input", draw);
+  viewer.replaceChildren(h("div", { class: "side cover-side" },
+    h("div", { class: "row between" }, h("strong", {}, "Importer des citations"), h("button", { class: "btn", type: "button", onclick: close }, "Fermer")),
+    h("div", { class: "quiet small" }, file.name + " · " + items.length + " citation" + (items.length > 1 ? "s" : "") + " trouvée" + (items.length > 1 ? "s" : "") + ". Décoche ce qui n'en est pas. Une ligne courte sans point (un titre) devient le titre de l'ouvrage des citations qui suivent."),
+    title,
+    h("div", { class: "row between" }, count, h("button", { class: "btn primary", type: "button", onclick: async () => {
+      const fiches = (await api("GET", "fiches")).filter((f) => f.kind === kind);
+      let n = 0;
+      for (const [i, c] of items.entries()) {
+        if (!keep.has(i)) continue;
+        const o = c.ouvrage || title.value.trim();
+        const match = fiches.find((f) => fold(f.title).trim() === fold(o).trim());
+        await prSave("citations", { section: kind, ouvrage: o, fiche: match ? match.id : "", text: c.text, page: c.page });
+        n++;
+      }
+      toast(n + (n > 1 ? " citations importées" : " citation importée")); close();
+    } }, "Importer")),
+    items.length ? list : h("div", { class: "empty" }, "Aucun texte trouvé dans ce fichier.")));
+  draw();
+  viewer.hidden = false;
+}
+
+// ---------- acteurs et actrices (Wikidata) ----------
+
+function openCastSearch(f, rerender) {
+  const q = h("input", { type: "search", value: f.title, "aria-label": "Titre à chercher" });
+  const results = h("div", { class: "stack", style: "gap:8px" });
+  const close = () => { viewer.hidden = true; viewer.replaceChildren(); rerender(); };
+  const run = async () => {
+    results.replaceChildren(h("div", { class: "quiet small" }, "Recherche…"));
+    try {
+      const works = await searchScreenWork(q.value || f.title);
+      results.replaceChildren(...(works.length ? works.map((w) => h("button", { class: "card cast-pick", type: "button", onclick: async () => {
+        results.replaceChildren(h("div", { class: "quiet small" }, "Récupération de la distribution…"));
+        try {
+          const d = await screenDetails(w);
+          const fields = {};
+          const known = splitNames(f.fields.acteurs);
+          const merged = known.concat(d.acteurs.filter((a) => !known.some((k) => fold(k) === fold(a))));
+          if (merged.length) fields.acteurs = joinNames(merged);
+          if (f.kind === "film" && !f.fields.realisateur && d.realisation.length) fields.realisateur = joinNames(d.realisation);
+          if (f.kind === "serie" && !f.fields.createur && (d.creation.length || d.realisation.length)) fields.createur = joinNames(d.creation.length ? d.creation : d.realisation);
+          if (f.kind === "film" && !f.fields.annee && d.annee) fields.annee = d.annee;
+          await api("PUT", "fiches/" + f.id, { fields });
+          toast(d.acteurs.length ? d.acteurs.length + " acteurs et actrices ajoutés" : "Pas de distribution connue pour ce titre");
+          close();
+        } catch (e) { toast(e.message); run(); }
+      } }, h("div", { class: "t" }, w.label), h("div", { class: "quiet small" }, w.desc || "")))
+        : [h("div", { class: "empty" }, "Rien trouvé. Essaie avec le titre original.")]));
+    } catch (e) { results.replaceChildren(h("div", { class: "note" }, "Pas de réponse (" + e.message + "). Il faut une connexion internet.")); }
+  };
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
+  viewer.replaceChildren(h("div", { class: "side cover-side" },
+    h("div", { class: "row between" }, h("strong", {}, "Trouver les acteurs et actrices"), h("button", { class: "btn", type: "button", onclick: close }, "Fermer")),
+    h("div", { class: "quiet small" }, "Seul le titre tapé ici est envoyé à Wikidata, l'encyclopédie libre. Choisis le bon " + (f.kind === "serie" ? "titre" : "film") + " : les noms principaux s'ajoutent à la fiche" + (f.kind === "film" ? ", avec la réalisation et l'année si elles manquent." : ".")),
+    h("div", { class: "row", style: "flex-wrap:nowrap" }, q, h("button", { class: "btn primary", type: "button", onclick: run }, "Chercher")),
+    results));
+  viewer.hidden = false;
+  run();
 }
 
 // ---------- à ranger ----------
@@ -731,9 +951,51 @@ function defaultType(f, m) {
   return KINDS[f.kind].media.includes("autre") ? "autre" : KINDS[f.kind].media[0];
 }
 
+let inboxTab = "fichiers";
+function inboxSeg(nItems, nNotes) {
+  return h("div", { class: "seg" }, [["fichiers", "Fichiers · " + nItems], ["notes", "Notes · " + nNotes]].map(([k, l]) =>
+    h("button", { type: "button", class: k === inboxTab ? "on" : "", onclick: () => { if (k !== inboxTab) { inboxTab = k; inboxSel = null; viewInbox(); } } }, l)));
+}
+
+// Notes du jour : une page par jour pour noter ce sur quoi tu tombes (noms, références, liens).
+function linksIn(text) {
+  const out = [];
+  for (const m of (text || "").matchAll(/\bhttps?:\/\/[^\s<>"«»]+|\bwww\.[^\s<>"«»]+/gi)) {
+    const u = safeUrl(m[0].replace(/[.,;:!?)\]]+$/, ""));
+    if (u && !out.includes(u)) out.push(u);
+  }
+  return out;
+}
+
+async function viewJournal(nItems) {
+  const entries = (await getAll("journal")).sort((a, b) => b.id.localeCompare(a.id));
+  const today = todayIso();
+  if (!entries.some((e) => e.id === today)) entries.unshift({ id: today, body: "" });
+  const day = (e) => {
+    const ta = h("textarea", { rows: e.id === today ? 6 : Math.min(12, Math.max(3, (e.body || "").split("\n").length + 1)), "aria-label": "Notes du " + fmtDate(e.id),
+      placeholder: e.id === today ? "Ce sur quoi tu tombes aujourd'hui : un nom, une référence, un lien…" : "" }, e.body || "");
+    const links = h("div", { class: "chips" });
+    const drawLinks = () => links.replaceChildren(...linksIn(ta.value).map((u) => h("a", { class: "chip", href: u, target: "_blank", rel: "noopener noreferrer" }, siteHost(u) + " ↗")));
+    ta.addEventListener("input", () => { drawLinks(); debounce("j" + e.id, async () => {
+      e.body = ta.value;
+      if (e.body.trim()) await prSave("journal", e); else await delOne("journal", e.id);
+      toast("Enregistré");
+    }); });
+    drawLinks();
+    return h("div", { class: "card stack journal", style: "gap:8px" },
+      h("div", { class: "label" }, e.id === today ? "Aujourd'hui · " + fmtDate(e.id) : new Date(e.id + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })),
+      ta, links);
+  };
+  app.replaceChildren(h("div", { class: "stack" },
+    h("div", {}, h("h1", {}, "À ranger"), h("div", { class: "quiet" }, "Capture sans réfléchir, range ensuite.")),
+    inboxSeg(nItems, entries.filter((e) => e.body).length),
+    entries.map(day)));
+}
+
 async function viewInbox() {
   setTab("capture");
-  const [items, fiches] = await Promise.all([api("GET", "inbox"), api("GET", "fiches")]);
+  if (inboxTab === "notes") { await viewJournal((await api("GET", "inbox")).length); return; }
+  const [items, fiches, journal] = await Promise.all([api("GET", "inbox"), api("GET", "fiches"), getAll("journal")]);
   const rerender = () => { if (location.hash === "#/a-ranger" && viewer.hidden) viewInbox(); };
   const sorted = fiches.slice().sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
   if (inboxSel) for (const id of Array.from(inboxSel)) if (!items.some((m) => m.id === id)) inboxSel.delete(id);
@@ -799,7 +1061,8 @@ async function viewInbox() {
       h("div", { class: "quiet small" }, "Le type est choisi tout seul (page, fiche de lecture, livret…). Tu peux le changer ensuite sur la fiche."));
   }
   app.replaceChildren(h("div", { class: "stack" },
-    h("div", { class: "row between" }, h("div", {}, h("h1", {}, "À ranger"), h("div", { class: "quiet" }, "Capture sans réfléchir, range ensuite.")),
+    h("div", {}, h("h1", {}, "À ranger"), h("div", { class: "quiet" }, "Capture sans réfléchir, range ensuite.")),
+    h("div", { class: "row between" }, inboxSeg(items.length, journal.length),
       items.length ? h("button", { class: "btn" + (inboxSel ? " primary" : ""), type: "button", onclick: () => { inboxSel = inboxSel ? null : new Set(); rerender(); } },
         inboxSel ? "Terminer" : "Sélectionner") : null),
     inboxSel ? null : dropZone("Photos de cartels, de pages, livrets en PDF…", (files) => uploadFiles(files, (file) => "inbox?name=" + encodeURIComponent(file.name), () => { rerender(); refreshInboxCount(); })),
@@ -823,10 +1086,10 @@ async function viewPeople() {
     h("div", { class: "seg wrap" }, [["", "Toutes"]].concat(PEOPLE_CATS).map(([k, l]) =>
       h("button", { type: "button", class: k === peopleCat ? "on" : "", onclick: () => { peopleCat = k; viewPeople(); } },
         l + " · " + people.filter((p) => !k || p.cats.includes(k)).length))),
-    h("div", { class: "quiet small" }, "Les noms viennent de tes fiches : artistes et commissaires des expos, auteurs des livres, artistes de Musique."),
+    h("div", { class: "quiet small" }, "Les noms viennent de tes fiches (expos, arts vivants, livres, films, séries, musique) et de projets & recherches (artistes à creuser, à envisager, à contacter)."),
     shown.length ? h("div", { class: "list" }, shown.map((p) => h("a", { class: "item", href: "#/personne/" + encodeURIComponent(p.name) },
       h("div", { class: "grow" }, h("div", { class: "t" }, p.name), h("div", { class: "quiet small" }, p.cats.map((c) => catName[c]).join(" · "))),
-      h("span", { class: "badge" }, p.fiches.length + " fiche" + (p.fiches.length > 1 ? "s" : "")))))
+      h("span", { class: "badge" }, p.fiches.length + " mention" + (p.fiches.length > 1 ? "s" : "")))))
       : h("div", { class: "empty card" }, "Personne pour l'instant.")));
 }
 
@@ -834,13 +1097,14 @@ async function viewPerson(name) {
   setTab("archive");
   const people = await api("GET", "personnes");
   const p = people.find((x) => x.name.toLowerCase() === name.toLowerCase());
-  const roles = { artiste: "Vu·e en exposition", commissaire: "Commissariat", auteur: "Livres", musicien: "Musique" };
+  const roles = { artiste: "Expositions et arts vivants", commissaire: "Commissariat", auteur: "Livres", musicien: "Musique", acteur: "Films et séries",
+    creuser: "À creuser", envisager: "À envisager", contacter: "Rencontres" };
   const groups = {};
   (p ? p.fiches : []).forEach((f) => (groups[f.role] = groups[f.role] || []).push(f));
   app.replaceChildren(h("div", { class: "stack" }, backLink("#/personnes", "Personnes"), h("h1", {}, name),
     Object.keys(groups).length ? Object.entries(groups).map(([role, list]) => h("div", {}, h("div", { class: "label" }, roles[role] + " · " + list.length),
-      h("div", { class: "list" }, list.map((f) => h("a", { class: "item", href: "#/fiche/" + f.id },
-        h("div", { class: "grow t" }, f.title), statusLabel(f.kind, f.status) ? h("span", { class: "badge" }, statusLabel(f.kind, f.status)) : null)))))
+      h("div", { class: "list" }, list.map((f) => h("a", { class: "item", href: f.href || "#/fiche/" + f.id },
+        h("div", { class: "grow t" }, f.title), f.kind && statusLabel(f.kind, f.status) ? h("span", { class: "badge" }, statusLabel(f.kind, f.status)) : null)))))
       : h("div", { class: "empty card" }, "Aucune fiche ne mentionne ce nom.")));
 }
 
@@ -925,7 +1189,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "5";
+const APP_VERSION = "6";
 
 async function route() {
   clearTimeout(pollTimer);
@@ -949,6 +1213,9 @@ async function route() {
     else if (page === "dossier" && arg) await viewDossier(arg);
     else if (page === "texte" && arg) await viewTexte(arg);
     else if (page === "call") await viewCall();
+    else if (page === "citations" && arg) await viewCitations(arg);
+    else if (page === "creuser") await viewCreuser();
+    else if (page === "rencontres") await viewRencontres();
     else if (page === "veille") await viewVeille();
     else if (page === "institutions") await viewInstitutions();
     else await viewArchive();

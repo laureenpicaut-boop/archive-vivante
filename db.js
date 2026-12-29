@@ -5,8 +5,8 @@
 
 const DB_NAME = "archive-vivante";
 // projets & recherches : tâches, dossiers (sections d'Écritures, projets de Curating), notes et textes, sites (Call)
-const PR_STORES = ["taches", "dossiers", "notes", "sites"];
-const DB_VERSION = 3;
+const PR_STORES = ["taches", "dossiers", "notes", "sites", "citations", "artistes", "journal"];
+const DB_VERSION = 4;
 let dbPromise;
 
 function openDB() {
@@ -21,7 +21,12 @@ function openDB() {
         if (!db.objectStoreNames.contains("letterboxd")) db.createObjectStore("letterboxd", { keyPath: "key" });
         for (const st of PR_STORES) if (!db.objectStoreNames.contains(st)) db.createObjectStore(st, { keyPath: "id" });
       };
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        const db = req.result;
+        // Si une nouvelle version de l'app doit agrandir la base, cette page-ci la libère.
+        db.onversionchange = () => { db.close(); dbPromise = null; };
+        resolve(db);
+      };
       req.onerror = () => reject(req.error);
     });
   }
@@ -76,6 +81,9 @@ const KINDS = {
   doc: { one: "Documentaire", many: "Documentaires", newLabel: "Nouveau documentaire", placeholder: "Titre du documentaire",
     statuses: [["a-voir", "À voir", "À voir"], ["vu", "Vu", "Vus"]],
     media: ["affiche", "capture", "autre"] },
+  spectacle: { one: "Spectacle", many: "Arts vivants", newLabel: "Nouveau spectacle", placeholder: "Titre du spectacle ou de la performance",
+    statuses: [["a-voir", "À voir", "À voir"], ["vu", "Vu", "Vus"]],
+    media: ["photo", "programme", "captation", "autre"] },
   musique: { one: "Artiste", many: "Musique", newLabel: "Nouvel artiste", placeholder: "Prénom et nom de l'artiste",
     statuses: [], media: ["photo", "pochette", "autre"] },
 };
@@ -301,21 +309,26 @@ function ficheLabel(f) {
   return parts.filter(Boolean).join("_");
 }
 
-const PEOPLE_CATS = [["artiste", "Artistes"], ["commissaire", "Commissaires"], ["auteur", "Auteurs"], ["musicien", "Artistes musicaux"]];
+const PEOPLE_CATS = [["artiste", "Artistes"], ["commissaire", "Commissaires"], ["auteur", "Auteurs"], ["musicien", "Artistes musicaux"],
+  ["acteur", "Acteurs et actrices"], ["creuser", "À creuser"], ["envisager", "À envisager"], ["contacter", "À contacter"]];
 
-function peopleIndex(fiches) {
+function peopleIndex(fiches, extra) {
   const idx = {};
+  const addRole = (name, role, ref) => {
+    const p = idx[fold(name)] = idx[fold(name)] || { name, cats: [], fiches: [] };
+    if (!p.cats.includes(role)) p.cats.push(role);
+    p.fiches.push(Object.assign({ role }, ref));
+  };
+  for (const [name, role, ref] of extra || []) addRole(name, role, ref);
   for (const f of fiches) {
     const fld = f.fields || {};
     let roles = [];
     if (f.kind === "livre") roles = splitNames(fld.auteur).map((n) => [n, "auteur"]);
     else if (f.kind === "expo") roles = splitNames(fld.artistes).map((n) => [n, "artiste"]).concat(splitNames(fld.commissaires).map((n) => [n, "commissaire"]));
     else if (f.kind === "musique" && f.title.trim()) roles = [[f.title.trim(), "musicien"]];
-    for (const [name, role] of roles) {
-      const p = idx[name.toLowerCase()] = idx[name.toLowerCase()] || { name, cats: [], fiches: [] };
-      if (!p.cats.includes(role)) p.cats.push(role);
-      p.fiches.push({ id: f.id, title: f.title, kind: f.kind, status: f.status, role });
-    }
+    else if (f.kind === "spectacle") roles = splitNames(fld.artistes).map((n) => [n, "artiste"]);
+    else if (f.kind === "film" || f.kind === "serie") roles = splitNames(fld.acteurs).map((n) => [n, "acteur"]);
+    for (const [name, role] of roles) addRole(name, role, { id: f.id, title: f.title, kind: f.kind, status: f.status, href: "#/fiche/" + f.id });
   }
   return Object.values(idx).sort((a, b) => a.name.localeCompare(b.name, "fr"));
 }
@@ -353,7 +366,16 @@ async function api(method, path, body, raw) {
     if (p === "fiches") return (await getAll("fiches")).map(summary);
     if (r[0] === "fiches" && r.length === 2) { const f = await loadFiche(r[1]); f.label = ficheLabel(f); return f; }
     if (p === "inbox") return (await getAll("inbox")).sort((a, b) => a.added.localeCompare(b.added));
-    if (p === "personnes") return peopleIndex(await getAll("fiches"));
+    if (p === "personnes") {
+      // Les noms viennent des fiches, des artistes à creuser ou à envisager (projets & recherches) et des artistes à contacter.
+      const [fiches, artistes, taches, dossiers] = await Promise.all(["fiches", "artistes", "taches", "dossiers"].map(getAll));
+      const dname = Object.fromEntries(dossiers.map((d) => [d.id, d.name]));
+      const extra = artistes.filter((a) => a.name).map((a) => a.status === "envisager"
+        ? [a.name, "envisager", { title: dname[a.dossier] || "Dossier", href: "#/dossier/" + a.dossier }]
+        : [a.name, "creuser", { title: "Artistes à creuser", href: "#/creuser" }])
+        .concat(taches.filter((t) => t.cat === "contacter" && t.text).map((t) => [t.text, "contacter", { title: t.done ? "Rencontres : contacté" : "Rencontres : à contacter", href: "#/rencontres" }]));
+      return peopleIndex(fiches, extra);
+    }
     if (p === "etat") return { ocr_error: ocrState.error, persisted: navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null };
   }
   if (method === "POST") {
@@ -659,47 +681,148 @@ async function getJson(url) {
   return r.json();
 }
 
-async function searchCovers(kind, title, fields) {
-  const q = encodeURIComponent(title.trim());
-  if (kind === "livre") {
-    const author = splitNames((fields || {}).auteur)[0] || "";
-    const d = await getJson("https://openlibrary.org/search.json?limit=12&fields=title,author_name,first_publish_year,cover_i&title=" + q + (author ? "&author=" + encodeURIComponent(author) : ""));
-    return (d.docs || []).filter((x) => x.cover_i).slice(0, 9).map((x) => ({
-      thumb: "https://covers.openlibrary.org/b/id/" + x.cover_i + "-M.jpg", full: "https://covers.openlibrary.org/b/id/" + x.cover_i + "-L.jpg",
-      label: [x.title, (x.author_name || [])[0], x.first_publish_year].filter(Boolean).join(" · ") }));
-  }
-  if (kind === "podcast") {
-    try {
-      const d = await getJson("https://itunes.apple.com/search?media=podcast&limit=9&country=FR&term=" + q);
-      const out = (d.results || []).filter((x) => x.artworkUrl600 || x.artworkUrl100).map((x) => ({
-        thumb: x.artworkUrl100 || x.artworkUrl600, full: x.artworkUrl600 || x.artworkUrl100, label: [x.collectionName, x.artistName].filter(Boolean).join(" · ") }));
-      if (out.length) return out;
-    } catch (e) { /* on essaie Wikipédia */ }
-  }
-  const hint = { film: " film", serie: " série", doc: " documentaire", podcast: " podcast" }[kind] || "";
-  const d = await getJson("https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=9&prop=pageimages&piprop=thumbnail|original&pithumbsize=400&gsrsearch=" + encodeURIComponent(title.trim() + hint));
+// Plusieurs sources interrogées en même temps : si l'une ne répond pas ou n'a pas d'image, les autres prennent le relais.
+async function coversOpenLibrary(title, author) {
+  const d = await getJson("https://openlibrary.org/search.json?limit=10&fields=title,author_name,first_publish_year,cover_i&title=" + encodeURIComponent(title) + (author ? "&author=" + encodeURIComponent(author) : ""));
+  return (d.docs || []).filter((x) => x.cover_i).slice(0, 6).map((x) => ({ src: "Open Library",
+    thumb: "https://covers.openlibrary.org/b/id/" + x.cover_i + "-M.jpg", full: "https://covers.openlibrary.org/b/id/" + x.cover_i + "-L.jpg",
+    label: [x.title, (x.author_name || [])[0], x.first_publish_year].filter(Boolean).join(" · ") }));
+}
+async function coversGoogleBooks(title, author) {
+  const q = "intitle:" + title + (author ? " inauthor:" + author : "");
+  const d = await getJson("https://www.googleapis.com/books/v1/volumes?maxResults=10&printType=books&q=" + encodeURIComponent(q));
+  return (d.items || []).map((x) => x.volumeInfo || {}).filter((v) => v.imageLinks && (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail)).slice(0, 6).map((v) => {
+    const t = (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail).replace(/^http:/, "https:").replace("&edge=curl", "");
+    return { src: "Google Livres", thumb: t, full: t, label: [v.title, (v.authors || [])[0], (v.publishedDate || "").slice(0, 4)].filter(Boolean).join(" · ") };
+  });
+}
+async function coversWikipedia(query) {
+  const d = await getJson("https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=8&prop=pageimages&piprop=thumbnail|original&pithumbsize=400&gsrsearch=" + encodeURIComponent(query));
   return Object.values((d.query || {}).pages || {}).sort((a, b) => a.index - b.index).filter((p) => p.thumbnail)
-    .map((p) => ({ thumb: p.thumbnail.source, full: (p.original || p.thumbnail).source, label: p.title }));
+    .map((p) => ({ src: "Wikipédia", thumb: p.thumbnail.source, full: (p.original || p.thumbnail).source, label: p.title }));
+}
+async function coversItunes(title, media, entity) {
+  const d = await getJson("https://itunes.apple.com/search?country=FR&limit=8&media=" + media + (entity ? "&entity=" + entity : "") + "&term=" + encodeURIComponent(title));
+  return (d.results || []).filter((x) => x.artworkUrl100).map((x) => ({ src: "Apple",
+    thumb: x.artworkUrl100.replace("100x100", "300x300"), full: x.artworkUrl100.replace("100x100", "600x600"),
+    label: [x.trackName || x.collectionName, x.artistName, (x.releaseDate || "").slice(0, 4)].filter(Boolean).join(" · ") }));
 }
 
+async function searchCovers(kind, title, fields) {
+  const t = title.trim();
+  const author = splitNames((fields || {}).auteur)[0] || "";
+  const hint = { film: " film", serie: " série télévisée", doc: " documentaire", podcast: " podcast" }[kind] || " livre";
+  const tries = kind === "livre" ? [coversOpenLibrary(t, author), coversGoogleBooks(t, author), coversWikipedia(t + (author ? " " + author : ""))]
+    : kind === "podcast" ? [coversItunes(t, "podcast"), coversWikipedia(t + hint)]
+    : kind === "serie" ? [coversWikipedia(t + hint), coversItunes(t, "tvShow", "tvSeason")]
+    : [coversWikipedia(t + hint), coversItunes(t, "movie")];
+  const settled = await Promise.allSettled(tries);
+  const out = [], seen = new Set();
+  // On alterne les sources pour que la première ligne en montre plusieurs.
+  const lists = settled.map((r) => (r.status === "fulfilled" ? r.value : []));
+  for (let i = 0; i < 8; i++) for (const l of lists) if (l[i] && !seen.has(l[i].thumb)) { seen.add(l[i].thumb); out.push(l[i]); }
+  if (!out.length && settled.every((r) => r.status === "rejected")) throw new Error(settled[0].reason.message);
+  return out;
+}
+
+// Garde l'image sur le téléphone quand le site le permet ; sinon garde son adresse (affichée avec du réseau).
 async function saveCover(ficheId, choice) {
   const f = await loadFiche(ficheId);
   const type = f.kind === "livre" || f.kind === "podcast" ? "couverture" : "affiche";
+  let blob = null;
+  for (const url of [choice.full, choice.thumb]) {
+    try {
+      const r = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer" });
+      if (!r.ok) continue;
+      const b = await r.blob();
+      if (b.type.startsWith("image/") && b.size > 1500) { blob = b; break; }
+    } catch (e) { /* le site refuse la copie : on essaie la suite */ }
+  }
+  if (!blob) {
+    f.fields.couverture_url = /^https:\/\//.test(choice.full) ? choice.full : choice.thumb;
+    await saveFiche(f);
+    return { remote: true };
+  }
   for (const m of f.media) if (m.type === type && m.star) m.star = false;
-  let blob;
-  try {
-    const r = await fetch(choice.full, { credentials: "omit", referrerPolicy: "no-referrer" });
-    if (!r.ok) throw new Error(String(r.status));
-    blob = await r.blob();
-  } catch (e) { throw new Error("Le site ne laisse pas récupérer cette image. Essaie une autre, ou ajoute ta propre photo."); }
-  if (!blob.type.startsWith("image/")) throw new Error("Ce n'est pas une image.");
   const id = newId();
   await putOne("blobs", blob, id + ":d");
-  const m = { id, kind: "image", name: "couverture.jpg", mime: blob.type, size: blob.size, ocr: "", ocr_status: "vide", page: "", added: nowIso() };
-  Object.assign(m, { type, star: true, source: choice.label });
-  f.media.unshift(m);
+  f.media.unshift({ id, kind: "image", name: "couverture.jpg", mime: blob.type, size: blob.size, ocr: "", ocr_status: "vide", page: "", added: nowIso(),
+    type, star: true, source: choice.label });
+  delete f.fields.couverture_url;
   await saveFiche(f);
-  return m;
+  return { remote: false };
+}
+
+// ---------- acteurs et réalisation, depuis Wikidata (seulement quand on touche le bouton) ----------
+
+const WD = "https://www.wikidata.org/w/api.php?format=json&origin=*&";
+const WD_SCREEN = new Set(["Q11424", "Q24869", "Q506240", "Q202866", "Q24862", "Q93204", "Q5398426", "Q581714", "Q1259759", "Q526877", "Q21191270", "Q117467246", "Q63952888", "Q15416"]);
+const wdIds = (claims, prop) => ((claims || {})[prop] || []).map((c) => (((c.mainsnak || {}).datavalue || {}).value || {}).id).filter(Boolean);
+
+async function wdLabels(ids) {
+  const out = {};
+  for (let i = 0; i < ids.length; i += 50) {
+    const d = await getJson(WD + "action=wbgetentities&props=labels&languages=fr|en&ids=" + ids.slice(i, i + 50).join("|"));
+    for (const [id, e] of Object.entries(d.entities || {})) out[id] = ((e.labels || {}).fr || (e.labels || {}).en || {}).value || "";
+  }
+  return out;
+}
+
+async function searchScreenWork(title) {
+  const s = await getJson(WD + "action=wbsearchentities&type=item&limit=12&language=fr&uselang=fr&search=" + encodeURIComponent(title.trim()));
+  const ids = (s.search || []).map((x) => x.id);
+  if (!ids.length) return [];
+  const d = await getJson(WD + "action=wbgetentities&props=claims|labels|descriptions&languages=fr|en&ids=" + ids.join("|"));
+  return ids.map((id) => d.entities[id]).filter(Boolean)
+    .filter((e) => wdIds(e.claims, "P31").some((t) => WD_SCREEN.has(t)) || (e.claims || {}).P161)
+    .map((e) => ({ id: e.id, claims: e.claims,
+      label: ((e.labels || {}).fr || (e.labels || {}).en || {}).value || e.id,
+      desc: ((e.descriptions || {}).fr || (e.descriptions || {}).en || {}).value || "" }));
+}
+
+async function screenDetails(work) {
+  const c = work.claims || {};
+  const cast = wdIds(c, "P161").slice(0, 10), dir = wdIds(c, "P57").slice(0, 3), crea = wdIds(c, "P170").concat(wdIds(c, "P1431")).slice(0, 3);
+  const labels = await wdLabels(cast.concat(dir, crea));
+  const date = ((((c.P577 || [])[0] || {}).mainsnak || {}).datavalue || {}).value;
+  return { acteurs: cast.map((i) => labels[i]).filter(Boolean), realisation: dir.map((i) => labels[i]).filter(Boolean),
+    creation: crea.map((i) => labels[i]).filter(Boolean), annee: date && date.time ? date.time.slice(1, 5) : "" };
+}
+
+// ---------- citations : lire un fichier Word, PDF ou texte ----------
+
+async function fileText(file) {
+  const name = (file.name || "").toLowerCase();
+  if (isPdf(file)) return (await readPdf(file)).text;
+  if (/\.docx$/.test(name)) {
+    const files = await readZip(file);
+    if (!files["word/document.xml"]) throw new Error("Ce fichier Word est illisible.");
+    const xml = await (await files["word/document.xml"]()).text();
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    return Array.from(doc.getElementsByTagNameNS(W, "p")).map((p) => Array.from(p.getElementsByTagNameNS(W, "t")).map((t) => t.textContent).join("")).filter((t) => t.trim()).join("\n\n");
+  }
+  if (/\.(doc|pages)$/.test(name)) throw new Error("Enregistre d'abord ce fichier en .docx ou en PDF (Fichier, Exporter).");
+  return await file.text();
+}
+
+// Découpe un texte en citations : un paragraphe = une citation ; « p. 12 » ou « (12) » en fin de paragraphe = la page ;
+// une ligne courte sans ponctuation finale ni page, suivie de citations = le titre de l'ouvrage.
+function splitCitations(text, defaultTitle) {
+  // Paragraphes séparés par une ligne vide si le texte en a ; sinon une ligne = un paragraphe.
+  const clean = text.replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").trim();
+  const paras = (/\n\s*\n/.test(clean) ? clean.split(/\n\s*\n/) : clean.split("\n")).map((x) => x.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean);
+  const out = [];
+  let ouvrage = defaultTitle || "";
+  const pageRe = /[\s,;–—-]*[\(\[]?\s*(?:p\.?|pp\.?|page|pages)\s*(\d+(?:\s*[-–]\s*\d+)?)\s*[\)\]]?\.?$|\s*[\(\[](\d{1,4}(?:\s*[-–]\s*\d+)?)[\)\]]\.?$/i;
+  for (const p of paras) {
+    const m = pageRe.exec(p);
+    const looksTitle = !m && p.length < 90 && !/[.!?…»"”:]$/.test(p);
+    if (looksTitle) { ouvrage = p.replace(/^#+\s*/, ""); continue; }
+    const body = (m ? p.slice(0, m.index) : p).trim().replace(/^[-–—•]\s*/, "");
+    if (body) out.push({ ouvrage, text: body, page: m ? (m[1] || m[2]).replace(/\s+/g, "") : "" });
+  }
+  return out;
 }
 
 // ---------- projets & recherches : petites fonctions de base ----------
@@ -709,6 +832,9 @@ async function prSave(store, item) { item.updated = nowIso(); if (!item.id) { it
 async function prDelete(store, id) {
   const item = await getOne(store, id);
   if (item && item.media) await removeBlobs(item.media.id);
-  if (store === "dossiers") for (const n of (await getAll("notes")).filter((x) => x.dossier === id)) await prDelete("notes", n.id);
+  if (store === "dossiers") {
+    for (const n of (await getAll("notes")).filter((x) => x.dossier === id)) await prDelete("notes", n.id);
+    for (const a of (await getAll("artistes")).filter((x) => x.dossier === id)) await delOne("artistes", a.id);
+  }
   await delOne(store, id);
 }
