@@ -46,17 +46,27 @@ async function loadVeille() {
 const lateEvents = (list) => list.flatMap((e) => upcomingEvents(e).filter((x) => x.vu_le > e.vu_le).map((x) => ({ e, x })));
 function veilleNew(v, since) { return since ? v.shown.filter((e) => e.vu_le > since).concat(lateEvents(v.shown).filter(({ x }) => x.vu_le > since)) : []; }
 
-async function veilleCard() {
-  try {
+// La carte s'affiche tout de suite et se complète quand la liste arrive : la page Expositions n'attend jamais le réseau.
+function veilleCard() {
+  const sub = h("span", { class: "quiet small", style: "display:block" }, "Les nouvelles expositions de tes lieux");
+  const card = h("a", { class: "card row between", href: "#/veille", style: "color:var(--ink)" },
+    h("span", {}, h("span", { class: "t" }, "Veille des expositions"), sub), h("span", {}, "Voir ›"));
+  (async () => {
     const v = await loadVeille();
-    await completeFromVeille(v, await getAll("fiches"));
     const n = veilleNew(v, getPref("veilleVue")).length;
-    return h("a", { class: "card row between" + (n ? " accent-card" : ""), href: "#/veille", style: n ? null : "color:var(--ink)" },
-      h("span", {}, h("span", { class: "t" }, "Veille des expositions"),
-        h("span", { class: "quiet small", style: "display:block" }, n ? n + (n > 1 ? " nouvelles trouvailles" : " nouvelle trouvaille") : v.shown.length + " expositions et événements")),
-      h("span", {}, "Voir ›"));
-  } catch (e) { return null; } // pas de réseau et rien en cache : la carte n'apparaît pas
+    sub.textContent = n ? n + (n > 1 ? " nouvelles trouvailles" : " nouvelle trouvaille") : v.shown.length + " expositions et événements";
+    if (n) { card.classList.add("accent-card"); card.style.color = ""; }
+    await completeFromVeille(v, await getAll("fiches"));
+  })().catch(() => { /* pas de réseau et rien en cache : la carte garde son texte général */ });
+  return card;
 }
+
+// En revenant d'une fiche, le fil reprend là où on l'avait laissé.
+window.addEventListener("scroll", () => { if (location.hash === "#/veille" && veilleUi.ready) veilleUi.y = window.scrollY; }, { passive: true });
+window.addEventListener("hashchange", (ev) => {
+  veilleUi.ready = false;
+  if (location.hash === "#/veille") veilleUi.back = /#\/fiche\//.test(ev.oldURL);
+});
 
 const veilleDates = (e) => e.debut && e.fin ? "du " + fmtDate(e.debut) + " au " + fmtDate(e.fin)
   : e.debut ? "à partir du " + fmtDate(e.debut) : e.fin ? "jusqu'au " + fmtDate(e.fin) : "dates à venir";
@@ -185,8 +195,11 @@ async function viewVeille() {
   setTab("archive");
   const head = [backLink("#/expos", "Expositions"), h("div", { class: "row between" }, h("h1", {}, "Veille"), h("a", { class: "btn", href: "#/institutions" }, "Institutions"))];
   let v;
+  // Page déjà quittée pendant le chargement : ne pas s'afficher par-dessus la suivante.
+  const gone = () => location.hash !== "#/veille";
+  if (!app.querySelector(".veille-item")) app.replaceChildren(h("div", { class: "stack" }, head, h("div", { class: "quiet" }, "Chargement du fil…")));
   try { v = await loadVeille(); }
-  catch (e) { app.replaceChildren(h("div", { class: "stack" }, head, h("div", { class: "empty card" }, "Le fil n'a pas pu être chargé. Vérifie ta connexion et réessaie."))); return; }
+  catch (e) { if (gone()) return; app.replaceChildren(h("div", { class: "stack" }, head, h("div", { class: "empty card" }, "Le fil n'a pas pu être chargé. Vérifie ta connexion et réessaie."))); return; }
   // « Nouveau » reste affiché pendant toute la visite, même si on ouvre une fiche et qu'on revient.
   if (veilleUi.since === null) veilleUi.since = getPref("veilleVue") || "";
   const since = veilleUi.since;
@@ -194,6 +207,7 @@ async function viewVeille() {
   await completeFromVeille(v, await getAll("fiches"));
   const added = {};
   for (const f of await getAll("fiches")) if (f.fields && f.fields.veille) added[f.fields.veille] = { id: f.id, vue: f.status === "vue", visite: f.fields.visite || "" };
+  if (gone()) return;
   const body = h("div", { class: "stack" });
   const today = todayIso();
   const TABS = [["fil", "Fil"], ["encours", "En cours"], ["avenir", "À venir"], ["evenements", "Événements"]];
@@ -242,6 +256,8 @@ async function viewVeille() {
   app.replaceChildren(h("div", { class: "stack" }, head,
     h("div", { class: "quiet small" }, "Dernière recherche : " + fmtDate(v.maj) + ". Vérifie les dates sur la source avant de te déplacer."),
     seg, pick, bin, body));
+  if (veilleUi.back) window.scrollTo(0, veilleUi.y || 0);
+  veilleUi.back = false; veilleUi.ready = true;
 }
 
 // Recherche de lieu : OpenStreetMap (Nominatim, puis Photon s'il ne répond pas), et Wikidata pour le site internet s'il manque.
