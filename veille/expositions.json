@@ -32,7 +32,8 @@
      "visuel": "https://couv.apps.thomashammoudi.com/expos/i1xxynxseapvbm-400.webp"
     }
    ],
-   "visuel": "https://couv.apps.thomashammoudi.com/expos/ilttwb21etyfwu-400.webp"
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/ilttwb21etyfwu-400.webp",
+   "resume": "Hommage à Irving Penn et à sa collaboration de plus de soixante ans avec Vogue. L'exposition suit sa carrière de 1947 à 2008 à travers ses photographies de haute couture (Dior, Balenciaga, Yves Saint Laurent, Issey Miyake), surtout issues des collections de la MEP et de Nicola Erni."
   },
   {
    "id": "mep--vetement-du-quotidien",
@@ -305,7 +306,7 @@
      "lien": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me"
     }
    ],
-   "resume": "Photographies de la Collection Pinault.",
+   "resume": "",
    "visuel": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/expo/main/bkr_36911_untitled_remember_me_1988_2020.jpg?VersionId=1778576465.984608"
   },
   {
@@ -370,7 +371,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-06/visuel_expo_girls-c-jim_britt.jpg?itok=LgZZLEzS"
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-06/visuel_expo_girls-c-jim_britt.jpg?itok=LgZZLEzS",
+   "resume": "Comment artistes, créateurs, photographes et cinéastes représentent et réinventent la figure de la jeune fille. L'exposition réunit œuvres d'art, vêtements, photographies et extraits de films. Conçue avec des adolescents, elle est adaptée du MoMu d'Anvers."
   },
   {
    "id": "grand-palais--le-musee-imaginaire-d-oli",
@@ -474,7 +476,8 @@
      "lien": "https://www.petitpalais.paris.fr/sites/default/files/document/2026-08/Agenda%20Culturel%20Septembre%202026%20-Fevrier%202027.pdf"
     }
    ],
-   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-07/13_Eva_Gonzales_Le_Reveil_1877.jpg.webp?h=6c5afc2f&itok=sRTc_rS7"
+   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-07/13_Eva_Gonzales_Le_Reveil_1877.jpg.webp?h=6c5afc2f&itok=sRTc_rS7",
+   "resume": "Monographie consacrée à la peintre Eva Gonzalès (1847-1883), avec près de 100 peintures, pastels et gravures dans un parcours chronologique. Le musée la présente comme la première à renouer avec l'ampleur de la rétrospective posthume de 1885. Elle ira ensuite au Van Gogh Museum d'Amsterdam."
   },
   {
    "id": "petit-palais--visionnaires-carte-blanche-a-prune-nourry",
@@ -518,7 +521,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Format%20paysage%20site%20web%20%282%29.png.webp?h=f995c0c2&itok=KNWgZUqj"
+   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Format%20paysage%20site%20web%20%282%29.png.webp?h=f995c0c2&itok=KNWgZUqj",
+   "resume": "La scène artistique foisonnante de la capitale belge et son influence sur les arts européens au tournant du XXe siècle. Plus de 250 œuvres couvrent la peinture, la sculpture, les arts décoratifs, l'affiche, le bijou, la photographie et l'architecture, avec des prêts de trois institutions belges."
   },
   {
    "id": "petit-palais--juliette-courbet-a-l-ombre-de-gustave",
@@ -555,7 +559,7 @@
      "visuel": "https://www.citeinternationaledesarts.fr/app/uploads/2026/12/5.-CARAVANSERA-_-photo-5-by-Ricardo-Lopes_036-20260214-1024x683.jpg"
     }
    ],
-   "resume": "Seize artistes passés en résidence à la Cité, autour du déplacement et de la mobilité.",
+   "resume": "",
    "visuel": "https://files.offi.fr/programmation/3333105/images/1000/d3c1d98074600a65bdea3a8ab19372f3.jpg"
   },
   {
@@ -655,7 +659,7 @@
    "evenements": [],
    "lieu": "Les Réserves, Romainville",
    "ville": "Romainville",
-   "resume": "Sélection d'acquisitions récentes (2022-2025).",
+   "resume": "",
    "visuel": "https://fraciledefrance.com/media/pages/programmation/les-reserves/unboxing/7c39aa6431-1797514847/unboxing_retouche2-1920x.webp"
   },
   {
@@ -743,7 +747,7 @@
      "lien": "https://www.institut-cultures-islam.org/evenements/veillee-performee-avec-anysia-nefissi-loracle-de-teryel/"
     }
    ],
-   "resume": "Autour de la figure de l'ogresse.",
+   "resume": "",
    "visuel": "https://www.institut-cultures-islam.org/ICI2022/fichiers/uploads/2026/07/vlcsnap-2026-07-28-15h07m23s299-2-scaled.jpg"
   },
   {
@@ -937,7 +941,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-06/Visuel%20deux%20femmes%20assises%2C%20BD.jpg.webp?itok=GLmHHsIn"
+   "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-06/Visuel%20deux%20femmes%20assises%2C%20BD.jpg.webp?itok=GLmHHsIn",
+   "resume": "Comment des femmes du XIXe siècle se sont approprié les codes vestimentaires masculins. Près de 500 œuvres réunissent costumes d'amazone, pantalons, tailleurs et hauts-de-forme, dont la garde-robe de Rosa Bonheur présentée dans son intégralité. L'exposition interroge aussi la façon dont ces tenues ont redéfini le vestiaire féminin."
   },
   {
    "id": "galliera--en-volume-donner-corps-a-la-mode",
@@ -1284,7 +1289,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/09/Merzbild-Einunddreissig-1920-edited.jpg"
+   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/09/Merzbild-Einunddreissig-1920-edited.jpg",
+   "resume": "Rétrospective de Kurt Schwitters (1887-1948), artiste atypique lié au mouvement Dada, qui n'avait pas été montré ainsi en France depuis plus de trente ans. Plus de trois cents œuvres et documents soulignent aussi les résonances avec Picasso, autour de l'assemblage et des matériaux du quotidien."
   },
   {
    "id": "musee-picasso--bacon-face-a-picasso",
@@ -1321,7 +1327,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://museeduluxembourg.fr/sites/museeduluxembourg/files/styles/crop_vignette/public/2026-06/Visuel_%C5%93uvre_AndyWarhol_Self-Portrait_1978_The_Andy_Warhol_Museum.jpg?itok=95_gybMF"
+   "visuel": "https://museeduluxembourg.fr/sites/museeduluxembourg/files/styles/crop_vignette/public/2026-06/Visuel_%C5%93uvre_AndyWarhol_Self-Portrait_1978_The_Andy_Warhol_Museum.jpg?itok=95_gybMF",
+   "resume": "L'exposition met en lumière le dessin, présent tout au long de la carrière d'Andy Warhol. Environ 150 dessins, accompagnés de peintures, sérigraphies, photographies et archives, éclairent ses procédés et son atelier, la Factory, en cinq sections thématiques."
   },
   {
    "id": "musee-du-luxembourg--marie-laurencin-s-ur-des-poetes",
@@ -1356,7 +1363,7 @@
    "type": "personnelle",
    "evenements": [],
    "a_confirmer": true,
-   "resume": "Annoncée à partir de septembre 2027.",
+   "resume": "",
    "portrait": "Marc Chagall"
   },
   {
@@ -1388,7 +1395,7 @@
    ],
    "lieu": "Palais des Beaux-Arts, 13 quai Malaquais",
    "visuel": "https://beauxartsparis.fr/sites/default/files/styles/large/public/2026-11/collectif_26_beaux_arts_banniere_web_03.jpg?itok=P5gU7jhR",
-   "resume": "Les diplômées et diplômés 2026."
+   "resume": ""
   },
   {
    "id": "beaux-arts-paris--utopies-a-l-etat-liquide-dessins-d-architecture-1900-1968",
@@ -1407,7 +1414,8 @@
    "type": "collective",
    "evenements": [],
    "lieu": "Cabinet des dessins et estampes",
-   "a_confirmer": true
+   "a_confirmer": true,
+   "resume": "L'école met en valeur son fonds de dessins d'architecture autour de l'eau, un élément qui a marqué l'imaginaire des architectes du XXe siècle. L'exposition est réalisée avec l'ENSA Paris-Malaquais et associe des étudiants des deux écoles."
   },
   {
    "id": "beaux-arts-paris--diplomees-et-diplomes-2026-volet-2",
@@ -1423,7 +1431,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais"
+   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais",
+   "resume": "Deuxième volet de la présentation des quelque 120 jeunes artistes diplômés en 2026, dans un accrochage distinct des deux autres. Il s'agit de donner une visibilité collective à des pratiques variées plutôt que de les mettre en concurrence."
   },
   {
    "id": "beaux-arts-paris--diplomees-et-diplomes-2026-volet-3",
@@ -1439,7 +1448,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais"
+   "lieu": "Palais des Beaux-Arts, 13 quai Malaquais",
+   "resume": "Troisième volet : une quarantaine de diplômés de 2026 dans un accrochage complémentaire des deux autres. Les travaux vont de la peinture à la performance, en passant par la vidéo et l'édition."
   },
   {
    "id": "quai-branly--premieres-nations",
@@ -1456,7 +1466,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/RVB_Premi%C3%A8res-Nations_Pack-WEB-5-1440x615.jpg.avif?itok=qkTysW9F"
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/RVB_Premi%C3%A8res-Nations_Pack-WEB-5-1440x615.jpg.avif?itok=qkTysW9F",
+   "resume": "Les arts et cultures des peuples de la côte Nord-Ouest de l'Amérique, qui vivent le long de quelque 1 800 km de côtes et parlent une quarantaine de langues. Leur art est un langage sacré peuplé d'esprits et de figures totémiques, comme le Corbeau, ancêtre des clans, présent sur les mâts, les maisons, les masques et les objets du quotidien."
   },
   {
    "id": "quai-branly--voir-tahiti",
@@ -1661,7 +1672,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366761/images/120/f57faac1796f92002a40ce2fcc3ac1e2.jpg"
+   "visuel": "https://files.offi.fr/programmation/3366761/images/120/f57faac1796f92002a40ce2fcc3ac1e2.jpg",
+   "resume": "L'exposition prolonge par une installation inédite le nouveau film de l'artiste franco-libanais Ali Cherri, coproduit par le Palais de Tokyo et présenté à Cannes. Le film suit le soldat français Lafleur pendant une journée de fête nationale, entre réel et rêve."
   },
   {
    "id": "palais-de-tokyo--la-source-de-la-loire-et-autres-films",
@@ -1753,7 +1765,7 @@
    "type": "collective",
    "evenements": [],
    "a_confirmer": true,
-   "resume": "Annoncée d'octobre à décembre 2027."
+   "resume": ""
   },
   {
    "id": "jeu-de-paume--parallax",
@@ -1797,7 +1809,8 @@
      "lien": "https://jeudepaume.org/evenement/suspiria/"
     }
    ],
-   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/02/2008_1955_Rounders03_REPRO-scaled-900x603.jpg"
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/02/2008_1955_Rounders03_REPRO-scaled-900x603.jpg",
+   "resume": "La plus importante monographie consacrée en France à Stan Douglas depuis plus de trente ans. À travers des dispositifs narratifs, elle interroge la manière dont l'histoire et les images façonnent notre perception du réel. Le titre renvoie au phénomène optique de la parallaxe : tout regard est partiel."
   },
   {
    "id": "jeu-de-paume--revoir-new-york",
@@ -1806,7 +1819,7 @@
    "titre": "Revoir New York",
    "debut": "2027-01-26",
    "fin": "2027-05-30",
-   "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/360315-revisiting-new-york-william-klein-takes-us-on-a-tour-of-1950s-new-york-at-the-jeu-de-paume",
+   "lien": "https://jeudepaume.org/wp-content/uploads/2026/07/DP-Saison-2027-V1.pdf",
    "artistes": [
     "William Klein"
    ],
@@ -1815,7 +1828,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3319855/images/1000/a47b6f88a235a8c300b022945150eb00.jpeg"
+   "visuel": "https://files.offi.fr/programmation/3319855/images/1000/a47b6f88a235a8c300b022945150eb00.jpeg",
+   "resume": "L'exposition revisite le travail réalisé par William Klein à New York entre la fin de 1954 et le printemps 1955, en mêlant images célèbres et clichés rarement vus. Elle s'appuie sur 333 photographies utilisées pour les éditions de 1956 et 1995 de son livre New York, et sur des documents de son studio."
   },
   {
    "id": "jeu-de-paume--gueule-de-bois-tropicale-et-autres-histoires",
@@ -1833,7 +1847,9 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/07/Jangadeiros-e-Canoeiros_JdA2025_2-900x504.png"
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/07/Jangadeiros-e-Canoeiros_JdA2025_2-900x504.png",
+   "resume": "Une douzaine de projets, dont de nouvelles productions, déconstruisent des archétypes liés à l'exotisme tropical, à l'érotisation du corps masculin, au métissage et aux inégalités sociales et raciales. Le travail de Jonathas de Andrade s'ancre dans le Nord-Est brésilien, sa région natale.",
+   "resume_source": "https://jeudepaume.org/wp-content/uploads/2026/07/DP-Saison-2027-V1.pdf"
   },
   {
    "id": "jeu-de-paume--le-parti-de-la-revolte-tours",
@@ -1874,7 +1890,8 @@
    "type": "personnelle",
    "evenements": [],
    "a_confirmer": true,
-   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/10/20-602x900.jpeg"
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/10/20-602x900.jpeg",
+   "resume": "Première rétrospective consacrée à Stanley Greene depuis sa mort. Nourrie de témoignages et de documents inédits, elle présente l'œuvre engagée du photoreporter, notamment ses reportages sur les conflits armés, dont la Tchétchénie, et sa lutte contre l'injustice."
   },
   {
    "id": "jeu-de-paume--poison-remede",
@@ -1887,10 +1904,13 @@
    "artistes": [
     "Laura Huertas Millán"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Marta Ponsa"
+   ],
    "type": "personnelle",
    "evenements": [],
-   "a_confirmer": true
+   "a_confirmer": true,
+   "resume": "L'exposition s'organise autour des recherches de Laura Huertas Millán sur la feuille de coca, envisagée à la fois comme remède et comme poison, et distinguée de la cocaïne. Elle comprend deux grandes installations, dont une œuvre nouvelle coproduite avec La Criée à Rennes."
   },
   {
    "id": "jeu-de-paume--j-d-okhai-ojeikere",
@@ -1910,7 +1930,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "portrait": "J. D. 'Okhai Ojeikere"
+   "portrait": "J. D. 'Okhai Ojeikere",
+   "resume": "168 tirages d'époque de la série Hairstyles, récemment acquise par le Centre Pompidou, qui documente les coiffures et coiffes des différentes régions du Nigeria. Commencé en 1968, ce projet a occupé le photographe toute sa vie."
   },
   {
    "id": "jeu-de-paume--pictures-generation-et-no-wave-new-york-1977-1981",
@@ -1927,7 +1948,8 @@
    "type": "collective",
    "evenements": [],
    "a_confirmer": true,
-   "portrait": "Cindy Sherman"
+   "portrait": "Cindy Sherman",
+   "resume": "L'exposition explore les affinités entre les artistes de la Pictures Generation et les scènes no wave new-yorkaises de la fin des années 1970, qui se sont emparés des images, des sons et des récits de la culture de masse. Elle souligne la place décisive des femmes et réunit arts visuels, musique, cinéma et littérature."
   },
   {
    "id": "templon--hors-champ",
@@ -1997,7 +2019,7 @@
      "lien": "https://www.maisonpop.fr/-expositions-"
     }
    ],
-   "resume": "Première exposition du cycle « Commencement, Milieu, Commencement ».",
+   "resume": "",
    "visuel": "https://www.maisonpop.fr/IMG/jpg/mp_mail_ac_def.jpg"
   },
   {
@@ -2079,9 +2101,15 @@
    "fin": "2027-01-03",
    "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/heritage-resistance",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Élisabeth Essaïan",
+    "Mathilde Leloup",
+    "Yves Ubelmann"
+   ],
    "type": "",
-   "evenements": []
+   "evenements": [],
+   "resume": "La destruction du patrimoine dans les conflits armés, de Tombouctou à Odessa et de Bamiyan à Gaza. En trois temps, effacer, résister et restaurer, l'exposition présente les gestes de sauvegarde et de réparation. Elle mêle cartes, maquettes, photographies, vidéos, œuvres contemporaines et répliques numériques réalisées par Iconem.",
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-09/08-temple_de_bel.jpg"
   },
   {
    "id": "cite-architecture--traits-d-esprit",
@@ -2283,7 +2311,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-05/visuel_oeuvre_cezanne_exposition_grandpalaisrmn_2026.jpg?itok=pjLM2VX_"
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-05/visuel_oeuvre_cezanne_exposition_grandpalaisrmn_2026.jpg?itok=pjLM2VX_",
+   "resume": "Près de 180 œuvres retracent l'héritage de Paul Cezanne, de Gauguin à Peter Doig. L'exposition montre comment son travail a été découvert, interprété et transformé de la fin du XIXe siècle à aujourd'hui, et comment des artistes se sont revendiqués de lui."
   },
   {
    "id": "cite-internationale-des-arts--en-roue-libre",
@@ -2357,7 +2386,7 @@
    "evenements": [],
    "lieu": "Espace Monte-Cristo, Paris 20e",
    "ville": "Paris",
-   "resume": "Sculpture contemporaine. Exposition prolongée jusqu'au 28 mars.",
+   "resume": "",
    "visuel": "https://fondationvilladatris.fr/wp-content/uploads/2026/05/3.jpg"
   },
   {
