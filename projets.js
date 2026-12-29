@@ -18,7 +18,7 @@ async function seedSpaces() {
   const dossiers = await prList("dossiers");
   if (!dossiers.some((d) => d.space === "ecritures")) {
     let order = 0;
-    for (const name of SPACES.ecritures.seed) await prSave("dossiers", { space: "ecritures", name, order: order++ });
+    for (const name of SPACES.ecritures.seed) await prSave("dossiers", { space: "ecritures", name, order: order++, seed: true });
   }
   setPref("seeded", "1");
 }

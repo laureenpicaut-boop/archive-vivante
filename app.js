@@ -95,10 +95,11 @@ new MutationObserver((muts) => { for (const m of muts) for (const n of m.addedNo
 
 async function shareOrDownload(file) {
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.share({ files: [file] }); return true; } catch (e) { if (e.name === "AbortError") return false; }
   }
   const a = h("a", { href: URL.createObjectURL(file), download: file.name });
   document.body.append(a); a.click(); a.remove();
+  return true;
 }
 
 async function downloadOriginal(m) {
@@ -122,16 +123,18 @@ async function copyText(text) {
 
 function daysLeft(fin) {
   if (!fin) return null;
-  const end = new Date(fin + "T23:59:59");
+  // Jours entiers jusqu'au dernier jour : 0 le jour même de la fin.
+  const end = new Date(fin.slice(0, 10) + "T12:00:00");
   if (isNaN(end)) return null;
-  return Math.ceil((end - new Date()) / 86400000);
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  return Math.round((end - today) / 86400000);
 }
 
 function endBadge(fin) {
   const d = daysLeft(fin);
   if (d === null) return null;
   if (d < 0) return h("span", { class: "badge" }, "Terminée");
-  return h("span", { class: "badge " + (d <= 7 ? "hot" : d <= 21 ? "soon" : "") }, "J-" + d);
+  return h("span", { class: "badge " + (d <= 7 ? "hot" : d <= 21 ? "soon" : "") }, d === 0 ? "Dernier jour" : "J-" + d);
 }
 
 function fmtDate(iso) {
@@ -145,11 +148,20 @@ function statusLabel(kind, s, inList) {
   return found ? found[inList ? 2 : 1] : "";
 }
 
+// Enregistrements en attente (600 ms après la dernière frappe). flushSaves() les lance tout de suite,
+// avant de réafficher une page, pour que le texte tapé ne soit jamais remplacé par l'ancien.
 let saveTimers = {};
 function debounce(key, fn, ms) {
-  clearTimeout(saveTimers[key]);
-  saveTimers[key] = setTimeout(fn, ms || 600);
+  if (saveTimers[key]) clearTimeout(saveTimers[key].t);
+  const job = { fn, t: setTimeout(() => { delete saveTimers[key]; job.p = Promise.resolve().then(fn); }, ms || 600) };
+  saveTimers[key] = job;
 }
+function flushSaves() {
+  const jobs = Object.values(saveTimers); saveTimers = {};
+  return Promise.all(jobs.map((j) => { clearTimeout(j.t); return Promise.resolve().then(j.fn).catch((e) => toast(e.message)); }));
+}
+window.addEventListener("pagehide", () => { flushSaves(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) flushSaves(); });
 
 // Envoie des fichiers un par un (les photos d'iPhone peuvent être lourdes).
 async function uploadFiles(files, pathFor, done) {
@@ -183,10 +195,34 @@ function dropZone(text, onFiles) {
   return zone;
 }
 
+// Pendant la lecture du texte des photos, on regarde toutes les 2,5 s si une lecture est finie.
+// La page n'est réaffichée que s'il y a du nouveau, et jamais pendant que tu écris ou choisis quelque chose.
+const infoOpen = {};
 let pollTimer;
-function pollIfPending(items, rerender) {
+function userBusy() {
+  const a = document.activeElement;
+  if (a && app.contains(a) && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
+  if (Object.keys(saveTimers).length) return true;
+  // Dans À ranger, une fiche ou un type choisi dans un menu mais pas encore rangé.
+  return location.hash === "#/a-ranger" && !!app.querySelector("select[data-touched]");
+}
+app.addEventListener("change", (e) => { if (e.target.matches("select, input")) e.target.dataset.touched = "1"; });
+function pollIfPending(items, rerender, refetch) {
   clearTimeout(pollTimer);
-  if (items.some((m) => m.ocr_status === "en-attente")) pollTimer = setTimeout(rerender, 2500);
+  const pending = new Set(items.filter((m) => m.ocr_status === "en-attente").map((m) => m.id));
+  if (!pending.size) return;
+  const here = location.hash;
+  const tick = async () => {
+    if (location.hash !== here) return;
+    let changed = true;
+    if (refetch) {
+      try { const now = await refetch(); changed = now.length !== items.length || now.some((m) => pending.has(m.id) && m.ocr_status !== "en-attente"); }
+      catch (e) { return; }
+    }
+    if (!changed || userBusy() || !viewer.hidden) { pollTimer = setTimeout(tick, 2500); return; }
+    rerender();
+  };
+  pollTimer = setTimeout(tick, 2500);
 }
 
 async function refreshInboxCount() {
@@ -579,7 +615,7 @@ async function viewLetterboxd() {
 function fieldInput(f, def) {
   const [key, label, type, options] = def;
   const val = f.fields[key] || "";
-  const save = (v) => debounce("f-" + key, () => api("PUT", "fiches/" + f.id, { fields: { [key]: v } }).then(() => toast("Enregistré")));
+  const save = (v) => debounce("f-" + f.id + "-" + key, () => api("PUT", "fiches/" + f.id, { fields: { [key]: v } }).then(() => toast("Enregistré")));
   let input;
   if (type === "people") return peopleEditor(f, key, label, options);
   if (type === "select") input = h("select", { onchange: (e) => save(e.target.value) }, options.map((o) => {
@@ -930,6 +966,7 @@ function selectionBar(f, rerender) {
 }
 
 async function viewFiche(id) {
+  await flushSaves();
   setTab("archive");
   let f;
   try { f = await api("GET", "fiches/" + id); }
@@ -944,7 +981,7 @@ async function viewFiche(id) {
   const def = KINDS[kind];
   const save = (data) => api("PUT", "fiches/" + id, data).then(() => toast("Enregistré"));
   const title = h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
-    oninput: (e) => debounce("title", () => save({ title: e.target.value })) });
+    oninput: (e) => debounce("title-" + id, () => save({ title: e.target.value })) });
   const status = def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, label]) =>
     h("button", { type: "button", class: k === f.status ? "on" : "", "aria-pressed": k === f.status ? "true" : "false", onclick: async () => {
       if (k === f.status) return;
@@ -1048,7 +1085,7 @@ async function viewFiche(id) {
     kind === "film" || kind === "serie" ? h("div", {}, h("button", { class: "btn", type: "button", onclick: () => openCastSearch(f, rerender) },
       f.fields.acteurs ? "Mettre à jour les acteurs et actrices" : "Trouver les acteurs et actrices")) : null,
     BIBLIO_KINDS.includes(kind) && kind !== "livre" ? await citationsLink(f) : null,
-    h("details", { class: "card", open: !f.fields[firstKey] },
+    h("details", { class: "card", open: id in infoOpen ? infoOpen[id] : !f.fields[firstKey], ontoggle: (e) => { infoOpen[id] = e.target.open; } },
       h("summary", {}, "Informations"),
       h("div", { class: "fields", style: "margin-top:12px" }, fieldsDefs.map((d) => fieldInput(f, d)))),
     body,
@@ -1056,7 +1093,7 @@ async function viewFiche(id) {
       if (!confirm("Supprimer définitivement cette fiche et tous ses fichiers ?")) return;
       await api("DELETE", "fiches/" + id); location.hash = kind === "film" ? "#/liste/film" : listHref(kind);
     } }, "Supprimer la fiche"))));
-  pollIfPending(f.media, rerender);
+  pollIfPending(f.media, rerender, async () => (await api("GET", "fiches/" + id)).media);
 }
 
 // ---------- couverture ----------
@@ -1416,7 +1453,7 @@ async function viewInbox() {
     items.length ? items.map(row) : h("div", { class: "empty" }, "Tout est rangé."),
     bar));
   if (!items.length) inboxSel = null;
-  pollIfPending(items, rerender);
+  pollIfPending(items, rerender, () => api("GET", "inbox"));
 }
 
 // ---------- personnes ----------
@@ -1441,7 +1478,7 @@ async function viewPeople() {
 async function viewPerson(name) {
   setTab("archive");
   const people = await api("GET", "personnes?tout=1");
-  const p = people.find((x) => x.name.toLowerCase() === name.toLowerCase());
+  const p = people.find((x) => fold(x.name) === fold(name));
   const roles = { artiste: "Expositions et arts vivants", commissaire: "Commissariat", auteur: "Livres", musicien: "Musique", acteur: "Films et séries", realisation: "Réalisation", invite: "Podcasts",
     creuser: "À creuser", envisager: "À envisager", contacter: "Rencontres" };
   const groups = {};
@@ -1514,7 +1551,8 @@ async function viewSettings() {
         try {
           const zip = await buildBackup((p) => { bar.firstChild.style.width = Math.round(p * 100) + "%"; });
           const name = "archive-vivante-" + todayIso() + ".zip";
-          await shareOrDownload(new File([zip], name, { type: "application/zip" }));
+          // Partage annulé : la sauvegarde n'est pas comptée comme faite.
+          if (!(await shareOrDownload(new File([zip], name, { type: "application/zip" })))) { toast("Sauvegarde annulée"); return; }
           setPref("lastBackup", new Date().toISOString());
           viewSettings();
         } catch (err) { toast(err.message); }
@@ -1538,6 +1576,7 @@ const APP_VERSION = "15";
 
 async function route() {
   clearTimeout(pollTimer);
+  await flushSaves();
   const hash = location.hash.replace(/^#\/?/, "");
   const [page, arg] = hash.split("/");
   if (page !== "a-ranger") inboxSel = null;

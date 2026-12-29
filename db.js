@@ -260,14 +260,22 @@ async function runQueue() {
         err = String((e && e.message) || e);
         ocrState.error = err;
       }
-      await updateMediaAnywhere(job.mediaId, (m) => {
+      await serial(() => updateMediaAnywhere(job.mediaId, (m) => {
         if (err) { m.ocr_status = "erreur"; m.ocr_error = err; }
         else { m.ocr = text; m.ocr_status = text ? "fait" : "vide"; delete m.ocr_error; }
-      });
+      }));
     }
   } finally {
     ocrState.busy = false; ocrState.progress = 0;
   }
+}
+
+// Les écritures dans la base passent l'une après l'autre : deux enregistrements simultanés ne s'écrasent plus.
+let writeChain = Promise.resolve();
+function serial(fn) {
+  const p = writeChain.then(fn, fn);
+  writeChain = p.catch(() => {});
+  return p;
 }
 
 async function updateMediaAnywhere(mediaId, fn) {
@@ -383,7 +391,14 @@ async function api(method, path, body, raw) {
       return peopleIndex(done, extra);
     }
     if (p === "etat") return { ocr_error: ocrState.error, persisted: navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null };
+    throw new Error("action inconnue : " + method + " " + path);
   }
+  // Le fichier est enregistré d'abord ; la fiche n'est relue qu'ensuite, au moment de l'écrire.
+  const stored = method === "POST" && raw && ((r[0] === "fiches" && r[2] === "media") || p === "inbox") ? await storeFile(raw) : null;
+  return serial(() => apiWrite(method, path, p, r, qs, body, stored));
+}
+
+async function apiWrite(method, path, p, r, qs, body, stored) {
   if (method === "POST") {
     if (p === "fiches") {
       const def = KINDS[body.kind];
@@ -396,14 +411,14 @@ async function api(method, path, body, raw) {
     }
     if (r[0] === "fiches" && r[2] === "media") {
       const f = await loadFiche(r[1]);
-      const m = await storeFile(raw);
+      const m = stored;
       const wanted = qs.get("type") || "autre";
       m.type = m.kind === "pdf" && f.kind === "expo" && wanted === "autre" ? "livret" : KINDS[f.kind].media.includes(wanted) ? wanted : "autre";
       f.media.push(m); await saveFiche(f); if (needsOcr(m)) queueOcr(f.id, m.id);
       return m;
     }
     if (p === "inbox") {
-      const m = await storeFile(raw);
+      const m = stored;
       await putOne("inbox", m); if (needsOcr(m)) queueOcr("inbox", m.id);
       return m;
     }
@@ -580,6 +595,17 @@ async function restoreBackup(file) {
   const inboxIds = new Set((await getAll("inbox")).map((m) => m.id));
   for (const m of data.inbox || []) { if (inboxIds.has(m.id)) continue; await restoreMedia(m, files); await putOne("inbox", m); }
   for (const e of data.letterboxd || []) { if (!(await getOne("letterboxd", e.key))) await putOne("letterboxd", e); }
+  // Sur un téléphone neuf, l'app a déjà créé les sections proposées d'Écritures : on retire celles qui sont vides
+  // quand la sauvegarde apporte une section du même nom, pour ne pas les avoir en double.
+  const backupDossiers = (data.projets || {}).dossiers || [];
+  if (backupDossiers.length) {
+    const linked = new Set();
+    for (const st of PR_STORES) for (const it of await getAll(st)) if (it.dossier) linked.add(it.dossier);
+    for (const d of await getAll("dossiers")) {
+      if (!d.seed || linked.has(d.id)) continue;
+      if (backupDossiers.some((b) => b.id !== d.id && b.space === d.space && fold(b.name) === fold(d.name))) await delOne("dossiers", d.id);
+    }
+  }
   for (const st of PR_STORES) {
     for (const item of ((data.projets || {})[st] || [])) {
       const cur = await getOne(st, item.id);
@@ -667,8 +693,7 @@ async function letterboxdToFiche(key) {
   if (e.fiche && (await getOne("fiches", e.fiche))) return e.fiche;
   const fields = { annee: e.year };
   if (e.list === "watched" && e.date) fields.date_vu = e.date;
-  const f = await api("POST", "fiches", { kind: "film", title: e.name, fields });
-  if (e.list === "watched") { f.status = "vu"; await saveFiche(f); }
+  const f = await api("POST", "fiches", { kind: "film", title: e.name, fields, status: e.list === "watched" ? "vu" : undefined });
   e.fiche = f.id; await putOne("letterboxd", e);
   return f.id;
 }
@@ -734,8 +759,6 @@ async function searchCovers(kind, title, fields) {
 
 // Garde l'image sur le téléphone quand le site le permet ; sinon garde son adresse (affichée avec du réseau).
 async function saveCover(ficheId, choice) {
-  const f = await loadFiche(ficheId);
-  const type = f.kind === "livre" || f.kind === "podcast" ? "couverture" : "affiche";
   let blob = null;
   for (const url of [choice.full, choice.thumb]) {
     try {
@@ -745,6 +768,9 @@ async function saveCover(ficheId, choice) {
       if (b.type.startsWith("image/") && b.size > 1500) { blob = b; break; }
     } catch (e) { /* le site refuse la copie : on essaie la suite */ }
   }
+  return serial(async () => {
+  const f = await loadFiche(ficheId);
+  const type = f.kind === "livre" || f.kind === "podcast" ? "couverture" : "affiche";
   if (!blob) {
     f.fields.couverture_url = /^https:\/\//.test(choice.full) ? choice.full : choice.thumb;
     await saveFiche(f);
@@ -758,6 +784,7 @@ async function saveCover(ficheId, choice) {
   delete f.fields.couverture_url;
   await saveFiche(f);
   return { remote: false };
+  });
 }
 
 // ---------- acteurs et réalisation, depuis Wikidata (seulement quand on touche le bouton) ----------
