@@ -293,3 +293,29 @@ a.t { color: var(--ink); }
 .place-search .field-input { min-width: 0; }
 .place { display: flex; flex-direction: column; gap: 2px; text-align: left; font: inherit; color: var(--ink); padding: 10px 12px; }
 .place:disabled { opacity: .55; }
+
+/* version 14 : fiche d'exposition */
+.presentation .resume { white-space: pre-wrap; line-height: 1.55; }
+.resume.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.presentation textarea, .presentation input { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--field); min-height: 44px; }
+.hearts { display: inline-flex; gap: 1px; vertical-align: middle; }
+.hearts .h { position: relative; color: var(--line); font-size: 1em; line-height: 1; }
+.hearts .h.full { color: var(--accent); }
+.hearts .h.half { background: linear-gradient(90deg, var(--accent) 50%, var(--line) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hearts.big { gap: 4px; }
+.hearts.big .h { font-size: 38px; width: 42px; text-align: center; }
+.hearts .half-l, .hearts .half-r { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.hearts .half-l { left: 0; } .hearts .half-r { right: 0; }
+.rating { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rating-val { font-family: var(--serif); font-size: 1.2em; color: var(--accent); }
+.rating-chip { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 10px; font-weight: 600; font-size: .87em; }
+.media .caption { font-family: var(--serif); font-size: .8em; line-height: 1.3; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cartel-entry { width: 100%; text-align: left; color: var(--ink); font: inherit; }
+.cartel-row .thumb { width: 52px; flex-shrink: 0; }
+.cartel-row .thumb.big { width: 96px; }
+.cartel-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.cartel-strip[hidden] { display: none; }
+.cartel-choice { flex: 0 0 150px; display: flex; flex-direction: column; gap: 6px; text-align: left; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 6px; color: var(--ink); font: inherit; }
+.cartel-choice .thumb { width: 100%; }
+.cartel-choice.on { border-color: var(--accent); background: var(--accent-soft); }
+.cartel-choice.none { justify-content: center; align-items: center; color: var(--quiet); flex-basis: 110px; }

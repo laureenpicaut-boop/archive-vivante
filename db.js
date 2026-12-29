@@ -434,7 +434,7 @@ async function api(method, path, body, raw) {
     if (r[0] === "media") {
       let out;
       await updateMediaAnywhere(r[2], (m) => {
-        for (const k of ["type", "page", "ocr", "artist"]) if (typeof body[k] === "string") m[k] = body[k];
+        for (const k of ["type", "page", "ocr", "artist", "cartel"]) if (typeof body[k] === "string") m[k] = body[k];
         if ("star" in body) m.star = !!body.star;
         out = m;
       });

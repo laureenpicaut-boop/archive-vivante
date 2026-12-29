@@ -306,7 +306,7 @@ function itemFor(kind, f) {
   let sub = [], right = null;
   if (kind === "expo") {
     if (f.status === "vue") {
-      sub = [fld.institution, fld.ville];
+      sub = [fld.institution, fld.ville, fld.note_expo ? String(fld.note_expo).replace(".", ",") + " / 5 ♥" : ""];
       right = h("span", { class: "year" }, (fld.visite || "").slice(0, 4) || "—");
     } else {
       sub = [fld.institution, fld.ville, fld.debut && fld.debut === fld.fin ? "le " + fmtDate(fld.debut) + (fld.heure ? " à " + fld.heure.replace(":", "h") : "") : fld.debut || fld.fin ? (fld.debut ? "du " + fmtDate(fld.debut) + " " : "") + (fld.fin ? "au " + fmtDate(fld.fin) : "") : ""];
@@ -662,7 +662,143 @@ function mediaCard(f, m, rerender) {
     artists.length ? h("select", { "aria-label": "Artiste", onchange: async (e) => { await api("PUT", "media/" + owner + "/" + m.id, { artist: e.target.value }); rerender(); } },
       h("option", { value: "" }, "Artiste…"), artists.map((a) => h("option", { value: a, selected: a === m.artist }, a)),
       m.artist && !artists.includes(m.artist) ? h("option", { value: m.artist, selected: true }, m.artist) : null) : null,
+    cartelCaption(f, m),
     h("div", { class: "status" }, ocrStatus(m)));
+}
+
+// ---------- cartels et œuvres ----------
+// Le texte d'un cartel (lu sur le téléphone) sert de légende à la photo de l'œuvre à laquelle il est lié.
+
+const cartelLines = (c, n) => (c && c.ocr ? c.ocr.split("\n").map((l) => l.trim()).filter((l) => l.length > 1).slice(0, n || 2) : []);
+function cartelOf(f, m) { return m.cartel ? f.media.find((x) => x.id === m.cartel && x.type === "cartel") : null; }
+function cartelCaption(f, m) {
+  const c = cartelOf(f, m);
+  return c ? h("div", { class: "caption" }, cartelLines(c, 2).join(" · ") || "Cartel lié") : null;
+}
+const looksLikeCartel = (m) => m.kind !== "pdf" && m.type === "autre" && (m.ocr || "").replace(/\s+/g, " ").trim().length >= 25;
+
+// Propose pour chaque œuvre le cartel le plus probable : celui photographié juste avant ou juste après,
+// pas déjà pris, avec un bonus quand le cartel nomme un artiste de l'expo.
+function proposeCartels(f) {
+  const order = f.media.map((m) => m.id);
+  const pos = (m) => order.indexOf(m.id);
+  const cartels = f.media.filter((m) => m.type === "cartel");
+  const used = new Set(f.media.filter((m) => m.type === "oeuvre" && cartelOf(f, m)).map((m) => m.cartel));
+  const out = {};
+  const artists = splitNames(f.fields.artistes).map(fold);
+  for (const o of f.media.filter((m) => m.type === "oeuvre" && !cartelOf(f, m))) {
+    const ranked = cartels.filter((c) => !used.has(c.id)).map((c) => {
+      const d = pos(c) - pos(o);
+      let score = Math.abs(d) + (d > 0 ? 0.25 : 0);
+      if (o.artist && fold(c.ocr || "").includes(fold(o.artist))) score -= 2;
+      return [score, c];
+    }).sort((a, b) => a[0] - b[0]);
+    if (ranked.length && ranked[0][0] <= 3) { out[o.id] = ranked[0][1]; used.add(ranked[0][1].id); }
+  }
+  return out;
+}
+function cartelArtist(f, c) {
+  const t = fold(c.ocr || "");
+  return splitNames(f.fields.artistes).find((a) => t.includes(fold(a))) || "";
+}
+async function linkCartel(f, o, c) {
+  const data = { cartel: c ? c.id : "" };
+  if (c && !o.artist) { const a = cartelArtist(f, c); if (a) data.artist = a; }
+  await api("PUT", "media/" + f.id + "/" + o.id, data);
+}
+
+async function openCartels(ficheId, rerender) {
+  const f = await api("GET", "fiches/" + ficheId);
+  const close = () => { viewer.hidden = true; viewer.replaceChildren(); rerender(); };
+  const again = () => openCartels(ficheId, rerender);
+  const guess = f.media.filter(looksLikeCartel);
+  const oeuvres = f.media.filter((m) => m.type === "oeuvre");
+  const cartels = f.media.filter((m) => m.type === "cartel");
+  const props = proposeCartels(f);
+  const mini = (m, cls) => h("span", { class: "thumb " + (cls || ""), "data-media": m.id });
+  const row = (o) => {
+    const linked = cartelOf(f, o);
+    const prop = !linked && props[o.id];
+    const c = linked || prop;
+    const picker = h("div", { class: "cartel-strip", hidden: true });
+    const showPicker = () => {
+      const order = f.media.map((m) => m.id);
+      const sorted = cartels.slice().sort((a, b) => Math.abs(order.indexOf(a.id) - order.indexOf(o.id)) - Math.abs(order.indexOf(b.id) - order.indexOf(o.id)));
+      picker.replaceChildren(...sorted.map((x) => h("button", { type: "button", class: "cartel-choice" + (linked && linked.id === x.id ? " on" : ""),
+        onclick: async () => { await linkCartel(f, o, x); again(); } }, mini(x), h("span", { class: "small" }, cartelLines(x, 2).join(" · ") || "Cartel sans texte"))),
+        h("button", { type: "button", class: "cartel-choice none", onclick: async () => { await linkCartel(f, o, null); again(); } }, "Aucun cartel"));
+      picker.hidden = !picker.hidden;
+    };
+    return h("div", { class: "card cartel-row stack", style: "gap:8px" },
+      h("div", { class: "row", style: "flex-wrap:nowrap;align-items:flex-start;gap:10px" },
+        mini(o, "big"),
+        h("div", { class: "stack", style: "gap:6px;flex:1;min-width:0" },
+          c ? h("div", { class: "row", style: "flex-wrap:nowrap;gap:8px;align-items:flex-start" }, mini(c),
+            h("div", { class: "small" + (linked ? "" : " quiet") }, h("div", { class: "label" }, linked ? "Cartel lié" : "Proposé"), cartelLines(c, 3).join(" · ") || "Cartel sans texte"))
+            : h("div", { class: "quiet small" }, "Pas de cartel trouvé à côté de cette photo."),
+          h("div", { class: "row", style: "gap:6px" },
+            prop ? h("button", { class: "btn primary", type: "button", onclick: async () => { await linkCartel(f, o, prop); again(); } }, "Lier") : null,
+            cartels.length ? h("button", { class: "btn", type: "button", onclick: showPicker }, linked || prop ? "Autre cartel" : "Choisir un cartel") : null,
+            linked ? h("button", { class: "btn ghost", type: "button", onclick: async () => { await linkCartel(f, o, null); again(); } }, "Délier") : null))),
+      picker);
+  };
+  const nProps = Object.keys(props).length;
+  viewer.replaceChildren(h("div", { class: "side cover-side" },
+    h("div", { class: "row between" }, h("strong", {}, "Cartels et œuvres"), h("button", { class: "btn", type: "button", onclick: close }, "Fermer")),
+    h("div", { class: "quiet small" }, "L'app lit le texte des cartels sur ton téléphone. Elle propose pour chaque œuvre le cartel photographié juste avant ou juste après. Le texte du cartel devient la légende de la photo."),
+    guess.length ? h("div", { class: "note row between" }, h("span", {}, guess.length + (guess.length > 1 ? " photos ressemblent à des cartels (elles contiennent du texte)." : " photo ressemble à un cartel (elle contient du texte).")),
+      h("button", { class: "btn primary", type: "button", onclick: async () => { for (const m of guess) await api("PUT", "media/" + f.id + "/" + m.id, { type: "cartel" }); again(); } }, "Les classer en cartels")) : null,
+    !oeuvres.length ? h("div", { class: "empty" }, "Classe d'abord tes photos d'œuvres dans « Œuvres » (sous la vignette, ou avec « Sélectionner »).") : null,
+    nProps > 1 ? h("div", {}, h("button", { class: "btn primary", type: "button", onclick: async () => { for (const o of oeuvres) if (props[o.id]) await linkCartel(f, o, props[o.id]); again(); } }, "Accepter les " + nProps + " propositions")) : null,
+    oeuvres.length && !cartels.length && !guess.length ? h("div", { class: "quiet small" }, "Aucun cartel dans cette fiche pour l'instant.") : null,
+    oeuvres.map(row)));
+  viewer.hidden = false;
+}
+
+// ---------- note en cœurs (0 à 5, demi-cœurs) ----------
+// Distincte du « coup de cœur » rouge d'À voir : couleur de l'app, et toujours affichée « 3,5 / 5 ».
+
+function heartsDisplay(v, cls) {
+  const n = parseFloat(v) || 0;
+  return h("span", { class: "hearts " + (cls || ""), "aria-label": "Note : " + String(n).replace(".", ",") + " sur 5" },
+    [1, 2, 3, 4, 5].map((i) => h("span", { class: "h" + (n >= i ? " full" : n >= i - 0.5 ? " half" : "") }, "♥")));
+}
+function heartsInput(f, after) {
+  const cur = parseFloat(f.fields.note_expo) || 0;
+  const set = async (v) => { await api("PUT", "fiches/" + f.id, { fields: { note_expo: v ? String(v) : "" } }); toast(v ? "Note : " + String(v).replace(".", ",") + " / 5" : "Note retirée"); after(); };
+  return h("div", { class: "rating" },
+    h("div", { class: "hearts big" }, [1, 2, 3, 4, 5].map((i) => h("span", { class: "h" + (cur >= i ? " full" : cur >= i - 0.5 ? " half" : "") }, "♥",
+      h("button", { type: "button", class: "half-l", "aria-label": String(i - 0.5).replace(".", ",") + " cœurs", onclick: () => set(i - 0.5 === cur ? 0 : i - 0.5) }),
+      h("button", { type: "button", class: "half-r", "aria-label": i + (i > 1 ? " cœurs" : " cœur"), onclick: () => set(i === cur ? 0 : i) })))),
+    h("span", { class: "rating-val" }, cur ? String(cur).replace(".", ",") + " / 5" : "Pas encore notée"));
+}
+
+// ---------- présentation de l'expo ----------
+
+function expoPresentation(f, save) {
+  const fld = f.fields;
+  const lieu = [fld.institution, canonPlace(fld.ville), canonPlace(fld.pays)].filter(Boolean).join(" · ");
+  const dates = fld.debut && fld.fin && fld.debut !== fld.fin ? "du " + fmtDate(fld.debut) + " au " + fmtDate(fld.fin) : fld.fin ? "jusqu'au " + fmtDate(fld.fin) : fld.debut ? "le " + fmtDate(fld.debut) : "";
+  const text = h("div", { class: "resume serif clamp" }, fld.resume || "");
+  const more = h("button", { class: "btn ghost", type: "button", hidden: (fld.resume || "").length < 360, onclick: () => { text.classList.toggle("clamp"); more.textContent = text.classList.contains("clamp") ? "Lire la suite" : "Réduire"; } }, "Lire la suite");
+  const box = h("div", { class: "card stack presentation", style: "gap:8px" });
+  const edit = () => {
+    const ta = h("textarea", { rows: 6, "aria-label": "Résumé de l'exposition", placeholder: "Colle ici le texte de présentation du site du lieu" }, fld.resume || "");
+    const src = h("input", { type: "url", value: fld.source || "", placeholder: "Adresse de la page (facultatif)", "aria-label": "Adresse de la source", autocapitalize: "off" });
+    box.replaceChildren(h("div", { class: "label" }, "Présentation"), ta, src,
+      h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: async () => {
+        const u = safeUrl(src.value);
+        await save({ fields: { resume: ta.value.trim(), source: u && u.startsWith("https://") ? u : "" } }); viewFiche(f.id);
+      } }, "Enregistrer"), h("button", { class: "btn", type: "button", onclick: () => viewFiche(f.id) }, "Annuler")));
+  };
+  box.append(
+    h("div", { class: "row between" }, h("div", { class: "label" }, "Présentation"), h("button", { class: "btn ghost", type: "button", onclick: edit }, fld.resume ? "Modifier" : "Ajouter un résumé")),
+    lieu ? h("div", { class: "t" }, lieu) : null,
+    dates ? h("div", { class: "quiet small" }, dates) : null,
+    fld.resume ? text : h("div", { class: "quiet small" }, "La veille remplit le résumé depuis le site du lieu quand elle le trouve. Tu peux aussi l'ajouter toi-même."),
+    fld.resume ? more : null,
+    /^https:\/\//.test(fld.source || "") ? h("a", { class: "small", href: fld.source, target: "_blank", rel: "noopener noreferrer" }, "Source : " + siteHost(fld.source) + " ↗") : null);
+  return box;
 }
 
 function ocrStatus(m) {
@@ -686,6 +822,9 @@ function openViewer(owner, m, fiche, rerender) {
       pdf ? h("div", { class: "row" }, h("strong", {}, m.name || "document.pdf"), h("span", { class: "quiet small" }, (m.pages || "?") + (m.pages > 1 ? " pages" : " page"))) : null,
       pdf ? h("button", { class: "btn primary", type: "button", onclick: () => openPdf(m) }, "Ouvrir le PDF") : null,
       pageInput,
+      fiche && m.type === "oeuvre" && cartelOf(fiche, m) ? h("div", { class: "card stack", style: "gap:6px" }, h("div", { class: "label" }, "Cartel"),
+        h("div", { class: "serif", style: "white-space:pre-wrap" }, cartelOf(fiche, m).ocr || "Cartel sans texte"),
+        h("div", { class: "row" }, h("button", { class: "btn ghost", type: "button", onclick: () => { close(); openViewer(owner, cartelOf(fiche, m), fiche, rerender); } }, "Voir la photo du cartel"))) : null,
       h("div", { class: "label" }, pdf ? "Texte du PDF" : "Texte lu dans l'image"),
       m.ocr_status === "erreur" ? h("div", { class: "note" }, m.ocr_error || "Lecture impossible") : null,
       ta,
@@ -815,11 +954,18 @@ async function viewFiche(id) {
   let body;
   if (kind === "expo") {
     const tab = ficheTab[id] || "medias";
-    const tabs = h("div", { class: "seg" }, [["medias", "Médias · " + f.media.length], ["notes", "Notes de visite"]].map(([k, l]) =>
+    const tabs = h("div", { class: "seg" }, [["medias", "Photos et documents · " + f.media.length], ["notes", "Mon avis"]].map(([k, l]) =>
       h("button", { type: "button", class: k === tab ? "on" : "", onclick: () => { ficheTab[id] = k; viewFiche(id); } }, l)));
-    body = tab === "notes" ? [tabs, notesArea(f, "notes", "Impressions, idées, liens…")]
-      : [tabs, mediaSections(f, rerender, upload("autre", "Ajoute les vues, œuvres, cartels, le livret ou le catalogue en PDF"),
-        "Chaque fichier arrive dans « Autres » (un PDF dans « Livret ») : choisis son type sous la vignette. L'étoile l'ajoute à ta sélection.")];
+    const nOeuvres = f.media.filter((m) => m.type === "oeuvre").length, nLinked = f.media.filter((m) => m.type === "oeuvre" && cartelOf(f, m)).length;
+    const nGuess = f.media.filter(looksLikeCartel).length;
+    const cartelBtn = nOeuvres || nGuess || f.media.some((m) => m.type === "cartel") ? h("button", { class: "card row between cartel-entry", type: "button", onclick: () => openCartels(id, rerender) },
+      h("span", {}, h("span", { class: "t" }, "Cartels et œuvres"), h("span", { class: "quiet small", style: "display:block" },
+        nOeuvres ? nLinked + " sur " + nOeuvres + (nOeuvres > 1 ? " œuvres ont leur cartel" : " œuvre a son cartel") : nGuess + (nGuess > 1 ? " photos ressemblent à des cartels" : " photo ressemble à un cartel"))),
+      h("span", {}, "Lier ›")) : null;
+    body = tab === "notes" ? [tabs, h("div", { class: "card stack", style: "gap:10px" }, h("div", { class: "label" }, "Ma note"), heartsInput(f, () => viewFiche(id))),
+      h("div", { class: "label" }, "Mes commentaires"), notesArea(f, "notes", "Ce que tu en as pensé, ce qui t'a marquée, des liens…")]
+      : [tabs, mediaSections(f, rerender, upload("autre", f.status === "vue" ? "Ajoute tes photos de l'expo : vues, œuvres, cartels, le livret ou le catalogue en PDF" : "Ajoute l'affiche, le livret ou des documents ; tes photos de visite s'ajouteront ici aussi"),
+        "Chaque fichier arrive dans « Autres » (un PDF dans « Livret ») : choisis son type sous la vignette. Une photo avec du texte peut être un cartel : « Cartels et œuvres » les repère et les lie aux œuvres."), cartelBtn];
   } else if (kind === "livre") {
     const tab = ficheTab[id] || "extraits";
     const pages = f.media.filter((m) => !["couverture", "fiche-lecture"].includes(m.type)).sort((a, b) => (parseInt(a.page, 10) || 1e9) - (parseInt(b.page, 10) || 1e9));
@@ -875,10 +1021,12 @@ async function viewFiche(id) {
           onclick: async () => { await api("PUT", "fiches/" + id, { fields: { coeur: f.fields.coeur === "1" ? "" : "1" } }); viewFiche(id); } }, f.fields.coeur === "1" ? "♥ Coup de cœur" : "♡ Coup de cœur") : null,
         kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : null,
         kind === "expo" && f.status === "vue" && f.fields.visite ? h("span", { class: "year" }, f.fields.visite.slice(0, 4)) : null,
+        kind === "expo" && f.fields.note_expo ? h("button", { type: "button", class: "rating-chip", onclick: () => { ficheTab[id] = "notes"; viewFiche(id); } }, heartsDisplay(f.fields.note_expo), String(f.fields.note_expo).replace(".", ",")) : null,
         h("span", { class: "quiet small mono" }, f.label)),
       BIBLIO_KINDS.includes(kind) ? h("label", { class: "fil-date quiet small" }, "Dans le fil le ",
         h("input", { type: "date", value: feedDate(f), "aria-label": "Date dans le fil", onchange: (e) => { if (e.target.value) save({ fields: { fil: e.target.value } }); } })) : null,
       coverBtn ? h("div", {}, coverBtn) : null)),
+    kind === "expo" ? expoPresentation(f, save) : null,
     chips,
     placeKind ? placeLists(allFiches) : null,
     kind === "film" || kind === "serie" ? h("div", {}, h("button", { class: "btn", type: "button", onclick: () => openCastSearch(f, rerender) },
@@ -1370,7 +1518,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "14";
+const APP_VERSION = "15";
 
 async function route() {
   clearTimeout(pollTimer);
