@@ -243,3 +243,32 @@ a.t { color: var(--ink); }
 .veille-bin button { background: none; border: 0; padding: 6px 2px; font-size: 13px; color: var(--quiet); }
 .veille-hidden .btn { white-space: nowrap; }
 .seg[hidden], .field-input[hidden] { display: none; }
+
+/* version 8 : fils */
+.feed { display: flex; flex-direction: column; gap: 14px; }
+.feed-month { display: flex; flex-direction: column; }
+.feed-month .label { margin-bottom: 4px; }
+.feed-row { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.feed-row:last-child { border-bottom: 0; }
+.feed-row:hover { text-decoration: none; }
+.feed-day { width: 1.8em; flex-shrink: 0; text-align: right; font-family: var(--serif); font-size: 1.15em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.feed-line { flex: 1; min-width: 0; line-height: 1.35; }
+.feed-title { font-family: var(--serif); font-size: 1.08em; }
+.feed-by { color: var(--quiet); font-style: italic; }
+.feed-line .feed-by { margin-left: .45em; }
+.feed-line .feed-by::before { content: "— "; font-style: normal; }
+.feed-kind { flex-shrink: 0; font-size: .75em; font-weight: 600; color: var(--quiet); background: var(--soft); border-radius: 999px; padding: 2px 8px; }
+.fil-date { display: inline-flex; align-items: center; gap: 6px; }
+.fil-date input { border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; background: var(--field); font-size: 1em; }
+.expo-feed { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .expo-feed { grid-template-columns: 1fr 1fr; } }
+.expo-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--ink); }
+.expo-card:hover { text-decoration: none; border-color: var(--accent); }
+.expo-card.over { opacity: .6; }
+.expo-img { position: relative; }
+.expo-img .thumb { aspect-ratio: 16/9; border-radius: 0; width: 100%; }
+.expo-badge { position: absolute; top: 10px; right: 10px; }
+.expo-badge .badge { box-shadow: 0 1px 4px rgba(0,0,0,.15); background: var(--card); }
+.expo-badge .badge.hot { background: #FDECEA; }
+.expo-badge .badge.soon { background: #FFF1DC; }
+.expo-text { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 3px; }
