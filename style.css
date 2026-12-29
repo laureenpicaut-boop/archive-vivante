@@ -214,5 +214,12 @@ textarea.writing { min-height: 55vh; font-family: var(--serif); font-size: 1.05e
 .veille-item { gap: 10px; }
 .veille-item h2 { font-size: 1.3em; line-height: 1.2; }
 .veille-item summary { cursor: pointer; color: var(--accent); font-weight: 500; }
-.veille-ev { margin: 8px 0 0; padding-left: 18px; }
-.veille-ev li { margin-bottom: 6px; }
+.veille-ev { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.veille-ev li { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.veille-top { display: flex; gap: 14px; align-items: flex-start; }
+.veille-top .grow { min-width: 0; overflow-wrap: anywhere; }
+.veille-top > .thumb { flex: 0 0 96px; width: 96px; }
+.thumb.remote { overflow: hidden; display: grid; place-items: center; font-family: var(--serif); font-size: 1.6em; color: var(--quiet); }
+.thumb.remote img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.veille-ev .grow { flex: 1; min-width: 0; }
+.veille-ev .btn { white-space: nowrap; padding: 6px 10px; }

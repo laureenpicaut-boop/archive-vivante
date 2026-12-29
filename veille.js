@@ -1,6 +1,6 @@
 "use strict";
 // Veille des expositions : fil d'actualité lu dans veille/expositions.json (informations publiques, mises à jour chaque jour).
-// L'app télécharge ce fichier, elle n'envoie rien : tes choix (ajoutées, masquées) restent sur l'appareil.
+// Les miniatures viennent des sites des lieux. Tes choix (ajoutées, masquées) restent sur l'appareil.
 
 const VEILLE_REPO = "https://github.com/laureenpicaut-boop/archive-vivante";
 const veilleSet = (k) => { try { return new Set(JSON.parse(localStorage.getItem("av-veille-" + k) || "[]")); } catch (e) { return new Set(); } };
@@ -19,7 +19,9 @@ async function loadVeille() {
 }
 
 // Nouvelles depuis la dernière ouverture du fil. À la toute première ouverture, rien n'est marqué « Nouveau ».
-function veilleNew(v, since) { return since ? v.shown.filter((e) => e.vu_le > since) : []; }
+// Un événement repéré après son exposition compte comme une trouvaille à part.
+const lateEvents = (list) => list.flatMap((e) => upcomingEvents(e).filter((x) => x.vu_le > e.vu_le).map((x) => ({ e, x })));
+function veilleNew(v, since) { return since ? v.shown.filter((e) => e.vu_le > since).concat(lateEvents(v.shown).filter(({ x }) => x.vu_le > since)) : []; }
 
 async function veilleCard() {
   try {
@@ -27,7 +29,7 @@ async function veilleCard() {
     const n = veilleNew(v, getPref("veilleVue")).length;
     return h("a", { class: "card row between" + (n ? " accent-card" : ""), href: "#/veille", style: n ? null : "color:var(--ink)" },
       h("span", {}, h("span", { class: "t" }, "Veille des expositions"),
-        h("span", { class: "quiet small", style: "display:block" }, n ? n + (n > 1 ? " nouvelles expositions" : " nouvelle exposition") : v.shown.length + " expositions en cours ou à venir")),
+        h("span", { class: "quiet small", style: "display:block" }, n ? n + (n > 1 ? " nouvelles trouvailles" : " nouvelle trouvaille") : v.shown.length + " expositions et événements")),
       h("span", {}, "Voir ›"));
   } catch (e) { return null; } // pas de réseau et rien en cache : la carte n'apparaît pas
 }
@@ -38,38 +40,73 @@ const eventWhen = (x) => fmtDate(x.date) + (x.heure ? " à " + x.heure.replace("
 const upcomingEvents = (e) => (e.evenements || []).filter((x) => (x.fin || x.date) >= todayIso());
 const extLink = (href, ...kids) => /^https:\/\//.test(href || "") ? h("a", { href, target: "_blank", rel: "noopener noreferrer" }, kids) : null;
 
-async function addFromVeille(e, inst) {
-  const evs = upcomingEvents(e);
-  const notes = [e.resume, evs.length ? "Événements :\n" + evs.map((x) => "- " + eventWhen(x) + " : " + x.titre).join("\n") : "", "Source : " + e.lien].filter(Boolean).join("\n\n");
-  const f = await api("POST", "fiches", { kind: "expo", title: e.titre, status: "a-voir", fields: {
-    institution: inst.nom + (e.lieu ? " (" + e.lieu + ")" : ""), ville: e.ville || inst.ville, pays: inst.pays, debut: e.debut || "", fin: e.fin || "",
-    artistes: joinNames(e.artistes || []), commissaires: joinNames(e.commissaires || []), type: e.type || "", veille: e.id } });
+// Miniature prise sur le site du lieu. Si l'image a disparu ou sans réseau : l'initiale du lieu à la place.
+function remoteThumb(url, label) {
+  const box = h("div", { class: "thumb remote" }, h("span", { "aria-hidden": "true" }, (label || "").replace(/^(Musée|Galerie|Fondation|Institut|Palais) (du |de la |de l'|des |de )?/, "").charAt(0).toUpperCase()));
+  if (/^https:\/\//.test(url || "")) {
+    const img = h("img", { alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+    img.addEventListener("error", () => img.remove());
+    img.src = url;
+    box.append(img);
+  }
+  return box;
+}
+
+// Une exposition ou un événement va dans « À voir ». x : l'événement d'une exposition ; sans x, la trouvaille e elle-même.
+const veilleKey = (e, x) => x ? e.id + "#" + x.date + "#" + fold(x.titre) : e.id;
+async function addFromVeille(e, inst, x) {
+  const evs = x ? [] : upcomingEvents(e);
+  const notes = [x ? "Autour de l'exposition « " + e.titre + " »" : e.resume, x && x.heure ? "Heure : " + x.heure.replace(":", "h") : !x && e.heure ? "Heure : " + e.heure.replace(":", "h") : "",
+    evs.length ? "Événements :\n" + evs.map((v) => "- " + eventWhen(v) + " : " + v.titre).join("\n") : "", "Source : " + ((x && x.lien) || e.lien)].filter(Boolean).join("\n\n");
+  const f = await api("POST", "fiches", { kind: "expo", title: x ? x.titre + " · " + e.titre : e.titre, status: "a-voir", fields: {
+    institution: inst.nom + (e.lieu ? " (" + e.lieu + ")" : ""), ville: e.ville || inst.ville, pays: inst.pays,
+    debut: (x ? x.date : e.debut) || "", fin: (x ? x.fin || x.date : e.fin) || "", heure: (x ? x.heure : e.heure) || "",
+    artistes: joinNames(e.artistes || []), commissaires: joinNames(e.commissaires || []), type: e.type || "",
+    visuel: (x && x.visuel) || e.visuel || "", veille: veilleKey(e, x) } });
   await api("PUT", "fiches/" + f.id, { notes });
   return f;
 }
 
+function addButton(e, x, v, added, rerender) {
+  const key = veilleKey(e, x);
+  if (added[key]) return h("a", { class: "btn", href: "#/fiche/" + added[key] }, "✓ Dans À voir");
+  const b = h("button", { class: "btn primary", type: "button", onclick: async () => {
+    b.disabled = true;
+    try { added[key] = (await addFromVeille(e, v.insts[e.inst], x)).id; toast("Dans tes expos à voir"); rerender(); }
+    catch (err) { b.disabled = false; toast(err.message); }
+  } }, "+ À voir");
+  return b;
+}
+
 function veilleItem(e, v, added, since, rerender) {
-  const inst = v.insts[e.inst], evs = upcomingEvents(e), fiche = added[e.id];
+  const inst = v.insts[e.inst], evs = upcomingEvents(e), solo = e.genre === "evenement";
   const isNew = since && e.vu_le > since;
   const who = (e.artistes || []).slice(0, 4).join(", ") + ((e.artistes || []).length > 4 ? "…" : "");
-  const add = h("button", { class: "btn primary", type: "button", onclick: async () => {
-    add.disabled = true;
-    try { const f = await addFromVeille(e, inst); added[e.id] = f.id; toast("Ajoutée à tes expos à voir"); rerender(); }
-    catch (err) { add.disabled = false; toast(err.message); }
-  } }, "+ À voir");
+  const when = solo ? (e.fin && e.fin !== e.debut ? veilleDates(e) : eventWhen({ date: e.debut, heure: e.heure })) : veilleDates(e);
   return h("article", { class: "card stack veille-item", "data-id": e.id },
-    h("div", { class: "row between", style: "flex-wrap:nowrap;align-items:flex-start" }, h("div", { class: "label" }, inst.nom),
-      isNew ? h("span", { class: "badge soon" }, "Nouveau") : e.debut && e.debut > todayIso() ? h("span", { class: "badge" }, "À venir") : endBadge(e.fin)),
-    h("div", {}, h("h2", {}, e.titre), who && fold(who) !== fold(e.titre) ? h("div", {}, who) : null,
-      h("div", { class: "quiet small" }, [veilleDates(e), e.lieu || (e.ville || inst.ville)].join(" · ")),
-      e.a_confirmer ? h("div", { class: "quiet small" }, "Dates à confirmer") : null),
+    h("div", { class: "veille-top" }, remoteThumb(e.visuel, inst.nom),
+      h("div", { class: "grow" },
+        h("div", { class: "label" }, inst.nom),
+        h("h2", {}, e.titre), who && fold(who) !== fold(e.titre) ? h("div", {}, who) : null,
+        h("div", { class: "quiet small" }, [when, e.lieu || (e.ville || inst.ville)].join(" · ")),
+        e.a_confirmer ? h("div", { class: "quiet small" }, "Dates à confirmer") : null,
+        h("div", { class: "row", style: "gap:6px;margin-top:6px" }, isNew ? h("span", { class: "badge soon" }, "Nouveau") : null,
+          solo ? h("span", { class: "badge blue" }, "Événement") : e.debut && e.debut > todayIso() ? h("span", { class: "badge" }, "À venir") : endBadge(e.fin)))),
     e.resume ? h("div", { class: "small" }, e.resume) : null,
     evs.length ? h("details", {}, h("summary", {}, evs.length + (evs.length > 1 ? " événements associés" : " événement associé")),
-      h("ul", { class: "veille-ev small" }, evs.map((x) => h("li", {}, h("strong", {}, eventWhen(x)), " ", extLink(x.lien, x.titre) || x.titre)))) : null,
-    h("div", { class: "row between" },
-      fiche ? h("a", { class: "btn", href: "#/fiche/" + fiche }, "✓ Dans À voir") : add,
+      h("ul", { class: "veille-ev small" }, evs.map((x) => h("li", {}, h("div", { class: "grow" }, h("strong", {}, eventWhen(x)), " ", extLink(x.lien, x.titre) || x.titre), addButton(e, x, v, added, rerender))))) : null,
+    h("div", { class: "row between" }, addButton(e, null, v, added, rerender),
       h("div", { class: "row" }, extLink(e.lien, "Source ↗"),
-        fiche ? null : h("button", { class: "btn ghost", type: "button", onclick: () => { v.hidden.add(e.id); saveVeilleSet("masquees", v.hidden); toast("Masquée du fil"); rerender(); } }, "Masquer"))));
+        added[e.id] ? null : h("button", { class: "btn ghost", type: "button", onclick: () => { v.hidden.add(e.id); saveVeilleSet("masquees", v.hidden); toast("Masquée du fil"); rerender(); } }, "Masquer"))));
+}
+
+function veilleEvent(e, x, v, added, since, rerender) {
+  const inst = v.insts[e.inst];
+  return h("article", { class: "card stack veille-item" },
+    h("div", { class: "veille-top" }, remoteThumb(x.visuel || e.visuel, inst.nom),
+      h("div", { class: "grow" }, h("div", { class: "label accent" }, eventWhen(x)), h("h2", {}, x.titre), h("div", { class: "quiet small" }, e.titre + " · " + inst.nom),
+        since && x.vu_le > since ? h("span", { class: "badge soon" }, "Nouveau") : null)),
+    h("div", { class: "row between" }, addButton(e, x, v, added, rerender), extLink(x.lien, "Source ↗")));
 }
 
 async function viewVeille() {
@@ -97,17 +134,19 @@ async function viewVeille() {
     const started = (e) => e.debut ? e.debut <= today : !!e.fin && !e.a_confirmer;
     seg.replaceChildren(...TABS.map(([k, l]) => h("button", { type: "button", class: k === veilleUi.tab ? "on" : "", onclick: () => { veilleUi.tab = k; draw(); } }, l)));
     let out = [];
-    if (veilleUi.tab === "encours") out = list.filter(started).sort(byEnd).map(item);
-    else if (veilleUi.tab === "avenir") out = list.filter((e) => !started(e)).sort(byStart).map(item);
+    if (veilleUi.tab === "encours") out = list.filter((e) => e.genre !== "evenement" && started(e)).sort(byEnd).map(item);
+    else if (veilleUi.tab === "avenir") out = list.filter((e) => e.genre !== "evenement" && !started(e)).sort(byStart).map(item);
     else if (veilleUi.tab === "evenements") {
-      out = list.flatMap((e) => upcomingEvents(e).map((x) => ({ e, x }))).sort((a, b) => (a.x.date + (a.x.heure || "")).localeCompare(b.x.date + (b.x.heure || "")))
-        .map(({ e, x }) => h("div", { class: "card stack", style: "gap:4px" }, h("div", { class: "label accent" }, eventWhen(x)), h("div", { class: "t" }, extLink(x.lien, x.titre) || x.titre),
-          h("div", { class: "quiet small" }, e.titre + " · " + v.insts[e.inst].nom)));
+      const solo = (e) => e.genre === "evenement";
+      out = list.filter(solo).map((e) => ({ e, k: e.debut + (e.heure || "") })).concat(list.flatMap((e) => upcomingEvents(e).map((x) => ({ e, x, k: x.date + (x.heure || "") }))))
+        .sort((a, b) => a.k.localeCompare(b.k)).map(({ e, x }) => x ? veilleEvent(e, x, v, added, since, draw) : item(e));
     } else {
       const days = {};
-      for (const e of list) (days[e.vu_le.slice(0, 10)] = days[e.vu_le.slice(0, 10)] || []).push(e);
+      const put = (day, start, make) => (days[day.slice(0, 10)] = days[day.slice(0, 10)] || []).push({ start: start || "9999", make });
+      for (const e of list) put(e.vu_le, e.debut, () => item(e));
+      for (const { e, x } of lateEvents(list)) put(x.vu_le, x.date, () => veilleEvent(e, x, v, added, since, draw));
       out = Object.keys(days).sort().reverse().map((d) => h("section", { class: "stack" }, h("div", { class: "label" }, "Repérées le " + fmtDate(d) + " · " + days[d].length),
-        days[d].sort(byStart).map(item)));
+        days[d].sort((a, b) => a.start.localeCompare(b.start)).map((it) => it.make())));
     }
     body.replaceChildren(...(out.length ? out : [h("div", { class: "empty card" }, "Rien à afficher ici pour l'instant.")]));
   };
@@ -153,6 +192,6 @@ async function viewInstitutions() {
       return h("label", { class: "item" }, h("input", { type: "checkbox", checked: !v.muted.has(i.id), onchange: (ev) => {
         if (ev.target.checked) v.muted.delete(i.id); else v.muted.add(i.id);
         saveVeilleSet("muettes", v.muted);
-      } }), h("div", { class: "grow" }, h("div", { class: "t" }, i.nom), h("div", { class: "quiet small" }, i.ville + " · " + (n ? n + (n > 1 ? " expositions" : " exposition") : "rien d'annoncé pour l'instant"))));
+      } }), h("div", { class: "grow" }, h("div", { class: "t" }, i.nom), h("div", { class: "quiet small" }, i.ville + " · " + (n ? n + (n > 1 ? " trouvailles" : " trouvaille") : "rien d'annoncé pour l'instant"))));
     }))));
 }

@@ -11,6 +11,7 @@
    "pays": "France",
    "site": "https://www.mep-fr.org",
    "pages": [
+    "https://www.mep-fr.org",
     "https://apps.thomashammoudi.com/expositions/lieu/mep-paris",
     "https://www.offi.fr/expositions-musees/maison-europeenne-de-la-photographie-2699.html"
    ]
@@ -22,6 +23,7 @@
    "pays": "France",
    "site": "https://www.pinaultcollection.com",
    "pages": [
+    "https://www.pinaultcollection.com",
     "https://www.offi.fr/expositions-musees/bourse-de-commerce-pinault-collection-6929.html"
    ]
   },
@@ -32,6 +34,7 @@
    "pays": "France",
    "site": "https://www.grandpalais.fr",
    "pages": [
+    "https://www.grandpalais.fr",
     "https://www.offi.fr/expositions-musees/grand-palais-5399.html"
    ]
   },
@@ -42,6 +45,7 @@
    "pays": "France",
    "site": "https://www.petitpalais.paris.fr",
    "pages": [
+    "https://www.petitpalais.paris.fr",
     "https://www.petitpalais.paris.fr/en/expositions",
     "https://www.offi.fr/expositions-musees/petit-palais-2991.html"
    ]
@@ -53,6 +57,7 @@
    "pays": "France",
    "site": "https://www.citeinternationaledesarts.fr",
    "pages": [
+    "https://www.citeinternationaledesarts.fr",
     "https://www.citeinternationaledesarts.fr/en/type/group-exhibition/"
    ]
   },
@@ -62,7 +67,10 @@
    "ville": "L'Isle-sur-la-Sorgue",
    "pays": "France",
    "site": "https://fondationvilladatris.fr",
-   "pages": []
+   "pages": [
+    "https://fondationvilladatris.fr",
+    "https://fondationvilladatris.fr/espace-monte-cristo/exposition/"
+   ]
   },
   {
    "id": "institut-giacometti",
@@ -71,6 +79,7 @@
    "pays": "France",
    "site": "https://www.fondation-giacometti.fr",
    "pages": [
+    "https://www.fondation-giacometti.fr",
     "https://www.offi.fr/expositions-musees/institut-giacometti-6815.html"
    ]
   },
@@ -81,6 +90,7 @@
    "pays": "France",
    "site": "https://fraciledefrance.com",
    "pages": [
+    "https://fraciledefrance.com",
     "https://fraciledefrance.com/en/programme"
    ]
   },
@@ -90,7 +100,9 @@
    "ville": "Paris",
    "pays": "France",
    "site": "https://www.gaite-lyrique.net",
-   "pages": []
+   "pages": [
+    "https://www.gaite-lyrique.net"
+   ]
   },
   {
    "id": "ici",
@@ -99,6 +111,7 @@
    "pays": "France",
    "site": "https://www.institut-cultures-islam.org",
    "pages": [
+    "https://www.institut-cultures-islam.org",
     "https://www.offi.fr/expositions-musees/institut-des-cultures-dislam-3645.html",
     "https://75.agendaculturel.fr/institut-des-cultures-de-l-islam"
    ]
@@ -110,6 +123,7 @@
    "pays": "France",
    "site": "https://www.perrotin.com",
    "pages": [
+    "https://www.perrotin.com",
     "https://ocula.com/art-galleries/perrotin/exhibitions/",
     "https://www.galleriesnow.net/exhibitions/paris/"
    ]
@@ -121,6 +135,7 @@
    "pays": "France",
    "site": "https://www.galerie-lelong.com",
    "pages": [
+    "https://www.galerie-lelong.com",
     "https://www.galerie-lelong.com/en/exposition"
    ]
   },
@@ -131,6 +146,7 @@
    "pays": "France",
    "site": "https://www.henricartierbresson.org",
    "pages": [
+    "https://www.henricartierbresson.org",
     "https://www.offi.fr/expositions-musees/fondation-henri-cartier-bresson-2335.html"
    ]
   },
@@ -140,7 +156,9 @@
    "ville": "Paris",
    "pays": "France",
    "site": "https://www.palaisgalliera.paris.fr",
-   "pages": []
+   "pages": [
+    "https://www.palaisgalliera.paris.fr"
+   ]
   },
   {
    "id": "fondation-cartier",
@@ -149,6 +167,7 @@
    "pays": "France",
    "site": "https://www.fondationcartier.com",
    "pages": [
+    "https://www.fondationcartier.com",
     "https://www.sortiraparis.com/lieux/51695-fondation-cartier-pour-l-art-contemporain"
    ]
   },
@@ -159,6 +178,7 @@
    "pays": "France",
    "site": "https://www.alminerech.com",
    "pages": [
+    "https://www.alminerech.com",
     "https://ocula.com/art-galleries/almine-rech-gallery/"
    ]
   },
@@ -169,6 +189,7 @@
    "pays": "France",
    "site": "https://www.bnf.fr",
    "pages": [
+    "https://www.bnf.fr",
     "https://www.bnf.fr/fr/agenda/expositions",
     "https://www.bnf.fr/fr/agenda/evenements"
    ]
@@ -180,6 +201,7 @@
    "pays": "France",
    "site": "https://www.museepicassoparis.fr",
    "pages": [
+    "https://www.museepicassoparis.fr",
     "https://www.offi.fr/expositions-musees/musee-picasso-2998.html"
    ]
   },
@@ -189,7 +211,9 @@
    "ville": "Paris",
    "pays": "France",
    "site": "https://museeduluxembourg.fr",
-   "pages": []
+   "pages": [
+    "https://museeduluxembourg.fr"
+   ]
   },
   {
    "id": "beaux-arts-paris",
@@ -198,6 +222,7 @@
    "pays": "France",
    "site": "https://beauxartsparis.fr",
    "pages": [
+    "https://beauxartsparis.fr",
     "https://www.beauxartsparis.fr/en/agenda"
    ]
   },
@@ -208,6 +233,8 @@
    "pays": "France",
    "site": "https://www.quaibranly.fr",
    "pages": [
+    "https://www.quaibranly.fr",
+    "https://www.quaibranly.fr/fr/expositions-evenements/au-musee/expositions",
     "https://quaibranly.fr/fr/agenda"
    ]
   },
@@ -218,6 +245,7 @@
    "pays": "France",
    "site": "https://www.chassenature.org",
    "pages": [
+    "https://www.chassenature.org",
     "https://chassenature.org/en"
    ]
   },
@@ -228,6 +256,7 @@
    "pays": "France",
    "site": "https://palaisdetokyo.com",
    "pages": [
+    "https://palaisdetokyo.com",
     "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905.html"
    ]
   },
@@ -238,6 +267,7 @@
    "pays": "France",
    "site": "https://jeudepaume.org",
    "pages": [
+    "https://jeudepaume.org",
     "https://jeudepaume.org/agenda"
    ]
   },
@@ -248,7 +278,7 @@
    "pays": "France",
    "site": "https://www.inha.fr",
    "pages": [
-    "https://75.agendaculturel.fr/institut-national-d-histoire-de-l-art"
+    "https://www.inha.fr"
    ]
   },
   {
@@ -258,6 +288,7 @@
    "pays": "France",
    "site": "https://www.templon.com",
    "pages": [
+    "https://www.templon.com",
     "https://www.templon.com/exhibitions/"
    ]
   },
@@ -268,6 +299,7 @@
    "pays": "France",
    "site": "https://www.maisonpop.fr",
    "pages": [
+    "https://www.maisonpop.fr",
     "https://www.maisonpop.fr/-expositions-"
    ]
   },
@@ -278,6 +310,7 @@
    "pays": "France",
    "site": "https://www.lafermedubuisson.com",
    "pages": [
+    "https://www.lafermedubuisson.com",
     "https://www.lafermedubuisson.com/fr/centre_d_art"
    ]
   },
@@ -287,7 +320,9 @@
    "ville": "Paris",
    "pays": "France",
    "site": "https://espace-niemeyer.fr",
-   "pages": []
+   "pages": [
+    "https://espace-niemeyer.fr"
+   ]
   },
   {
    "id": "cite-architecture",
@@ -296,6 +331,7 @@
    "pays": "France",
    "site": "https://www.citedelarchitecture.fr",
    "pages": [
+    "https://www.citedelarchitecture.fr",
     "https://www.citedelarchitecture.fr/en/agenda?date=tout"
    ]
   },
@@ -305,7 +341,9 @@
    "ville": "Paris",
    "pays": "France",
    "site": "https://www.paris-arc-de-triomphe.fr",
-   "pages": []
+   "pages": [
+    "https://www.paris-arc-de-triomphe.fr"
+   ]
   }
  ]
 }
