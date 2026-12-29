@@ -14,7 +14,8 @@
     "https://www.mep-fr.org",
     "https://apps.thomashammoudi.com/expositions/lieu/mep-paris",
     "https://www.offi.fr/expositions-musees/maison-europeenne-de-la-photographie-2699.html"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "bourse-de-commerce",
@@ -25,7 +26,8 @@
    "pages": [
     "https://www.pinaultcollection.com",
     "https://www.offi.fr/expositions-musees/bourse-de-commerce-pinault-collection-6929.html"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "grand-palais",
@@ -36,7 +38,8 @@
    "pages": [
     "https://www.grandpalais.fr",
     "https://www.offi.fr/expositions-musees/grand-palais-5399.html"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "petit-palais",
@@ -48,7 +51,8 @@
     "https://www.petitpalais.paris.fr",
     "https://www.petitpalais.paris.fr/en/expositions",
     "https://www.offi.fr/expositions-musees/petit-palais-2991.html"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "cite-internationale-des-arts",
@@ -59,7 +63,8 @@
    "pages": [
     "https://www.citeinternationaledesarts.fr",
     "https://www.citeinternationaledesarts.fr/en/type/group-exhibition/"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "villa-datris",
@@ -70,7 +75,8 @@
    "pages": [
     "https://fondationvilladatris.fr",
     "https://fondationvilladatris.fr/espace-monte-cristo/exposition/"
-   ]
+   ],
+   "type": "fondation"
   },
   {
    "id": "institut-giacometti",
@@ -81,7 +87,8 @@
    "pages": [
     "https://www.fondation-giacometti.fr",
     "https://www.offi.fr/expositions-musees/institut-giacometti-6815.html"
-   ]
+   ],
+   "type": "fondation"
   },
   {
    "id": "frac-idf",
@@ -92,7 +99,8 @@
    "pages": [
     "https://fraciledefrance.com",
     "https://fraciledefrance.com/en/programme"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "gaite-lyrique",
@@ -102,7 +110,8 @@
    "site": "https://www.gaite-lyrique.net",
    "pages": [
     "https://www.gaite-lyrique.net"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "ici",
@@ -114,7 +123,8 @@
     "https://www.institut-cultures-islam.org",
     "https://www.offi.fr/expositions-musees/institut-des-cultures-dislam-3645.html",
     "https://75.agendaculturel.fr/institut-des-cultures-de-l-islam"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "perrotin",
@@ -126,7 +136,8 @@
     "https://www.perrotin.com",
     "https://ocula.com/art-galleries/perrotin/exhibitions/",
     "https://www.galleriesnow.net/exhibitions/paris/"
-   ]
+   ],
+   "type": "galerie"
   },
   {
    "id": "lelong",
@@ -137,7 +148,8 @@
    "pages": [
     "https://www.galerie-lelong.com",
     "https://www.galerie-lelong.com/en/exposition"
-   ]
+   ],
+   "type": "galerie"
   },
   {
    "id": "cartier-bresson",
@@ -148,7 +160,8 @@
    "pages": [
     "https://www.henricartierbresson.org",
     "https://www.offi.fr/expositions-musees/fondation-henri-cartier-bresson-2335.html"
-   ]
+   ],
+   "type": "fondation"
   },
   {
    "id": "galliera",
@@ -158,7 +171,8 @@
    "site": "https://www.palaisgalliera.paris.fr",
    "pages": [
     "https://www.palaisgalliera.paris.fr"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "fondation-cartier",
@@ -169,7 +183,8 @@
    "pages": [
     "https://www.fondationcartier.com",
     "https://www.sortiraparis.com/lieux/51695-fondation-cartier-pour-l-art-contemporain"
-   ]
+   ],
+   "type": "fondation"
   },
   {
    "id": "almine-rech",
@@ -180,7 +195,8 @@
    "pages": [
     "https://www.alminerech.com",
     "https://ocula.com/art-galleries/almine-rech-gallery/"
-   ]
+   ],
+   "type": "galerie"
   },
   {
    "id": "bnf",
@@ -192,7 +208,8 @@
     "https://www.bnf.fr",
     "https://www.bnf.fr/fr/agenda/expositions",
     "https://www.bnf.fr/fr/agenda/evenements"
-   ]
+   ],
+   "type": "autre"
   },
   {
    "id": "musee-picasso",
@@ -203,7 +220,8 @@
    "pages": [
     "https://www.museepicassoparis.fr",
     "https://www.offi.fr/expositions-musees/musee-picasso-2998.html"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "musee-du-luxembourg",
@@ -213,7 +231,8 @@
    "site": "https://museeduluxembourg.fr",
    "pages": [
     "https://museeduluxembourg.fr"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "beaux-arts-paris",
@@ -224,7 +243,8 @@
    "pages": [
     "https://beauxartsparis.fr",
     "https://www.beauxartsparis.fr/en/agenda"
-   ]
+   ],
+   "type": "autre"
   },
   {
    "id": "quai-branly",
@@ -236,7 +256,8 @@
     "https://www.quaibranly.fr",
     "https://www.quaibranly.fr/fr/expositions-evenements/au-musee/expositions",
     "https://quaibranly.fr/fr/agenda"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "chasse-nature",
@@ -247,7 +268,8 @@
    "pages": [
     "https://www.chassenature.org",
     "https://chassenature.org/en"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "palais-de-tokyo",
@@ -258,7 +280,8 @@
    "pages": [
     "https://palaisdetokyo.com",
     "https://www.offi.fr/expositions-musees/palais-de-tokyo-2905.html"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "jeu-de-paume",
@@ -269,7 +292,8 @@
    "pages": [
     "https://jeudepaume.org",
     "https://jeudepaume.org/agenda"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "inha",
@@ -279,7 +303,8 @@
    "site": "https://www.inha.fr",
    "pages": [
     "https://www.inha.fr"
-   ]
+   ],
+   "type": "autre"
   },
   {
    "id": "templon",
@@ -290,7 +315,8 @@
    "pages": [
     "https://www.templon.com",
     "https://www.templon.com/exhibitions/"
-   ]
+   ],
+   "type": "galerie"
   },
   {
    "id": "maison-populaire",
@@ -301,7 +327,8 @@
    "pages": [
     "https://www.maisonpop.fr",
     "https://www.maisonpop.fr/-expositions-"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "ferme-du-buisson",
@@ -312,7 +339,8 @@
    "pages": [
     "https://www.lafermedubuisson.com",
     "https://www.lafermedubuisson.com/fr/centre_d_art"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "espace-niemeyer",
@@ -322,7 +350,8 @@
    "site": "https://espace-niemeyer.fr",
    "pages": [
     "https://espace-niemeyer.fr"
-   ]
+   ],
+   "type": "centre"
   },
   {
    "id": "cite-architecture",
@@ -333,7 +362,8 @@
    "pages": [
     "https://www.citedelarchitecture.fr",
     "https://www.citedelarchitecture.fr/en/agenda?date=tout"
-   ]
+   ],
+   "type": "musee"
   },
   {
    "id": "arc-de-triomphe",
@@ -343,7 +373,8 @@
    "site": "https://www.paris-arc-de-triomphe.fr",
    "pages": [
     "https://www.paris-arc-de-triomphe.fr"
-   ]
+   ],
+   "type": "autre"
   }
  ]
 }

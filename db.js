@@ -342,7 +342,7 @@ function summary(f) {
   const media = f.media || [];
   const cover = media.find((m) => m.star && ["couverture", "affiche"].includes(m.type)) ||
     media.find((m) => ["couverture", "affiche", "pochette", "photo", "vue"].includes(m.type)) || media[0];
-  let search = [f.title, Object.entries(f.fields || {}).filter(([k]) => !["veille", "visuel", "veille_complete"].includes(k)).map(([, v]) => v).join(" "), f.notes, f.critique, media.map((m) => m.ocr || "").join(" ")]
+  let search = [f.title, Object.entries(f.fields || {}).filter(([k]) => !["veille", "visuel", "veille_complete", "lieu_type"].includes(k)).map(([, v]) => v).join(" "), f.notes, f.critique, media.map((m) => m.ocr || "").join(" ")]
     .join(" ");
   search = fold(search);
   return { id: f.id, kind: f.kind, title: f.title, status: f.status, fields: f.fields || {}, count: media.length,

@@ -1370,7 +1370,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "10";
+const APP_VERSION = "11";
 
 async function route() {
   clearTimeout(pollTimer);

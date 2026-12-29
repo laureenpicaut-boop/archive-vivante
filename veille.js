@@ -8,6 +8,28 @@ const saveVeilleSet = (k, set) => { try { localStorage.setItem("av-veille-" + k,
 
 const veilleUi = { tab: "fil", inst: "", since: null };
 
+// Sans affiche ni œuvre, la photo de l'artiste phare : `portrait` donne le titre exact de sa page Wikipédia, choisi à la main dans la veille.
+// Seuls ces titres publics partent, les mêmes pour tout le monde. Les adresses trouvées sont gardées un mois sur l'appareil.
+async function fillPortraits(expos) {
+  const need = expos.filter((e) => !e.visuel && e.portrait);
+  if (!need.length) return;
+  let memo = {};
+  try { memo = JSON.parse(localStorage.getItem("av-veille-portraits") || "{}"); } catch (e) { /* ignoré */ }
+  const recent = Date.now() - 30 * 864e5;
+  const ask = [...new Set(need.map((e) => e.portrait))].filter((t) => !memo[t] || memo[t].le < recent).slice(0, 50);
+  if (ask.length) {
+    try {
+      const d = await getJson("https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&pilimit=50&titles=" + encodeURIComponent(ask.join("|")));
+      const q = d.query || {}, next = {}, img = {};
+      for (const x of [...(q.normalized || []), ...(q.redirects || [])]) next[x.from] = x.to;
+      for (const p of Object.values(q.pages || {})) img[p.title] = p.thumbnail ? p.thumbnail.source : "";
+      for (const t of ask) { let k = t; for (let i = 0; i < 3 && next[k]; i++) k = next[k]; memo[t] = { url: img[k] || "", le: Date.now() }; }
+      localStorage.setItem("av-veille-portraits", JSON.stringify(memo));
+    } catch (e) { /* hors connexion : la lettre du lieu reste affichée */ }
+  }
+  for (const e of need) if (memo[e.portrait] && memo[e.portrait].url) e.visuel = memo[e.portrait].url;
+}
+
 async function loadVeille() {
   const get = (f) => fetch("veille/" + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("veille indisponible"); return r.json(); });
   const [data, conf] = await Promise.all([get("expositions.json"), get("institutions.json")]);
@@ -15,6 +37,7 @@ async function loadVeille() {
   for (const i of conf.institutions) insts[i.id] = i;
   const muted = veilleSet("muettes"), hidden = veilleSet("masquees"), today = todayIso();
   const expos = data.expositions.filter((e) => insts[e.inst] && !(e.fin && e.fin < today));
+  await Promise.race([fillPortraits(expos), new Promise((ok) => setTimeout(ok, 2500))]);
   return { maj: data.maj, insts, expos, shown: expos.filter((e) => !muted.has(e.inst) && !hidden.has(e.id)), muted, hidden };
 }
 
@@ -61,7 +84,7 @@ async function addFromVeille(e, inst, x, visite) {
   const notes = [x ? "Autour de l'exposition « " + e.titre + " »" : e.resume, x && x.heure ? "Heure : " + x.heure.replace(":", "h") : !x && e.heure ? "Heure : " + e.heure.replace(":", "h") : "",
     evs.length ? "Événements :\n" + evs.map((v) => "- " + eventWhen(v) + " : " + v.titre).join("\n") : "", "Source : " + ((x && x.lien) || e.lien)].filter(Boolean).join("\n\n");
   const f = await api("POST", "fiches", { kind: "expo", title: x ? x.titre + " · " + e.titre : e.titre, status: visite ? "vue" : "a-voir", fields: {
-    institution: inst.nom + (e.lieu ? " (" + e.lieu + ")" : ""), ville: e.ville || inst.ville, pays: inst.pays,
+    institution: inst.nom + (e.lieu ? " (" + e.lieu + ")" : ""), ville: e.ville || inst.ville, pays: inst.pays, lieu_type: inst.type || "",
     debut: (x ? x.date : e.debut) || "", fin: (x ? x.fin || x.date : e.fin) || "", heure: (x ? x.heure : e.heure) || "",
     artistes: joinNames(e.artistes || []), commissaires: joinNames(e.commissaires || []), type: e.type || "",
     visuel: (x && x.visuel) || e.visuel || "", veille: veilleKey(e, x), ...(visite ? { visite } : {}) } });
@@ -112,6 +135,9 @@ async function completeFromVeille(v, fiches) {
     if (!e) continue;
     const done = splitNames(fld.veille_complete), plus = {};
     for (const k of ["artistes", "commissaires"]) if (!fld[k] && !done.includes(k) && (e[k] || []).length) { plus[k] = joinNames(e[k]); done.push(k); }
+    if (!fld.visuel && !done.includes("visuel") && e.visuel) { plus.visuel = e.visuel; done.push("visuel"); }
+    else if (/upload\.wikimedia\.org/.test(fld.visuel || "") && e.visuel && !e.portrait) plus.visuel = e.visuel; // l'affiche est arrivée
+    if (!fld.lieu_type && !done.includes("lieu_type") && v.insts[e.inst].type) { plus.lieu_type = v.insts[e.inst].type; done.push("lieu_type"); }
     if (!Object.keys(plus).length) continue;
     plus.veille_complete = joinNames(done);
     await api("PUT", "fiches/" + f.id, { fields: plus });

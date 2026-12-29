@@ -147,7 +147,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "portrait": "Jean-Luc Moulène"
   },
   {
    "id": "mep--akihiko-okamura",
@@ -398,7 +399,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "portrait": "Gilles Caron"
   },
   {
    "id": "grand-palais--portrait-possible",
@@ -413,7 +415,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "portrait": "Marcel Duchamp"
   },
   {
    "id": "grand-palais--collection-bemberg-chefs-d-uvre-de-veronese-a-bonnard",
@@ -443,7 +446,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "a_confirmer": true
+   "a_confirmer": true,
+   "portrait": "Marc Chagall"
   },
   {
    "id": "petit-palais--eva-gonzales-parcours-d-une-artiste-libre",
@@ -585,7 +589,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "a_confirmer": true
+   "a_confirmer": true,
+   "portrait": "Alberto Giacometti"
   },
   {
    "id": "frac-idf--the-rattlesnake-s-rattle",
@@ -684,7 +689,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "lieu": "Le Plateau, Paris"
+   "lieu": "Le Plateau, Paris",
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/heavy-metals/604f0cbcd4-1793364697/joshua-newsletter-1920x.webp"
   },
   {
    "id": "gaite-lyrique--finally-something-good",
@@ -847,7 +853,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "lieu": "13 rue de Téhéran"
+   "lieu": "13 rue de Téhéran",
+   "portrait": "Barry Flanagan"
   },
   {
    "id": "lelong--des-machines-et-des-hommes",
@@ -863,7 +870,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "lieu": "38 avenue Matignon"
+   "lieu": "38 avenue Matignon",
+   "portrait": "Konrad Klapheck"
   },
   {
    "id": "lelong--bon-vent",
@@ -879,7 +887,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "lieu": "13 rue de Téhéran"
+   "lieu": "13 rue de Téhéran",
+   "portrait": "Jean Dubuffet"
   },
   {
    "id": "cartier-bresson--nicaragua-histoire-memoire",
@@ -960,7 +969,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "portrait": "Lucy McKenzie"
   },
   {
    "id": "fondation-cartier--le-temps-des-recoltes",
@@ -1006,7 +1016,8 @@
    "commissaires": [],
    "type": "",
    "evenements": [],
-   "lieu": "2 place du Palais-Royal"
+   "lieu": "2 place du Palais-Royal",
+   "portrait": "Kishio Suga"
   },
   {
    "id": "almine-rech--alchemy",
@@ -1180,7 +1191,8 @@
    ],
    "type": "",
    "evenements": [],
-   "lieu": "Richelieu"
+   "lieu": "Richelieu",
+   "portrait": "Albert Camus"
   },
   {
    "id": "bnf--dans-le-plus-simple-appareil-200-ans-de-photographies-de-nus",
@@ -1216,7 +1228,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "François-Mitterrand",
-   "a_confirmer": true
+   "a_confirmer": true,
+   "portrait": "Wajdi Mouawad"
   },
   {
    "id": "bnf--pompei-la-couleur-retrouvee",
@@ -1234,7 +1247,8 @@
    "type": "",
    "evenements": [],
    "lieu": "François-Mitterrand",
-   "a_confirmer": true
+   "a_confirmer": true,
+   "portrait": "Pompéi"
   },
   {
    "id": "bnf--d-or-et-de-gemmes-mille-ans-de-reliures-precieuses",
@@ -1342,7 +1356,8 @@
    "type": "personnelle",
    "evenements": [],
    "a_confirmer": true,
-   "resume": "Annoncée à partir de septembre 2027."
+   "resume": "Annoncée à partir de septembre 2027.",
+   "portrait": "Marc Chagall"
   },
   {
    "id": "beaux-arts-paris--collectif-26-nulle-part-ailleurs-premier-volet",
@@ -1894,7 +1909,8 @@
     "Pia Viewing"
    ],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "portrait": "J. D. 'Okhai Ojeikere"
   },
   {
    "id": "jeu-de-paume--pictures-generation-et-no-wave-new-york-1977-1981",
@@ -1910,7 +1926,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "a_confirmer": true
+   "a_confirmer": true,
+   "portrait": "Cindy Sherman"
   },
   {
    "id": "templon--hors-champ",
@@ -2093,9 +2110,12 @@
    "artistes": [
     "Kennedy Yanko"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Matthieu Poirier"
+   ],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/560x560_yanko.jpg"
   },
   {
    "id": "cite-architecture--ma-kelu",
@@ -2108,9 +2128,12 @@
    "artistes": [
     "Ma Kelu"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Matthieu Poirier"
+   ],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/04_-_ada_-_napoli_yellow._ma_kelu.jpg"
   },
   {
    "id": "cite-architecture--turbulence-empreintes-invisibles",
@@ -2199,7 +2222,8 @@
    "artistes": [],
    "commissaires": [],
    "type": "collective",
-   "evenements": []
+   "evenements": [],
+   "portrait": "Arc de triomphe de l'Étoile"
   },
   {
    "id": "mep--le-temps-d-une-image-rencontre-avec-lorraine-de-sagazan-2027-01-07",
@@ -2574,7 +2598,8 @@
    "artistes": [],
    "commissaires": [],
    "type": "",
-   "evenements": []
+   "evenements": [],
+   "portrait": "Etel Adnan"
   },
   {
    "id": "inha--faire-ecrire-et-transmettre-l-histoire-des-arts-a-madagascar-2027-01-26",
