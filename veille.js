@@ -244,6 +244,56 @@ async function viewVeille() {
     seg, pick, bin, body));
 }
 
+// Recherche de lieu : OpenStreetMap (Nominatim, puis Photon s'il ne répond pas), et Wikidata pour le site internet s'il manque.
+// La recherche part seulement quand on appuie sur « Chercher », avec les mots tapés et rien d'autre.
+const PLACE_TYPES = { musee: "Musée", galerie: "Galerie", fondation: "Fondation", centre: "Centre d'art, lieu d'exposition", autre: "Autre lieu" };
+function placeType(kind, name) {
+  if (/^fondation\b/.test(fold(name))) return "fondation";
+  if (kind === "museum") return "musee";
+  if (kind === "gallery" || kind === "art") return /^(frac|centre|palais|crac|cac)\b/.test(fold(name)) ? "centre" : "galerie";
+  return ["arts_centre", "exhibition_centre", "theatre", "community_centre"].includes(kind) ? "centre" : "autre";
+}
+const webUrl = (u) => { const x = (u || "").split(";")[0].trim(); return !x ? "" : /^https?:\/\//.test(x) ? x : "https://" + x; };
+async function placesNominatim(q) {
+  const d = await getJson("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=12&addressdetails=1&extratags=1&accept-language=fr&q=" + encodeURIComponent(q));
+  return d.map((x) => {
+    const a = x.address || {}, t = x.extratags || {}, nom = x.name || x.display_name.split(",")[0];
+    return { nom, kind: x.type, adresse: [[a.house_number, a.road || a.pedestrian].filter(Boolean).join(" "), a.postcode].filter(Boolean).join(", "),
+      ville: a.city || a.town || a.village || a.municipality || "", pays: a.country || "", lat: +x.lat, lon: +x.lon, site: webUrl(t.website || t["contact:website"] || t.url), wd: t.wikidata || "" };
+  });
+}
+async function placesPhoton(q) {
+  const d = await getJson("https://photon.komoot.io/api/?limit=12&lang=fr&q=" + encodeURIComponent(q));
+  return (d.features || []).map((f) => { const p = f.properties, c = f.geometry.coordinates;
+    return { nom: p.name || "", kind: p.osm_value, adresse: [[p.housenumber, p.street].filter(Boolean).join(" "), p.postcode].filter(Boolean).join(", "),
+      ville: p.city || p.town || p.village || "", pays: p.country || "", lat: c[1], lon: c[0], site: "", wd: "" }; });
+}
+async function searchPlaces(q) {
+  let list = null, failed = null;
+  for (const src of [placesNominatim, placesPhoton]) {
+    try { list = await src(q); } catch (e) { failed = e; continue; }
+    if (list.length) break;
+  }
+  if (!list) throw failed;
+  const seen = new Set(), rank = (p) => p.type === "autre" ? 1 : 0;
+  return list.filter((p) => p.nom).map((p) => ({ ...p, type: placeType(p.kind, p.nom) }))
+    .filter((p) => { const k = fold(p.nom) + "|" + fold(p.ville); return !seen.has(k) && seen.add(k); }).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+}
+// Site officiel d'après Wikidata. Sans identifiant, on ne retient qu'un lieu du même nom à moins de 3 km : jamais le site d'un homonyme.
+async function placeSite(p) {
+  let ids = p.wd ? [p.wd] : [];
+  if (!ids.length) ids = ((await getJson(WD + "action=wbsearchentities&type=item&limit=7&language=fr&uselang=fr&search=" + encodeURIComponent(p.nom))).search || []).map((x) => x.id);
+  if (!ids.length) return "";
+  const ents = (await getJson(WD + "action=wbgetentities&props=claims&ids=" + ids.join("|"))).entities || {};
+  const val = (e, k) => { const c = ((e.claims || {})[k] || [])[0]; return c && c.mainsnak.datavalue ? c.mainsnak.datavalue.value : null; };
+  for (const id of ids) {
+    const e = ents[id] || {}, site = val(e, "P856"), pos = val(e, "P625");
+    const near = pos && Math.hypot((pos.latitude - p.lat) * 111, (pos.longitude - p.lon) * 111 * Math.cos(p.lat * Math.PI / 180)) < 3;
+    if (site && (p.wd || near)) return webUrl(site);
+  }
+  return "";
+}
+
 async function viewInstitutions() {
   setTab("archive");
   const back = backLink("#/veille", "Veille");
@@ -253,21 +303,56 @@ async function viewInstitutions() {
   const known = Object.values(v.insts).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
   const asked = [...veilleSet("demandees")].filter((n) => !known.some((i) => fold(i.nom).includes(fold(n))));
   saveVeilleSet("demandees", new Set(asked));
-  const name = h("input", { class: "field-input", placeholder: "Nom de l'institution", "aria-label": "Nom de l'institution" });
-  const site = h("input", { class: "field-input", type: "url", placeholder: "Site internet (facultatif)", "aria-label": "Site internet" });
-  const send = () => {
-    const n = name.value.trim();
-    if (!n) { name.focus(); return; }
-    if (known.some((i) => fold(i.nom) === fold(n))) { toast("Déjà dans la liste"); return; }
-    const url = VEILLE_REPO + "/issues/new?title=" + encodeURIComponent("Institution : " + n) + "&body=" + encodeURIComponent("Site : " + (site.value.trim() || "à trouver"));
-    saveVeilleSet("demandees", new Set([...asked, n]));
-    window.open(url, "_blank", "noopener");
+  const add = h("div", { class: "stack", style: "gap:10px" });
+  const knownAs = (n) => known.find((i) => fold(i.nom) === fold(n));
+  const request = (p) => {
+    const nom = p.nom.trim();
+    if (knownAs(nom)) { toast("Déjà dans la liste"); return; }
+    const lines = ["Site : " + (p.site || "à trouver"), p.adresse && "Adresse : " + p.adresse, p.ville && "Ville : " + p.ville, p.pays && "Pays : " + p.pays,
+      p.lat && "Position : " + p.lat.toFixed(5) + ", " + p.lon.toFixed(5), p.type && "Type : " + p.type].filter(Boolean);
+    saveVeilleSet("demandees", new Set([...asked, nom]));
+    window.open(VEILLE_REPO + "/issues/new?title=" + encodeURIComponent("Institution : " + nom) + "&body=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
     viewInstitutions();
   };
+  // Lieu choisi, ou saisi à la main : on vérifie puis on envoie.
+  const confirmPlace = (p) => {
+    const name = h("input", { class: "field-input", value: p.nom, placeholder: "Nom de l'institution", "aria-label": "Nom de l'institution" });
+    const site = h("input", { class: "field-input", type: "url", value: p.site || "", placeholder: "Site internet (facultatif)", "aria-label": "Site internet" });
+    const hint = h("div", { class: "quiet small" });
+    add.replaceChildren(name, p.lat ? h("div", { class: "small" }, [p.adresse, p.ville, p.pays].filter(Boolean).join(", "), " · ",
+      h("a", { href: "https://www.openstreetmap.org/?mlat=" + p.lat + "&mlon=" + p.lon + "#map=17/" + p.lat + "/" + p.lon, target: "_blank", rel: "noopener noreferrer" }, "Voir sur la carte")) : null, site, hint,
+      h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: () => { if (!name.value.trim()) { name.focus(); return; } request({ ...p, nom: name.value, site: site.value.trim() }); } }, "Demander l'ajout"),
+        h("button", { class: "btn ghost", type: "button", onclick: searchForm }, "Annuler")));
+    if (p.lat && !p.site) {
+      hint.textContent = "Recherche du site internet…";
+      placeSite(p).catch(() => "").then((u) => { if (u && !site.value) site.value = u; hint.textContent = u ? "" : "Site internet non trouvé : ajoute-le si tu le connais, sinon je le chercherai."; });
+    }
+  };
+  function searchForm() {
+    const q = h("input", { class: "field-input grow", type: "search", placeholder: "Nom du lieu, et ville si besoin", "aria-label": "Chercher un lieu" });
+    const out = h("div", { class: "stack", style: "gap:8px" });
+    const go = h("button", { class: "btn primary", type: "submit" }, "Chercher");
+    const manual = () => h("button", { class: "btn ghost", type: "button", onclick: () => confirmPlace({ nom: q.value.trim() }) }, "Saisir à la main");
+    const run = async (ev) => {
+      ev.preventDefault();
+      if (!q.value.trim()) { q.focus(); return; }
+      go.disabled = true; out.replaceChildren(h("div", { class: "quiet small" }, "Recherche…"));
+      try {
+        const list = await searchPlaces(q.value.trim());
+        out.replaceChildren(...(list.length ? list.map((p) => {
+          const have = knownAs(p.nom);
+          return h("button", { class: "card place", type: "button", disabled: !!have, onclick: () => confirmPlace(p) }, h("span", { class: "t" }, p.nom),
+            h("span", { class: "quiet small" }, [have ? "Déjà dans la liste" : PLACE_TYPES[p.type], p.adresse, p.ville, p.pays].filter(Boolean).join(" · ")));
+        }) : [h("div", { class: "small" }, "Aucun lieu trouvé. Essaie avec la ville, ou un nom plus court.")]), manual(), h("div", { class: "quiet small" }, "Lieux : © contributeurs OpenStreetMap"));
+      } catch (e) { out.replaceChildren(h("div", { class: "small" }, "La recherche ne répond pas. Réessaie, ou saisis le lieu à la main."), manual()); }
+      go.disabled = false;
+    };
+    add.replaceChildren(h("form", { class: "row place-search", onsubmit: run }, q, go), out);
+  }
+  searchForm();
   app.replaceChildren(h("div", { class: "stack" }, back, h("div", {}, h("h1", {}, "Institutions"), h("div", { class: "quiet" }, known.length + " lieux suivis chaque jour")),
-    h("div", { class: "card stack", style: "gap:10px" }, h("div", { class: "t" }, "Ajouter une institution"), name, site,
-      h("button", { class: "btn primary", type: "button", onclick: send }, "Demander l'ajout"),
-      h("div", { class: "quiet small" }, "Une page GitHub s'ouvre avec la demande déjà écrite : connecte-toi au compte de l'app et valide. La demande est publique (seulement le nom et le site du lieu). Elle est prise en compte à la recherche suivante."),
+    h("div", { class: "card stack", style: "gap:10px" }, h("div", { class: "t" }, "Ajouter une institution"), add,
+      h("div", { class: "quiet small" }, "Une page GitHub s'ouvre avec la demande déjà écrite : connecte-toi au compte de l'app et valide. La demande est publique (seulement les informations du lieu). Elle est prise en compte à la recherche suivante."),
       asked.length ? h("div", { class: "small" }, "En attente : " + asked.join(", ")) : null),
     h("div", { class: "quiet small" }, "Décoche un lieu pour ne plus le voir dans ton fil."),
     h("div", { class: "list" }, known.map((i) => {

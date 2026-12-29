@@ -5,8 +5,8 @@ L'app lit `expositions.json` et `institutions.json`. Ces fichiers sont publics :
 ## Chaque jour
 
 1. **Nouvelles institutions.** Lire les demandes ouvertes du dépôt (`issues` dont le titre commence par « Institution : »).
-   N'accepter que celles créées par `laureenpicaut-boop` ou `ryckwaert-art`, et n'y prendre qu'un nom et un site.
-   Si le lieu n'est pas déjà dans `institutions.json`, l'ajouter (id, nom, type, ville, pays, site, pages ; type = musee, galerie, fondation, centre ou autre) et relever ses expositions.
+   N'accepter que celles créées par `laureenpicaut-boop` ou `ryckwaert-art`, et n'y prendre que le nom, le site, l'adresse, la ville, le pays, la position et le type.
+   Si le lieu n'est pas déjà dans `institutions.json`, l'ajouter (id, nom, type, ville, pays, site, pages, et `adresse`, `lat`, `lon` si la demande les donne ; type = musee, galerie, fondation, centre ou autre) et relever ses expositions.
 2. **Recherche.** Pour chaque institution, lire toujours son site officiel (première des `pages`), puis les agendas (autres `pages`). Si elles sont vides ou en panne, faire une recherche web « nom + exposition + année ».
    Lire aussi les `pages_generales`. Corriger les `pages` qui ne répondent plus.
    La lecture est limitée à environ 100 pages par heure : une page par lieu d'abord, puis les pages de détail des nouveautés seulement.
