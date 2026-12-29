@@ -1,6 +1,6 @@
 // Garde l'app disponible hors connexion. Ne met en cache que les fichiers de l'app, jamais tes données.
 // Changer VERSION à chaque mise en ligne : l'app se met alors à jour à la prochaine ouverture avec du réseau.
-const VERSION = "av-9";
+const VERSION = "av-10";
 const FILES = [
   "./", "index.html", "style.css", "app.js", "db.js", "projets.js", "veille.js", "manifest.webmanifest",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png",

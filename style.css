@@ -272,3 +272,20 @@ a.t { color: var(--ink); }
 .expo-badge .badge.hot { background: #FDECEA; }
 .expo-badge .badge.soon { background: #FFF1DC; }
 .expo-text { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 3px; }
+
+/* version 10 : filtres de « À voir » */
+.chips.scroll { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; scrollbar-width: none; }
+.chips.scroll::-webkit-scrollbar { display: none; }
+.chip.filter { white-space: nowrap; min-height: 36px; cursor: pointer; font: inherit; font-size: .87em; }
+.chip.filter.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.chip.filter.heart.on { background: #C4321F; border-color: #C4321F; color: #fff; }
+.chips-sep { flex: 0 0 1px; background: var(--line); margin: 4px 2px; }
+.heart-btn { position: absolute; top: 8px; left: 8px; width: 38px; height: 38px; border-radius: 999px; border: 0; padding: 0;
+  background: rgba(255,255,255,.92); color: #C4321F; font-size: 20px; line-height: 38px; box-shadow: 0 1px 4px rgba(0,0,0,.15); cursor: pointer; }
+.heart-btn.on { background: #C4321F; color: #fff; }
+.heart-btn.inline { position: static; width: auto; height: auto; line-height: 1; font-size: .87em; font-weight: 600; padding: 8px 12px; box-shadow: none;
+  background: var(--soft); color: #C4321F; }
+.heart-btn.inline.on { background: #C4321F; color: #fff; }
+.item.with-heart { position: relative; }
+.item.with-heart .heart-btn { position: static; flex-shrink: 0; width: 34px; height: 34px; line-height: 34px; font-size: 17px; box-shadow: none; background: var(--soft); }
+.item.with-heart .heart-btn.on { background: #C4321F; color: #fff; }

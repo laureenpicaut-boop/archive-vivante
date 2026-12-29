@@ -11,11 +11,27 @@ const TYPE_LABELS = {
   affiche: "Affiche", capture: "Captures", photo: "Photos", pochette: "Pochettes", programme: "Programme", captation: "Captations", autre: "Autres",
 };
 
+const LIEU_TYPES = [["musee", "Musées"], ["galerie", "Galeries"], ["fondation", "Fondations"], ["centre", "Centres d'art"], ["autre", "Autres lieux"]];
+const LIEU_TYPES_OPT = [["", "Deviné d'après le nom"], ["musee", "Musée"], ["galerie", "Galerie"], ["fondation", "Fondation, collection"], ["centre", "Centre d'art, lieu d'exposition"], ["autre", "Autre"]];
+
+// Type de lieu : celui choisi sur la fiche (ou donné par la veille), sinon deviné d'après le nom de l'institution.
+function lieuType(f) {
+  const fld = f.fields || {};
+  if (fld.lieu_type) return fld.lieu_type;
+  const n = fold(fld.institution || "");
+  if (!n) return "autre";
+  if (/\bgalerie|\bgallery|\bgaleria/.test(n)) return "galerie";
+  if (/\bmusee|\bmuseum|\bmuseo|\bpetit palais|\blouvre|\borangerie|\bbnf\b|bibliotheque nationale|quai branly|\bmucem|\bpompidou/.test(n)) return "musee";
+  if (/\bfondation|\bfoundation|\bcollection|bourse de commerce|\bfondazione/.test(n)) return "fondation";
+  if (/\bcentre|\bfrac\b|palais de tokyo|jeu de paume|\bgaite|\bmaison|\bcite\b|\bferme|\bespace|\binstitut|kunsthalle|beaux-arts|grand palais|lafayette|\bmep\b|\bcneai|\bcac\b|\bcredac|\bbétonsalon|\bbetonsalon|\bkadist|\bplateau/.test(n)) return "centre";
+  return "autre";
+}
+
 const FIELDS = {
   expoAvoir: [["institution", "Institution"], ["ville", "Ville", "place"], ["pays", "Pays", "place"], ["debut", "Début", "date"], ["fin", "Fin", "date"],
-    ["artistes", "Artistes", "people", "artiste"], ["commissaires", "Commissaires", "people", "commissaire"]],
+    ["artistes", "Artistes", "people", "artiste"], ["commissaires", "Commissaires", "people", "commissaire"], ["lieu_type", "Type de lieu", "select", LIEU_TYPES_OPT]],
   expoVue: [["institution", "Institution"], ["ville", "Ville", "place"], ["pays", "Pays", "place"], ["visite", "Date de visite", "date"],
-    ["artistes", "Artistes", "people", "artiste"], ["commissaires", "Commissaires", "people", "commissaire"]],
+    ["artistes", "Artistes", "people", "artiste"], ["commissaires", "Commissaires", "people", "commissaire"], ["lieu_type", "Type de lieu", "select", LIEU_TYPES_OPT]],
   livre: [["auteur", "Auteur"], ["annee", "Année"], ["editeur", "Éditeur"],
     ["genre", "Type", "select", ["", "Roman", "Littérature", "Essai sur l'art", "Essai théorique", "Catalogue", "Magazine", "Autre"]],
     ["resume", "Résumé (quatrième de couverture)", "textarea"]],
@@ -341,7 +357,7 @@ async function viewList(kind) {
       results.replaceChildren(feedView(fiches.filter((f) => !q || f.search.includes(q)), false));
       return;
     }
-    if (kind === "expo" && filter === "a-voir") { results.replaceChildren(expoFeed(fiches, fold((listQuery[kind] || "").trim()))); return; }
+    if (kind === "expo" && filter === "a-voir") { results.replaceChildren(expoFeed(fiches, fold((listQuery[kind] || "").trim()), () => viewList(kind))); return; }
     const q = fold((listQuery[kind] || "").trim());
     const shown = fiches.filter((f) => (!def.statuses.length || filter === "tous" || f.status === filter) && (!q || f.search.includes(q)));
     const groups = {};
@@ -370,7 +386,8 @@ async function viewList(kind) {
     h("div", { class: "row between" }, h("h1", {}, def.many), newFicheButton(kind)),
     BIBLIO_KINDS.includes(kind) ? await biblioSeg(kind, "fiches") : null,
     kind === "expo" ? await veilleCard() : null,
-    seg, kind === "expo" && filter === "a-voir" ? expoFeedSettings(() => viewList(kind)) : null, search, results));
+    seg, kind === "expo" && filter === "a-voir" ? expoFilters(fiches, () => viewList(kind)) : null,
+    kind === "expo" && filter === "a-voir" ? expoFeedSettings(() => viewList(kind)) : null, search, results));
 }
 
 // ---------- fil chronologique de la Bibliothèque ----------
@@ -446,15 +463,51 @@ function expoFeedSettings(after) {
 }
 let expoSettingsOpen = false;
 
-function expoFeed(fiches, q) {
+// Filtres de la vue « À voir » : ville (Paris par défaut), coups de cœur, finissent bientôt, type de lieu. Gardés sur l'appareil.
+const BIENTOT_JOURS = 15;
+const finitBientot = (f) => { const d = daysLeft(f.fields.fin); return d !== null && d >= 0 && d <= BIENTOT_JOURS; };
+function expoFilters(fiches, after) {
+  const avoir = fiches.filter((f) => f.status === "a-voir");
+  const ville = expoPref("ville", "paris"), coeur = expoPref("coeur", "0"), bientot = expoPref("bientot", "0"), lieu = expoPref("lieu", "");
+  const villes = {};
+  for (const f of avoir) { const v = canonPlace(f.fields.ville); if (v) villes[fold(v)] = villes[fold(v)] || v; }
+  if (!villes.paris) villes.paris = "Paris";
+  const set = (k, v) => { setExpoPref(k, v); after(); };
+  const chip = (on, label, onclick, extra) => h("button", { type: "button", class: "chip filter" + (on ? " on" : "") + (extra ? " " + extra : ""), "aria-pressed": on ? "true" : "false", onclick }, label);
+  const villeKeys = ["paris"].concat(Object.keys(villes).filter((k) => k !== "paris").sort((a, b) => villes[a].localeCompare(villes[b], "fr")));
+  return h("div", { class: "filters stack", style: "gap:8px" },
+    h("div", { class: "chips scroll" },
+      villeKeys.map((k) => chip(ville === k, villes[k], () => set("ville", k))),
+      chip(ville === "toutes", "Toutes les villes", () => set("ville", "toutes"))),
+    h("div", { class: "chips scroll" },
+      chip(coeur === "1", (coeur === "1" ? "♥" : "♡") + " Coups de cœur", () => set("coeur", coeur === "1" ? "0" : "1"), "heart"),
+      chip(bientot === "1", "Finissent bientôt", () => set("bientot", bientot === "1" ? "0" : "1"))),
+    h("div", { class: "chips scroll" },
+      chip(!lieu, "Tous les lieux", () => set("lieu", "")),
+      LIEU_TYPES.map(([k, l]) => chip(lieu === k, l, () => set("lieu", lieu === k ? "" : k)))));
+}
+
+function expoFeed(fiches, q, after) {
   const today = todayIso();
   const tri = expoPref("tri", "fin"), groupe = expoPref("groupe", "aucun"), taille = expoPref("taille", "grandes"), finies = expoPref("finies", "fin");
-  let list = fiches.filter((f) => f.status === "a-voir" && (!q || f.search.includes(q)));
+  const ville = expoPref("ville", "paris"), coeur = expoPref("coeur", "0"), bientot = expoPref("bientot", "0"), lieu = expoPref("lieu", "");
+  const avoir = fiches.filter((f) => f.status === "a-voir" && (!q || f.search.includes(q)));
+  // Une expo sans ville reste visible quelle que soit la ville choisie, marquée « ville à préciser ».
+  let list = avoir.filter((f) => (ville === "toutes" || !canonPlace(f.fields.ville) || fold(canonPlace(f.fields.ville)) === ville)
+    && (coeur !== "1" || f.fields.coeur === "1") && (bientot !== "1" || finitBientot(f)) && (!lieu || lieuType(f) === lieu));
   const over = (f) => f.fields.fin && f.fields.fin < today;
   if (finies === "masquer") list = list.filter((f) => !over(f));
   const key = { fin: (f) => f.fields.fin || "9999", debut: (f) => f.fields.debut || f.fields.fin || "9999", ajout: (f) => f.created || "" }[tri];
   list.sort((a, b) => (over(a) - over(b)) || (tri === "ajout" ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b))));
-  if (!list.length) return h("div", { class: "empty card" }, q ? "Aucun résultat." : "Aucune expo à voir. Ajoute-en une, ou pioche dans la veille.");
+  if (!list.length) {
+    if (!avoir.length) return h("div", { class: "empty card" }, q ? "Aucun résultat." : "Aucune expo à voir. Ajoute-en une, ou pioche dans la veille.");
+    return h("div", { class: "empty card stack", style: "gap:10px;align-items:center" }, "Aucune expo avec ces filtres (" + avoir.length + " en tout).",
+      h("button", { class: "btn", type: "button", onclick: () => { setExpoPref("ville", "toutes"); setExpoPref("coeur", "0"); setExpoPref("bientot", "0"); setExpoPref("lieu", ""); after(); } }, "Tout afficher"));
+  }
+  const heart = (f) => h("button", { type: "button", class: "heart-btn" + (f.fields.coeur === "1" ? " on" : ""), "aria-pressed": f.fields.coeur === "1" ? "true" : "false",
+    "aria-label": f.fields.coeur === "1" ? "Retirer des coups de cœur" : "Ajouter aux coups de cœur",
+    onclick: async (e) => { e.preventDefault(); e.stopPropagation(); await api("PUT", "fiches/" + f.id, { fields: { coeur: f.fields.coeur === "1" ? "" : "1" } }); after(); } },
+    f.fields.coeur === "1" ? "♥" : "♡");
   const card = (f) => {
     const fld = f.fields;
     const img = f.cover ? thumb(f.cover) : remoteThumb(fld.visuel || "", fld.institution || f.title);
@@ -462,13 +515,13 @@ function expoFeed(fiches, q) {
       : fld.debut && fld.debut > today ? "à partir du " + fmtDate(fld.debut) + (fld.fin ? " · jusqu'au " + fmtDate(fld.fin) : "")
       : fld.fin ? "jusqu'au " + fmtDate(fld.fin) : "";
     const who = splitNames(fld.artistes).slice(0, 3).join(", ");
-    if (taille === "liste") return itemFor("expo", f);
+    if (taille === "liste") { const it = itemFor("expo", f); it.prepend(heart(f)); it.classList.add("with-heart"); return it; }
     return h("a", { class: "expo-card" + (over(f) ? " over" : ""), href: "#/fiche/" + f.id },
-      h("div", { class: "expo-img" }, img, h("div", { class: "expo-badge" }, endBadge(fld.fin))),
+      h("div", { class: "expo-img" }, img, h("div", { class: "expo-badge" }, endBadge(fld.fin)), heart(f)),
       h("div", { class: "expo-text" },
         h("div", { class: "t" }, f.title),
         who ? h("div", { class: "feed-by" }, who) : null,
-        h("div", { class: "quiet small" }, [fld.institution, fld.ville].filter(Boolean).join(" · ")),
+        h("div", { class: "quiet small" }, [fld.institution, canonPlace(fld.ville) || "ville à préciser"].filter(Boolean).join(" · ")),
         when ? h("div", { class: "small" }, when) : null));
   };
   const groupOf = (f) => over(f) ? "Terminées" : { aucun: "", mois: (() => { const d = f.fields.fin || f.fields.debut; if (!d) return "Dates à préciser";
@@ -529,7 +582,10 @@ function fieldInput(f, def) {
   const save = (v) => debounce("f-" + key, () => api("PUT", "fiches/" + f.id, { fields: { [key]: v } }).then(() => toast("Enregistré")));
   let input;
   if (type === "people") return peopleEditor(f, key, label, options);
-  if (type === "select") input = h("select", { onchange: (e) => save(e.target.value) }, options.map((o) => h("option", { value: o, selected: o === val }, o || "—")));
+  if (type === "select") input = h("select", { onchange: (e) => save(e.target.value) }, options.map((o) => {
+    const [v, l] = Array.isArray(o) ? o : [o, o];
+    return h("option", { value: v, selected: v === val }, l || "—");
+  }));
   else if (type === "place") input = h("input", { type: "text", value: val, list: "dl-" + key, autocomplete: "off", oninput: (e) => save(e.target.value) });
   else if (type === "textarea") input = h("textarea", { rows: 4, oninput: (e) => save(e.target.value) }, val);
   else input = h("input", { type: type || "text", value: val, oninput: (e) => save(e.target.value) });
@@ -814,6 +870,9 @@ async function viewFiche(id) {
         : f.fields.couverture_url ? h("div", { class: "cover-remote" }, remoteThumb(f.fields.couverture_url, "")) : null,
       h("div", { class: "stack", style: "gap:8px;flex:1;min-width:0" }, title,
       h("div", { class: "row" }, status, expoType,
+        kind === "expo" ? h("button", { type: "button", class: "heart-btn inline" + (f.fields.coeur === "1" ? " on" : ""), "aria-pressed": f.fields.coeur === "1" ? "true" : "false",
+          "aria-label": f.fields.coeur === "1" ? "Retirer des coups de cœur" : "Ajouter aux coups de cœur",
+          onclick: async () => { await api("PUT", "fiches/" + id, { fields: { coeur: f.fields.coeur === "1" ? "" : "1" } }); viewFiche(id); } }, f.fields.coeur === "1" ? "♥ Coup de cœur" : "♡ Coup de cœur") : null,
         kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : null,
         kind === "expo" && f.status === "vue" && f.fields.visite ? h("span", { class: "year" }, f.fields.visite.slice(0, 4)) : null,
         h("span", { class: "quiet small mono" }, f.label)),
@@ -1311,7 +1370,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "9";
+const APP_VERSION = "10";
 
 async function route() {
   clearTimeout(pollTimer);

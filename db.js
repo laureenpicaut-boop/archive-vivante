@@ -387,6 +387,7 @@ async function api(method, path, body, raw) {
       const f = { id: newId(), kind: body.kind, title: (body.title || "Sans titre").slice(0, 300),
         status: def.statuses.some(([k]) => k === body.status) ? body.status : (def.statuses.length ? def.statuses[0][0] : ""), fields: Object.assign({}, body.fields || {}),
         themes: [], notes: "", critique: "", media: [], created: nowIso() };
+      for (const k of ["pays", "ville"]) if (typeof f.fields[k] === "string") f.fields[k] = canonPlace(f.fields[k]);
       return saveFiche(f);
     }
     if (r[0] === "fiches" && r[2] === "media") {
