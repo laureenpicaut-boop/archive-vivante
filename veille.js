@@ -138,7 +138,7 @@ function veilleItem(e, v, added, since, rerender) {
       h("ul", { class: "veille-ev small" }, evs.map((x) => h("li", {}, h("div", { class: "grow" }, h("strong", {}, eventWhen(x)), " ", extLink(x.lien, x.titre) || x.titre), addButtons(e, x, v, added, rerender))))) : null,
     h("div", { class: "row between" }, addButtons(e, null, v, added, rerender),
       h("div", { class: "row" }, extLink(e.lien, "Source ↗"),
-        added[e.id] ? null : h("button", { class: "btn ghost", type: "button", onclick: () => { v.hidden.add(e.id); saveVeilleSet("masquees", v.hidden); toast("Masquée du fil"); rerender(); } }, "Masquer"))));
+        added[e.id] ? null : h("button", { class: "btn ghost", type: "button", onclick: () => { v.hidden.add(e.id); saveVeilleSet("masquees", v.hidden); toast("Masquée, tu ne la reverras plus dans le fil"); rerender(); } }, "Masquer"))));
 }
 
 function veilleEvent(e, x, v, added, since, rerender) {
@@ -167,10 +167,21 @@ async function viewVeille() {
   const today = todayIso();
   const TABS = [["fil", "Fil"], ["encours", "En cours"], ["avenir", "À venir"], ["evenements", "Événements"]];
   const seg = h("div", { class: "seg" });
+  // Une trouvaille masquée ne revient jamais d'elle-même ; ce lien discret permet de la retrouver et de la remettre.
+  const bin = h("div", { class: "veille-bin" });
+  let binOpen = false;
+  const hiddenRow = (e) => h("div", { class: "card row between veille-hidden" },
+    h("div", { class: "grow" }, h("div", { class: "label" }, v.insts[e.inst].nom), h("div", {}, e.titre)),
+    h("button", { class: "btn", type: "button", onclick: () => { v.hidden.delete(e.id); saveVeilleSet("masquees", v.hidden); toast("Remise dans le fil"); draw(); } }, "Remettre"));
   const draw = () => {
+    const gone = v.expos.filter((e) => v.hidden.has(e.id) && !v.muted.has(e.inst));
+    if (!gone.length) binOpen = false;
+    bin.replaceChildren(...(gone.length ? [h("button", { type: "button", onclick: () => { binOpen = !binOpen; draw(); } }, binOpen ? "← Retour au fil" : "Masquées (" + gone.length + ")")] : []));
+    seg.hidden = pick.hidden = binOpen;
+    if (binOpen) { body.replaceChildren(...gone.map(hiddenRow)); return; }
     // Conserve les listes d'événements ouvertes quand le fil se redessine.
     const open = new Set([...body.querySelectorAll("details[open]")].map((d) => d.closest(".veille-item").dataset.id));
-    const list = v.shown.filter((e) => (!veilleUi.inst || e.inst === veilleUi.inst) && !v.hidden.has(e.id));
+    const list = v.expos.filter((e) => !v.muted.has(e.inst) && (!veilleUi.inst || e.inst === veilleUi.inst) && !v.hidden.has(e.id));
     const item = (e) => { const el = veilleItem(e, v, added, since, draw); const d = el.querySelector("details"); if (d && open.has(e.id)) d.open = true; return el; };
     const byStart = (a, b) => (a.debut || "9999").localeCompare(b.debut || "9999"), byEnd = (a, b) => (a.fin || "9999").localeCompare(b.fin || "9999");
     const started = (e) => e.debut ? e.debut <= today : !!e.fin && !e.a_confirmer;
@@ -192,15 +203,14 @@ async function viewVeille() {
     }
     body.replaceChildren(...(out.length ? out : [h("div", { class: "empty card" }, "Rien à afficher ici pour l'instant.")]));
   };
-  const used = [...new Set(v.shown.map((e) => e.inst))].sort((a, b) => v.insts[a].nom.localeCompare(v.insts[b].nom, "fr"));
+  const used = [...new Set(v.expos.filter((e) => !v.muted.has(e.inst)).map((e) => e.inst))].sort((a, b) => v.insts[a].nom.localeCompare(v.insts[b].nom, "fr"));
   if (!used.includes(veilleUi.inst)) veilleUi.inst = "";
   const pick = h("select", { class: "field-input", "aria-label": "Institution", onchange: (ev) => { veilleUi.inst = ev.target.value; draw(); } },
     h("option", { value: "" }, "Toutes les institutions"), used.map((id) => h("option", { value: id, selected: id === veilleUi.inst }, v.insts[id].nom)));
   draw();
   app.replaceChildren(h("div", { class: "stack" }, head,
     h("div", { class: "quiet small" }, "Dernière recherche : " + fmtDate(v.maj) + ". Vérifie les dates sur la source avant de te déplacer."),
-    seg, pick, body,
-    v.hidden.size ? h("button", { class: "btn ghost", type: "button", onclick: () => { saveVeilleSet("masquees", new Set()); viewVeille(); } }, "Réafficher les expositions masquées") : null));
+    seg, pick, bin, body));
 }
 
 async function viewInstitutions() {
