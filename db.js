@@ -83,7 +83,7 @@ const BIBLIO_KINDS = ["livre", "podcast", "film", "serie", "doc", "musique"];
 
 // ---------- préférences (sur cet appareil) ----------
 
-const PREF_DEFAULTS = { theme: "beige", accent: "bleu", font: "systeme", size: "normale", quality: "allegee", lastBackup: "" };
+const PREF_DEFAULTS = { theme: "beige", accent: "bleu", font: "systeme", size: "normale", quality: "allegee", lastBackup: "", veilleVue: "" };
 function getPref(k) { try { return localStorage.getItem("av-" + k) || PREF_DEFAULTS[k]; } catch (e) { return PREF_DEFAULTS[k]; } }
 function setPref(k, v) { try { localStorage.setItem("av-" + k, v); } catch (e) { /* ignoré */ } }
 

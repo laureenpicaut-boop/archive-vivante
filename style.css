@@ -209,3 +209,10 @@ textarea.writing { min-height: 55vh; font-family: var(--serif); font-size: 1.05e
 .card > textarea { border-color: var(--line); background: var(--field); padding: 10px; }
 .row.adder input[type="text"] { flex: 1 1 100%; }
 .adder select { flex: 1; }
+
+/* ---------- veille des expositions ---------- */
+.veille-item { gap: 10px; }
+.veille-item h2 { font-size: 1.3em; line-height: 1.2; }
+.veille-item summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.veille-ev { margin: 8px 0 0; padding-left: 18px; }
+.veille-ev li { margin-bottom: 6px; }
