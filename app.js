@@ -244,6 +244,9 @@ async function viewBiblio() {
   app.replaceChildren(h("div", { class: "stack" },
     backLink("#/", "Archive"),
     h("div", {}, h("h1", {}, "Bibliothèque"), h("div", { class: "quiet" }, "Ce que tu lis, écoutes et regardes")),
+    h("div", { class: "card stack", style: "gap:10px" },
+      h("div", { class: "row between" }, h("div", { class: "t" }, "Fil"), h("a", { href: "#/fil" }, "Tout le fil ›")),
+      feedView(fiches.filter((f) => BIBLIO_KINDS.includes(f.kind)), true, 12)),
     h("div", { class: "grid" }, BIBLIO_KINDS.map(card))));
 }
 
@@ -256,7 +259,7 @@ function newFicheButton(kind) {
     const create = async () => {
       const title = input.value.trim();
       if (!title) { input.focus(); return; }
-      const status = listFilter[kind] || ((KINDS[kind].statuses[0] || [""])[0]);
+      const status = KINDS[kind].statuses.some(([k]) => k === listFilter[kind]) ? listFilter[kind] : ((KINDS[kind].statuses[0] || [""])[0]);
       const fields = kind === "expo" && status === "vue" ? { visite: todayIso() } : {};
       const f = await api("POST", "fiches", { kind, title, status, fields });
       location.hash = "#/fiche/" + f.id;
@@ -329,11 +332,18 @@ async function viewList(kind) {
   const def = KINDS[kind];
   if (!def) { location.hash = "#/"; return; }
   const fiches = (await api("GET", "fiches")).filter((f) => f.kind === kind);
-  const filter = listFilter[kind] || (def.statuses[0] || [""])[0];
+  const biblio = BIBLIO_KINDS.includes(kind);
+  const filter = listFilter[kind] || (biblio ? "fil" : (def.statuses[0] || [""])[0]);
   const results = h("div", { class: "list" });
   const fill = () => {
+    if (filter === "fil") {
+      const q = fold((listQuery[kind] || "").trim());
+      results.replaceChildren(feedView(fiches.filter((f) => !q || f.search.includes(q)), false));
+      return;
+    }
+    if (kind === "expo" && filter === "a-voir") { results.replaceChildren(expoFeed(fiches, fold((listQuery[kind] || "").trim()))); return; }
     const q = fold((listQuery[kind] || "").trim());
-    const shown = fiches.filter((f) => (!def.statuses.length || f.status === filter) && (!q || f.search.includes(q)));
+    const shown = fiches.filter((f) => (!def.statuses.length || filter === "tous" || f.status === filter) && (!q || f.search.includes(q)));
     const groups = {};
     // Regroupe sans tenir compte des majuscules, accents ni espaces : « France », « france » et « France  » vont ensemble.
     const names = {};
@@ -350,16 +360,126 @@ async function viewList(kind) {
   };
   const search = h("input", { type: "search", class: "search", placeholder: kind === "expo" ? "Chercher : titre, artiste, lieu, mot d'un cartel" : "Chercher dans " + def.many.toLowerCase(),
     value: listQuery[kind] || "", oninput: (e) => { listQuery[kind] = e.target.value; fill(); } });
-  const seg = def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, , label]) =>
-    h("button", { type: "button", class: k === filter ? "on" : "", onclick: () => { listFilter[kind] = k; viewList(kind); } },
-      label + " · " + fiches.filter((f) => f.status === k).length))) : null;
+  const tabs = (biblio ? [["fil", "Fil"]] : []).concat(def.statuses.length ? def.statuses.map(([k, , label]) => [k, label + " · " + fiches.filter((f) => f.status === k).length])
+    : biblio ? [["tous", def.many + " · " + fiches.length]] : []);
+  const seg = tabs.length ? h("div", { class: "seg" + (tabs.length > 3 ? " wrap" : "") }, tabs.map(([k, label]) =>
+    h("button", { type: "button", class: k === filter ? "on" : "", onclick: () => { listFilter[kind] = k; viewList(kind); } }, label))) : null;
   fill();
   app.replaceChildren(h("div", { class: "stack" },
     backLink(...parentOf(kind)),
     h("div", { class: "row between" }, h("h1", {}, def.many), newFicheButton(kind)),
     BIBLIO_KINDS.includes(kind) ? await biblioSeg(kind, "fiches") : null,
     kind === "expo" ? await veilleCard() : null,
-    seg, search, results));
+    seg, kind === "expo" && filter === "a-voir" ? expoFeedSettings(() => viewList(kind)) : null, search, results));
+}
+
+// ---------- fil chronologique de la Bibliothèque ----------
+
+// La date d'une fiche dans le fil : celle que tu as choisie, sinon la date de lecture ou de visionnage, sinon le jour où tu l'as entrée.
+function feedDate(f) {
+  const fld = f.fields || {};
+  return (fld.fil || fld.date_vu || fld.date || (f.created || f.updated || "")).slice(0, 10);
+}
+function feedAuthor(f) {
+  const fld = f.fields || {};
+  return { livre: fld.auteur, film: fld.realisateur, doc: fld.realisateur, serie: fld.createur, podcast: fld.emission || fld.invites,
+    musique: splitNames(fld.genres).join(", ") }[f.kind] || "";
+}
+const KIND_TAG = { livre: "Livre", podcast: "Podcast", film: "Film", serie: "Série", doc: "Doc", musique: "Musique" };
+
+function feedView(list, showKind, limit) {
+  const sorted = list.filter((f) => feedDate(f)).sort((a, b) => feedDate(b).localeCompare(feedDate(a)) || (b.created || "").localeCompare(a.created || ""));
+  const shown = limit ? sorted.slice(0, limit) : sorted;
+  if (!shown.length) return h("div", { class: "empty card" }, "Rien pour l'instant. Tout ce que tu ajoutes arrive ici, daté.");
+  const months = [];
+  for (const f of shown) {
+    const m = feedDate(f).slice(0, 7);
+    if (!months.length || months[months.length - 1][0] !== m) months.push([m, []]);
+    months[months.length - 1][1].push(f);
+  }
+  const monthName = (m) => { const t = new Date(m + "-15T12:00:00").toLocaleDateString("fr-FR", { month: "long", year: "numeric" }); return t.charAt(0).toUpperCase() + t.slice(1); };
+  return h("div", { class: "feed" }, months.map(([m, items]) => h("div", { class: "feed-month" },
+    h("div", { class: "label" }, monthName(m) + " · " + items.length),
+    items.map((f) => {
+      const by = feedAuthor(f);
+      const st = statusLabel(f.kind, f.status);
+      return h("a", { class: "feed-row", href: "#/fiche/" + f.id },
+        h("span", { class: "feed-day" }, String(parseInt(feedDate(f).slice(8, 10), 10))),
+        h("span", { class: "feed-line" }, h("span", { class: "feed-title" }, f.title), by ? h("span", { class: "feed-by" }, by) : null),
+        showKind ? h("span", { class: "feed-kind" }, KIND_TAG[f.kind] || "") : st ? h("span", { class: "feed-kind" }, st) : null);
+    }))));
+}
+
+let filKind = "";
+async function viewFil() {
+  setTab("archive");
+  const fiches = (await api("GET", "fiches")).filter((f) => BIBLIO_KINDS.includes(f.kind));
+  const list = fiches.filter((f) => !filKind || f.kind === filKind);
+  app.replaceChildren(h("div", { class: "stack" },
+    backLink("#/bibliotheque", "Bibliothèque"),
+    h("h1", {}, "Fil"),
+    h("div", { class: "seg wrap" }, [["", "Tout"]].concat(BIBLIO_KINDS.map((k) => [k, KINDS[k].many])).map(([k, l]) =>
+      h("button", { type: "button", class: k === filKind ? "on" : "", onclick: () => { filKind = k; viewFil(); } }, l + " · " + fiches.filter((f) => !k || f.kind === k).length))),
+    feedView(list, !filKind)));
+}
+
+// ---------- fil des expos à voir ----------
+
+const EXPO_TRI = [["fin", "Fin la plus proche"], ["debut", "Ouverture"], ["ajout", "Ajout récent"]];
+const EXPO_GROUPE = [["aucun", "Aucun"], ["mois", "Mois"], ["ville", "Ville"], ["pays", "Pays"]];
+const EXPO_TAILLE = [["grandes", "Grandes images"], ["liste", "Liste"]];
+const expoPref = (k, d) => { try { return localStorage.getItem("av-expo-" + k) || d; } catch (e) { return d; } };
+const setExpoPref = (k, v) => { try { localStorage.setItem("av-expo-" + k, v); } catch (e) { /* ignoré */ } };
+
+function expoFeedSettings(after) {
+  const opt = (label, key, options, d) => h("div", { class: "stack", style: "gap:6px" }, h("div", { class: "label" }, label),
+    h("div", { class: "seg wrap" }, options.map(([k, l]) => h("button", { type: "button", class: k === expoPref(key, d) ? "on" : "",
+      onclick: () => { setExpoPref(key, k); expoSettingsOpen = true; after(); } }, l))));
+  const box = h("details", { class: "card" }, h("summary", {}, "Réglages d'affichage"),
+    h("div", { class: "stack", style: "gap:12px;margin-top:12px" },
+      opt("Trier par", "tri", EXPO_TRI, "fin"), opt("Regrouper par", "groupe", EXPO_GROUPE, "aucun"),
+      opt("Affichage", "taille", EXPO_TAILLE, "grandes"),
+      opt("Expos terminées", "finies", [["fin", "À la fin"], ["masquer", "Masquer"]], "fin")));
+  if (expoSettingsOpen) box.open = true;
+  expoSettingsOpen = false;
+  return box;
+}
+let expoSettingsOpen = false;
+
+function expoFeed(fiches, q) {
+  const today = todayIso();
+  const tri = expoPref("tri", "fin"), groupe = expoPref("groupe", "aucun"), taille = expoPref("taille", "grandes"), finies = expoPref("finies", "fin");
+  let list = fiches.filter((f) => f.status === "a-voir" && (!q || f.search.includes(q)));
+  const over = (f) => f.fields.fin && f.fields.fin < today;
+  if (finies === "masquer") list = list.filter((f) => !over(f));
+  const key = { fin: (f) => f.fields.fin || "9999", debut: (f) => f.fields.debut || f.fields.fin || "9999", ajout: (f) => f.created || "" }[tri];
+  list.sort((a, b) => (over(a) - over(b)) || (tri === "ajout" ? key(b).localeCompare(key(a)) : key(a).localeCompare(key(b))));
+  if (!list.length) return h("div", { class: "empty card" }, q ? "Aucun résultat." : "Aucune expo à voir. Ajoute-en une, ou pioche dans la veille.");
+  const card = (f) => {
+    const fld = f.fields;
+    const img = f.cover ? thumb(f.cover) : remoteThumb(fld.visuel || "", fld.institution || f.title);
+    const when = fld.debut && fld.debut === fld.fin ? "le " + fmtDate(fld.debut) + (fld.heure ? " à " + fld.heure.replace(":", "h") : "")
+      : fld.debut && fld.debut > today ? "à partir du " + fmtDate(fld.debut) + (fld.fin ? " · jusqu'au " + fmtDate(fld.fin) : "")
+      : fld.fin ? "jusqu'au " + fmtDate(fld.fin) : "";
+    const who = splitNames(fld.artistes).slice(0, 3).join(", ");
+    if (taille === "liste") return itemFor("expo", f);
+    return h("a", { class: "expo-card" + (over(f) ? " over" : ""), href: "#/fiche/" + f.id },
+      h("div", { class: "expo-img" }, img, h("div", { class: "expo-badge" }, endBadge(fld.fin))),
+      h("div", { class: "expo-text" },
+        h("div", { class: "t" }, f.title),
+        who ? h("div", { class: "feed-by" }, who) : null,
+        h("div", { class: "quiet small" }, [fld.institution, fld.ville].filter(Boolean).join(" · ")),
+        when ? h("div", { class: "small" }, when) : null));
+  };
+  const groupOf = (f) => over(f) ? "Terminées" : { aucun: "", mois: (() => { const d = f.fields.fin || f.fields.debut; if (!d) return "Dates à préciser";
+    const t = new Date(d.slice(0, 7) + "-15T12:00:00").toLocaleDateString("fr-FR", { month: "long", year: "numeric" }); return "Jusqu'en " + t; })(),
+    ville: canonPlace(f.fields.ville) || "Ville à préciser", pays: canonPlace(f.fields.pays) || "Pays à préciser" }[groupe];
+  const groups = [];
+  for (const f of list) { const g = groupOf(f); let grp = groups.find((x) => x[0] === g); if (!grp) groups.push(grp = [g, []]); grp[1].push(f); }
+  if (groupe === "ville" || groupe === "pays") groups.sort((a, b) => (a[0] === "Terminées") - (b[0] === "Terminées") || a[0].localeCompare(b[0], "fr"));
+  return h("div", { class: "stack", style: "gap:18px" }, groups.map(([g, items]) => h("div", { class: "stack", style: "gap:10px" },
+    g ? h("div", { class: "label" }, g + " · " + items.length) : null,
+    h("div", { class: taille === "liste" ? "list" : "expo-feed" }, items.map(card)))));
 }
 
 // Onglets en haut de chaque rubrique de la Bibliothèque : les fiches, les citations (et Letterboxd pour les films).
@@ -697,6 +817,8 @@ async function viewFiche(id) {
         kind === "expo" && f.status === "a-voir" ? endBadge(f.fields.fin) : null,
         kind === "expo" && f.status === "vue" && f.fields.visite ? h("span", { class: "year" }, f.fields.visite.slice(0, 4)) : null,
         h("span", { class: "quiet small mono" }, f.label)),
+      BIBLIO_KINDS.includes(kind) ? h("label", { class: "fil-date quiet small" }, "Dans le fil le ",
+        h("input", { type: "date", value: feedDate(f), "aria-label": "Date dans le fil", onchange: (e) => { if (e.target.value) save({ fields: { fil: e.target.value } }); } })) : null,
       coverBtn ? h("div", {}, coverBtn) : null)),
     chips,
     placeKind ? placeLists(allFiches) : null,
@@ -1189,7 +1311,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "7";
+const APP_VERSION = "8";
 
 async function route() {
   clearTimeout(pollTimer);
@@ -1214,6 +1336,7 @@ async function route() {
     else if (page === "texte" && arg) await viewTexte(arg);
     else if (page === "call") await viewCall();
     else if (page === "citations" && arg) await viewCitations(arg);
+    else if (page === "fil") await viewFil();
     else if (page === "creuser") await viewCreuser();
     else if (page === "rencontres") await viewRencontres();
     else if (page === "veille") await viewVeille();

@@ -310,7 +310,7 @@ function ficheLabel(f) {
 }
 
 const PEOPLE_CATS = [["artiste", "Artistes"], ["commissaire", "Commissaires"], ["auteur", "Auteurs"], ["musicien", "Artistes musicaux"],
-  ["acteur", "Acteurs et actrices"], ["creuser", "À creuser"], ["envisager", "À envisager"], ["contacter", "À contacter"]];
+  ["acteur", "Acteurs et actrices"], ["realisation", "Réalisation"], ["invite", "Invités de podcasts"], ["creuser", "À creuser"], ["envisager", "À envisager"], ["contacter", "À contacter"]];
 
 function peopleIndex(fiches, extra) {
   const idx = {};
@@ -326,8 +326,10 @@ function peopleIndex(fiches, extra) {
     if (f.kind === "livre") roles = splitNames(fld.auteur).map((n) => [n, "auteur"]);
     else if (f.kind === "expo") roles = splitNames(fld.artistes).map((n) => [n, "artiste"]).concat(splitNames(fld.commissaires).map((n) => [n, "commissaire"]));
     else if (f.kind === "musique" && f.title.trim()) roles = [[f.title.trim(), "musicien"]];
-    else if (f.kind === "spectacle") roles = splitNames(fld.artistes).map((n) => [n, "artiste"]);
-    else if (f.kind === "film" || f.kind === "serie") roles = splitNames(fld.acteurs).map((n) => [n, "acteur"]);
+    else if (f.kind === "spectacle") roles = splitNames(fld.artistes).concat(splitNames(fld.mise_en_scene)).map((n) => [n, "artiste"]);
+    else if (f.kind === "film" || f.kind === "serie" || f.kind === "doc") roles = splitNames(f.kind === "serie" ? fld.createur : fld.realisateur).map((n) => [n, "realisation"])
+      .concat(splitNames(fld.acteurs).map((n) => [n, "acteur"]));
+    else if (f.kind === "podcast") roles = splitNames(fld.invites).map((n) => [n, "invite"]);
     for (const [name, role] of roles) addRole(name, role, { id: f.id, title: f.title, kind: f.kind, status: f.status, href: "#/fiche/" + f.id });
   }
   return Object.values(idx).sort((a, b) => a.name.localeCompare(b.name, "fr"));
@@ -363,7 +365,7 @@ async function api(method, path, body, raw) {
   const qs = new URLSearchParams(query || "");
   const r = p.split("/").filter(Boolean);
   if (method === "GET") {
-    if (p === "fiches") return (await getAll("fiches")).map(summary);
+    if (p === "fiches") return (await getAll("fiches")).map((f) => Object.assign(summary(f), { created: f.created || "" }));
     if (r[0] === "fiches" && r.length === 2) { const f = await loadFiche(r[1]); f.label = ficheLabel(f); return f; }
     if (p === "inbox") return (await getAll("inbox")).sort((a, b) => a.added.localeCompare(b.added));
     if (p === "personnes") {
