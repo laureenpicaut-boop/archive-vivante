@@ -825,7 +825,37 @@ function heartsInput(f, after) {
 
 // ---------- présentation de l'expo ----------
 
-function expoPresentation(f, save) {
+// En-tête d'une exposition : l'image en grand, avec le titre, le lieu, les dates, À voir / Vue et le cœur posés dessus.
+// Un voile sombre en bas de l'image garde le texte lisible, même sur une photo très claire. Sans image : un fond uni.
+function fitTitle(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+function expoHero(f, parts) {
+  const fld = f.fields;
+  const lieu = [fld.institution, canonPlace(fld.ville) || canonPlace(fld.pays)].filter(Boolean).join(" · ");
+  const dates = fld.debut && fld.fin && fld.debut !== fld.fin ? fmtDate(fld.debut) + " – " + fmtDate(fld.fin) : fld.fin ? "jusqu'au " + fmtDate(fld.fin) : fld.debut ? fmtDate(fld.debut) : "";
+  const remote = !parts.coverMedia ? safeUrl(fld.couverture_url || fld.visuel || "") : "";
+  const hero = h("div", { class: "expo-hero" + (parts.coverMedia || remote ? "" : " noimg") });
+  const img = h("div", { class: "hero-img", "aria-hidden": "true" });
+  if (parts.coverMedia) img.dataset.media = parts.coverMedia.id;
+  else if (remote && remote.startsWith("https://")) {
+    const probe = new Image(); probe.referrerPolicy = "no-referrer";
+    probe.onload = () => { img.style.backgroundImage = "url(\"" + remote.replace(/"/g, "%22") + "\")"; };
+    probe.onerror = () => hero.classList.add("noimg");
+    probe.src = remote;
+  }
+  parts.title.classList.add("hero-title");
+  hero.append(img, h("div", { class: "hero-veil" }),
+    h("div", { class: "hero-top row between" },
+      parts.coverMedia ? h("button", { class: "hero-btn", type: "button", "aria-label": "Voir l'image en grand", onclick: parts.openCover }, "⤢") : h("span"),
+      parts.heart),
+    h("div", { class: "hero-body stack" },
+      parts.title,
+      lieu ? h("div", { class: "hero-lieu" }, lieu) : null,
+      h("div", { class: "hero-meta row" }, dates ? h("span", {}, dates) : null, parts.extras),
+      h("div", { class: "hero-actions row" }, parts.status, parts.expoType)));
+  return hero;
+}
+
+function expoPresentation(f, save, inHero) {
   const fld = f.fields;
   const lieu = [fld.institution, canonPlace(fld.ville), canonPlace(fld.pays)].filter(Boolean).join(" · ");
   const dates = fld.debut && fld.fin && fld.debut !== fld.fin ? "du " + fmtDate(fld.debut) + " au " + fmtDate(fld.fin) : fld.fin ? "jusqu'au " + fmtDate(fld.fin) : fld.debut ? "le " + fmtDate(fld.debut) : "";
@@ -843,8 +873,8 @@ function expoPresentation(f, save) {
   };
   box.append(...[
     h("div", { class: "row between" }, h("div", { class: "label" }, "Présentation"), h("button", { class: "btn ghost", type: "button", onclick: edit }, fld.resume ? "Modifier" : "Ajouter un résumé")),
-    lieu ? h("div", { class: "t" }, lieu) : null,
-    dates ? h("div", { class: "quiet small" }, dates) : null,
+    lieu && !inHero ? h("div", { class: "t" }, lieu) : null,
+    dates && !inHero ? h("div", { class: "quiet small" }, dates) : null,
     fld.resume ? text : h("div", { class: "quiet small" }, "La veille remplit le résumé depuis le site du lieu quand elle le trouve. Tu peux aussi l'ajouter toi-même."),
     fld.resume ? more : null,
     /^https:\/\//.test(fld.source || "") ? h("a", { class: "small", href: fld.source, target: "_blank", rel: "noopener noreferrer" }, "Source : " + siteHost(fld.source) + " ↗") : null].filter(Boolean));
@@ -980,8 +1010,13 @@ async function viewFiche(id) {
   if (FIELDS[kind === "expo" ? "expoVue" : kind].some((d) => d[2] === "people")) peopleCache = await api("GET", "personnes?tout=1");
   const def = KINDS[kind];
   const save = (data) => api("PUT", "fiches/" + id, data).then(() => toast("Enregistré"));
-  const title = h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
+  const title = kind === "expo"
+    ? h("textarea", { class: "title-input", rows: 1, "aria-label": "Titre", spellcheck: "false",
+        oninput: (e) => { fitTitle(e.target); debounce("title-" + id, () => save({ title: e.target.value.replace(/\s*\n\s*/g, " ") })); },
+        onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } } }, f.title)
+    : h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
     oninput: (e) => debounce("title-" + id, () => save({ title: e.target.value })) });
+  if (kind === "expo") requestAnimationFrame(() => fitTitle(title));
   const status = def.statuses.length ? h("div", { class: "seg" }, def.statuses.map(([k, label]) =>
     h("button", { type: "button", class: k === f.status ? "on" : "", "aria-pressed": k === f.status ? "true" : "false", onclick: async () => {
       if (k === f.status) return;
@@ -1062,9 +1097,18 @@ async function viewFiche(id) {
 
   const fieldsDefs = kind === "expo" ? (f.status === "vue" ? FIELDS.expoVue : FIELDS.expoAvoir) : FIELDS[kind];
   const firstKey = fieldsDefs[0][0];
+  const expoHeart = kind === "expo" ? h("button", { type: "button", class: "heart-btn hero-heart" + (f.fields.coeur === "1" ? " on" : ""), "aria-pressed": f.fields.coeur === "1" ? "true" : "false",
+    "aria-label": f.fields.coeur === "1" ? "Retirer des coups de cœur" : "Ajouter aux coups de cœur",
+    onclick: async () => { await api("PUT", "fiches/" + id, { fields: { coeur: f.fields.coeur === "1" ? "" : "1" } }); viewFiche(id); } }, f.fields.coeur === "1" ? "♥" : "♡") : null;
+  const header = kind === "expo" ? [expoHero(f, { coverMedia, title, status, expoType, heart: expoHeart,
+      openCover: () => openViewer(id, coverMedia, f, rerender),
+      extras: [f.status === "a-voir" ? endBadge(f.fields.fin) : null,
+        f.status === "vue" && f.fields.visite ? h("span", {}, "vue en " + f.fields.visite.slice(0, 4)) : null,
+        f.fields.note_expo ? h("button", { type: "button", class: "rating-chip", onclick: () => { ficheTab[id] = "notes"; viewFiche(id); } }, heartsDisplay(f.fields.note_expo), String(f.fields.note_expo).replace(".", ",")) : null] }),
+    coverBtn && !coverMedia ? h("div", { class: "row" }, coverBtn) : null] : null;
   app.replaceChildren(h("div", { class: "stack" },
     backLink(listHref(kind), def.many),
-    h("div", { class: "row", style: "align-items:flex-start;flex-wrap:nowrap;gap:14px" },
+    header || h("div", { class: "row", style: "align-items:flex-start;flex-wrap:nowrap;gap:14px" },
       coverMedia ? h("button", { class: "thumb cover", type: "button", "aria-label": "Voir la couverture", "data-media": coverMedia.id, onclick: () => openViewer(id, coverMedia, f, rerender) })
         : f.fields.couverture_url || f.fields.visuel ? h("div", { class: "cover-remote" + (f.fields.visuel && !f.fields.couverture_url ? " wide" : "") }, remoteThumb(f.fields.couverture_url || f.fields.visuel, f.fields.institution || "")) : null,
       h("div", { class: "stack", style: "gap:8px;flex:1;min-width:0" }, title,
@@ -1079,7 +1123,7 @@ async function viewFiche(id) {
       BIBLIO_KINDS.includes(kind) ? h("label", { class: "fil-date quiet small" }, "Dans le fil le ",
         h("input", { type: "date", value: feedDate(f), "aria-label": "Date dans le fil", onchange: (e) => { if (e.target.value) save({ fields: { fil: e.target.value } }); } })) : null,
       coverBtn ? h("div", {}, coverBtn) : null)),
-    kind === "expo" ? expoPresentation(f, save) : null,
+    kind === "expo" ? expoPresentation(f, save, true) : null,
     chips,
     placeKind ? placeLists(allFiches) : null,
     kind === "film" || kind === "serie" ? h("div", {}, h("button", { class: "btn", type: "button", onclick: () => openCastSearch(f, rerender) },
@@ -1572,7 +1616,7 @@ async function viewSettings() {
 
 // ---------- navigation ----------
 
-const APP_VERSION = "15";
+const APP_VERSION = "16";
 
 async function route() {
   clearTimeout(pollTimer);

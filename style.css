@@ -321,3 +321,29 @@ a.t { color: var(--ink); }
 .cartel-choice.none { justify-content: center; align-items: center; color: var(--quiet); flex-basis: 110px; }
 .cover-remote.wide .thumb { width: 120px; aspect-ratio: 4/3; }
 .note .cartel-choice { background: var(--card); }
+
+/* version 16 : en-tête d'exposition, l'image en grand avec le titre et les boutons dessus */
+.expo-hero { position: relative; border-radius: 16px; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;
+  background: color-mix(in srgb, var(--accent) 70%, #1a1a1a); color: #fff; isolation: isolate; }
+.expo-hero .hero-img { position: absolute; inset: 0; background-size: cover; background-position: center 30%; z-index: -2; }
+/* Voile : léger en haut pour les boutons, plus dense en bas sous le texte, pour rester lisible sur une image très claire. */
+.expo-hero .hero-veil { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to bottom, rgba(0,0,0,.30) 0%, rgba(0,0,0,.18) 18%, rgba(0,0,0,.50) 42%, rgba(0,0,0,.70) 70%, rgba(0,0,0,.80) 100%); }
+.expo-hero.noimg { min-height: 0; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 85%, #000), color-mix(in srgb, var(--accent) 55%, #000)); }
+.expo-hero.noimg .hero-veil, .expo-hero.noimg .hero-img { display: none; }
+.expo-hero .hero-top { padding: 12px; }
+.expo-hero.noimg .hero-top { padding-bottom: 0; }
+.expo-hero .hero-body { padding: 16px; gap: 6px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.expo-hero .hero-title { color: #fff; font-size: 1.75em; line-height: 1.15; resize: none; overflow: hidden; padding: 2px 0; text-shadow: inherit; display: block; }
+.expo-hero .hero-title:focus { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.5); color: #fff; padding: 2px 6px; }
+.expo-hero .hero-lieu { font-weight: 600; }
+.expo-hero .hero-meta { gap: 8px; font-size: .9em; opacity: .95; align-items: center; }
+.expo-hero .hero-meta .badge { text-shadow: none; }
+.expo-hero .hero-actions { margin-top: 6px; gap: 8px; }
+.expo-hero .seg { background: rgba(0,0,0,.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.expo-hero .seg button { color: rgba(255,255,255,.85); text-shadow: none; }
+.expo-hero .seg button.on { background: #fff; color: #111; }
+.expo-hero .hero-heart { position: static; }
+.expo-hero .hero-btn { width: 38px; height: 38px; border-radius: 999px; border: 0; background: rgba(0,0,0,.35); color: #fff; font-size: 18px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; }
+.expo-hero .rating-chip { background: rgba(0,0,0,.35); color: #fff; border-color: transparent; text-shadow: none; }
