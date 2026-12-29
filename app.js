@@ -786,7 +786,7 @@ async function viewFiche(id) {
   const kind = f.kind;
   const placeKind = kind === "expo" || kind === "spectacle";
   const allFiches = placeKind ? await api("GET", "fiches") : [];
-  if (FIELDS[kind === "expo" ? "expoVue" : kind].some((d) => d[2] === "people")) peopleCache = await api("GET", "personnes");
+  if (FIELDS[kind === "expo" ? "expoVue" : kind].some((d) => d[2] === "people")) peopleCache = await api("GET", "personnes?tout=1");
   const def = KINDS[kind];
   const save = (data) => api("PUT", "fiches/" + id, data).then(() => toast("Enregistré"));
   const title = h("input", { class: "title-input", value: f.title, "aria-label": "Titre",
@@ -1267,7 +1267,7 @@ async function viewPeople() {
     h("div", { class: "seg wrap" }, [["", "Toutes"]].concat(PEOPLE_CATS).map(([k, l]) =>
       h("button", { type: "button", class: k === peopleCat ? "on" : "", onclick: () => { peopleCat = k; viewPeople(); } },
         l + " · " + people.filter((p) => !k || p.cats.includes(k)).length))),
-    h("div", { class: "quiet small" }, "Les noms viennent de tes fiches (expos, arts vivants, livres, films, séries, musique) et de projets & recherches (artistes à creuser, à envisager, à contacter)."),
+    h("div", { class: "quiet small" }, "Les noms viennent de ce que tu as vu, lu ou écouté (pas des listes à voir, à lire ou en cours), et de projets & recherches (artistes à creuser, à envisager, à contacter)."),
     shown.length ? h("div", { class: "list" }, shown.map((p) => h("a", { class: "item", href: "#/personne/" + encodeURIComponent(p.name) },
       h("div", { class: "grow" }, h("div", { class: "t" }, p.name), h("div", { class: "quiet small" }, p.cats.map((c) => catName[c]).join(" · "))),
       h("span", { class: "badge" }, p.fiches.length + " mention" + (p.fiches.length > 1 ? "s" : "")))))
@@ -1276,9 +1276,9 @@ async function viewPeople() {
 
 async function viewPerson(name) {
   setTab("archive");
-  const people = await api("GET", "personnes");
+  const people = await api("GET", "personnes?tout=1");
   const p = people.find((x) => x.name.toLowerCase() === name.toLowerCase());
-  const roles = { artiste: "Expositions et arts vivants", commissaire: "Commissariat", auteur: "Livres", musicien: "Musique", acteur: "Films et séries",
+  const roles = { artiste: "Expositions et arts vivants", commissaire: "Commissariat", auteur: "Livres", musicien: "Musique", acteur: "Films et séries", realisation: "Réalisation", invite: "Podcasts",
     creuser: "À creuser", envisager: "À envisager", contacter: "Rencontres" };
   const groups = {};
   (p ? p.fiches : []).forEach((f) => (groups[f.role] = groups[f.role] || []).push(f));

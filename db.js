@@ -309,6 +309,7 @@ function ficheLabel(f) {
   return parts.filter(Boolean).join("_");
 }
 
+const DONE_STATUSES = ["vue", "vu", "lu", "ecoute"];
 const PEOPLE_CATS = [["artiste", "Artistes"], ["commissaire", "Commissaires"], ["auteur", "Auteurs"], ["musicien", "Artistes musicaux"],
   ["acteur", "Acteurs et actrices"], ["realisation", "Réalisation"], ["invite", "Invités de podcasts"], ["creuser", "À creuser"], ["envisager", "À envisager"], ["contacter", "À contacter"]];
 
@@ -376,7 +377,10 @@ async function api(method, path, body, raw) {
         ? [a.name, "envisager", { title: dname[a.dossier] || "Dossier", href: "#/dossier/" + a.dossier }]
         : [a.name, "creuser", { title: "Artistes à creuser", href: "#/creuser" }])
         .concat(taches.filter((t) => t.cat === "contacter" && t.text).map((t) => [t.text, "contacter", { title: t.done ? "Rencontres : contacté" : "Rencontres : à contacter", href: "#/rencontres" }]));
-      return peopleIndex(fiches, extra);
+      // L'annuaire ne garde que ce qui a été vu, lu ou écouté : pas les listes « à voir », « à lire », « à écouter », ni « en cours ».
+      // « personnes?tout=1 » garde tout, pour les suggestions de noms et la page d'une personne.
+      const done = qs.get("tout") === "1" ? fiches : fiches.filter((f) => !KINDS[f.kind] || !KINDS[f.kind].statuses.length || DONE_STATUSES.includes(f.status));
+      return peopleIndex(done, extra);
     }
     if (p === "etat") return { ocr_error: ocrState.error, persisted: navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : null };
   }
