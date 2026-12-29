@@ -511,16 +511,16 @@ function expoFilters(fiches, after) {
   const set = (k, v) => { setExpoPref(k, v); after(); };
   const chip = (on, label, onclick, extra) => h("button", { type: "button", class: "chip filter" + (on ? " on" : "") + (extra ? " " + extra : ""), "aria-pressed": on ? "true" : "false", onclick }, label);
   const villeKeys = ["paris"].concat(Object.keys(villes).filter((k) => k !== "paris").sort((a, b) => villes[a].localeCompare(villes[b], "fr")));
-  return h("div", { class: "filters stack", style: "gap:8px" },
-    h("div", { class: "chips scroll" },
-      villeKeys.map((k) => chip(ville === k, villes[k], () => set("ville", k))),
-      chip(ville === "toutes", "Toutes les villes", () => set("ville", "toutes"))),
-    h("div", { class: "chips scroll" },
+  // Une seule rangée : Ville et Type de lieu ouvrent la liste de choix de l'iPhone ; les deux autres se touchent.
+  const pick = (k, value, options, active, label) => h("label", { class: "chip filter pick" + (active ? " on" : "") },
+    h("span", { class: "pick-text" }, k === "lieu" && !value ? "Lieux" : k === "ville" && value === "toutes" ? "Villes" : (options.find(([v]) => v === value) || options[0])[1]), h("span", { class: "caret", "aria-hidden": "true" }, "▾"),
+    h("select", { "aria-label": label, onchange: (e) => set(k, e.target.value) }, options.map(([v, l]) => h("option", { value: v, selected: v === value }, l))));
+  return h("div", { class: "filters" },
+    h("div", { class: "chips" },
+      pick("ville", ville, villeKeys.map((k) => [k, villes[k]]).concat([["toutes", "Toutes les villes"]]), ville !== "toutes", "Ville"),
+      pick("lieu", lieu, [["", "Tous les lieux"]].concat(LIEU_TYPES), !!lieu, "Type de lieu"),
       chip(coeur === "1", (coeur === "1" ? "♥" : "♡") + " Coups de cœur", () => set("coeur", coeur === "1" ? "0" : "1"), "heart"),
-      chip(bientot === "1", "Finissent bientôt", () => set("bientot", bientot === "1" ? "0" : "1"))),
-    h("div", { class: "chips scroll" },
-      chip(!lieu, "Tous les lieux", () => set("lieu", "")),
-      LIEU_TYPES.map(([k, l]) => chip(lieu === k, l, () => set("lieu", lieu === k ? "" : k)))));
+      chip(bientot === "1", "Derniers jours", () => set("bientot", bientot === "1" ? "0" : "1"))));
 }
 
 function expoFeed(fiches, q, after) {
@@ -851,7 +851,7 @@ function expoHero(f, parts) {
       parts.title,
       lieu ? h("div", { class: "hero-lieu" }, lieu) : null,
       h("div", { class: "hero-meta row" }, dates ? h("span", {}, dates) : null, parts.extras),
-      h("div", { class: "hero-actions row" }, parts.status, parts.expoType)));
+      h("div", { class: "hero-actions row" }, parts.status)));
   return hero;
 }
 
@@ -1131,6 +1131,7 @@ async function viewFiche(id) {
     BIBLIO_KINDS.includes(kind) && kind !== "livre" ? await citationsLink(f) : null,
     h("details", { class: "card", open: id in infoOpen ? infoOpen[id] : !f.fields[firstKey], ontoggle: (e) => { infoOpen[id] = e.target.open; } },
       h("summary", {}, "Informations"),
+      kind === "expo" ? h("div", { class: "field", style: "margin-top:12px" }, h("label", {}, "Exposition"), expoType) : null,
       h("div", { class: "fields", style: "margin-top:12px" }, fieldsDefs.map((d) => fieldInput(f, d)))),
     body,
     h("div", { style: "margin-top:24px" }, h("button", { class: "btn danger", type: "button", onclick: async () => {

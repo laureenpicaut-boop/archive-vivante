@@ -347,3 +347,12 @@ a.t { color: var(--ink); }
 .expo-hero .hero-btn { width: 38px; height: 38px; border-radius: 999px; border: 0; background: rgba(0,0,0,.35); color: #fff; font-size: 18px;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); cursor: pointer; }
 .expo-hero .rating-chip { background: rgba(0,0,0,.35); color: #fff; border-color: transparent; text-shadow: none; }
+.expo-hero .hero-actions .seg { padding: 2px; border-radius: 8px; }
+.expo-hero .hero-actions .seg button { padding: 4px 10px; font-size: .8em; border-radius: 6px; }
+/* Filtres d'« À voir » sur une seule rangée : ville et type de lieu ouvrent une liste */
+.chip.pick { position: relative; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
+.chip.pick .caret { font-size: .8em; opacity: .7; }
+.chip.pick select { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; font-size: 16px; cursor: pointer; border: 0; }
+.filters .chip { white-space: nowrap; flex-shrink: 0; }
+.filters .chips { gap: 5px; }
+.filters .chip { font-size: .8em; padding: 5px 9px; }
