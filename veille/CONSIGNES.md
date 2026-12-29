@@ -12,6 +12,8 @@ L'app lit `expositions.json` et `institutions.json`. Ces fichiers sont publics :
    La lecture est limitée à environ 100 pages par heure : une page par lieu d'abord, puis les pages de détail des nouveautés seulement.
 3. **Événements.** Vernissages, visites, rencontres, performances, projections liés à une exposition, dans les 60 jours.
    Un événement sans exposition (conférence, soirée, ateliers ouverts) est une trouvaille à part, avec `genre: "evenement"`, `debut`, `fin` et `heure`.
+   **Artistes et commissaires.** Les relever pour chaque nouveauté sur la page de l'exposition ou dans son dossier de presse. Laisser vide ce qu'aucune source ne donne.
+   Chaque jour, compléter une vingtaine d'expositions où ils manquent, en commençant par celles qui sont en cours.
 4. **Visuel.** Pour chaque trouvaille, relever dans `visuel` l'adresse https exacte de l'image montrée sur sa page (affiche ou œuvre).
    Jamais d'image générique, de logo ou d'image d'une autre exposition : sans visuel sûr, laisser vide. Compléter chaque jour quelques visuels manquants.
    L'image n'est pas copiée dans le dépôt.
