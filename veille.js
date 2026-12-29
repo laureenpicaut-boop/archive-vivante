@@ -81,14 +81,15 @@ const veilleKey = (e, x) => x ? e.id + "#" + x.date + "#" + fold(x.titre) : e.id
 // visite : date de visite pour ranger directement dans « Vues » ; sans elle, la fiche va dans « À voir ».
 async function addFromVeille(e, inst, x, visite) {
   const evs = x ? [] : upcomingEvents(e);
-  const notes = [x ? "Autour de l'exposition « " + e.titre + " »" : e.resume, x && x.heure ? "Heure : " + x.heure.replace(":", "h") : !x && e.heure ? "Heure : " + e.heure.replace(":", "h") : "",
-    evs.length ? "Événements :\n" + evs.map((v) => "- " + eventWhen(v) + " : " + v.titre).join("\n") : "", "Source : " + ((x && x.lien) || e.lien)].filter(Boolean).join("\n\n");
+  const notes = [x ? "Autour de l'exposition « " + e.titre + " »" : "", x && x.heure ? "Heure : " + x.heure.replace(":", "h") : !x && e.heure ? "Heure : " + e.heure.replace(":", "h") : "",
+    evs.length ? "Événements :\n" + evs.map((v) => "- " + eventWhen(v) + " : " + v.titre).join("\n") : ""].filter(Boolean).join("\n\n");
   const f = await api("POST", "fiches", { kind: "expo", title: x ? x.titre + " · " + e.titre : e.titre, status: visite ? "vue" : "a-voir", fields: {
     institution: inst.nom + (e.lieu ? " (" + e.lieu + ")" : ""), ville: e.ville || inst.ville, pays: inst.pays, lieu_type: inst.type || "",
+    resume: (x ? "" : e.resume) || "", source: (x && x.lien) || e.resume_source || e.lien,
     debut: (x ? x.date : e.debut) || "", fin: (x ? x.fin || x.date : e.fin) || "", heure: (x ? x.heure : e.heure) || "",
     artistes: joinNames(e.artistes || []), commissaires: joinNames(e.commissaires || []), type: e.type || "",
     visuel: (x && x.visuel) || e.visuel || "", veille: veilleKey(e, x), ...(visite ? { visite } : {}) } });
-  await api("PUT", "fiches/" + f.id, { notes });
+  if (notes) await api("PUT", "fiches/" + f.id, { notes });
   return f;
 }
 
@@ -137,6 +138,10 @@ async function completeFromVeille(v, fiches) {
     for (const k of ["artistes", "commissaires"]) if (!fld[k] && !done.includes(k) && (e[k] || []).length) { plus[k] = joinNames(e[k]); done.push(k); }
     if (!fld.visuel && !done.includes("visuel") && e.visuel) { plus.visuel = e.visuel; done.push("visuel"); }
     else if (/upload\.wikimedia\.org/.test(fld.visuel || "") && e.visuel && !e.portrait) plus.visuel = e.visuel; // l'affiche est arrivée
+    // Le résumé vient toujours de la page indiquée en source : les deux vont ensemble.
+    const event = fld.veille.includes("#");
+    if (!event && !fld.resume && !done.includes("resume") && e.resume) { plus.resume = e.resume; plus.source = e.resume_source || e.lien; done.push("resume"); }
+    else if (!event && !fld.source && !done.includes("source")) { plus.source = e.lien; done.push("source"); }
     if (!fld.lieu_type && !done.includes("lieu_type") && v.insts[e.inst].type) { plus.lieu_type = v.insts[e.inst].type; done.push("lieu_type"); }
     if (!Object.keys(plus).length) continue;
     plus.veille_complete = joinNames(done);

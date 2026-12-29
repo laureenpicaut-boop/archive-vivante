@@ -14,6 +14,8 @@ L'app lit `expositions.json` et `institutions.json`. Ces fichiers sont publics :
    Un événement sans exposition (conférence, soirée, ateliers ouverts) est une trouvaille à part, avec `genre: "evenement"`, `debut`, `fin` et `heure`.
    **Artistes et commissaires.** Les relever pour chaque nouveauté sur la page de l'exposition ou dans son dossier de presse. Laisser vide ce qu'aucune source ne donne.
    Chaque jour, compléter une vingtaine d'expositions où ils manquent, en commençant par celles qui sont en cours.
+   **Résumé.** Deux ou trois phrases en français dans `resume`, écrites uniquement d'après la page mise en `lien` (de préférence celle du lieu).
+   Reformuler court, ne pas recopier le texte entier, ne rien ajouter de mémoire. Page illisible ou sans description : laisser vide. Si le résumé vient d'une autre page que `lien` (dossier de presse), la mettre dans `resume_source`. Compléter chaque jour ceux qui manquent.
 4. **Visuel.** Pour chaque trouvaille, relever dans `visuel` l'adresse https exacte de l'image montrée sur sa page (affiche ou œuvre).
    Jamais d'image générique, de logo ou d'image d'une autre exposition : sans visuel sûr, laisser vide. Compléter chaque jour quelques visuels manquants.
    Faute d'affiche ou d'œuvre, mettre dans `portrait` le titre exact de la page Wikipédia en français de l'artiste phare (ou du sujet) de l'exposition :

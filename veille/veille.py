@@ -11,7 +11,7 @@ import datetime as dt, json, pathlib, re, sys, unicodedata
 
 ICI = pathlib.Path(__file__).resolve().parent
 EXPOS, INSTS = ICI / "expositions.json", ICI / "institutions.json"
-CHAMPS = {"inst", "portrait", "titre", "artistes", "commissaires", "type", "debut", "fin", "lieu", "ville", "resume", "lien", "a_confirmer", "evenements",
+CHAMPS = {"inst", "resume_source", "portrait", "titre", "artistes", "commissaires", "type", "debut", "fin", "lieu", "ville", "resume", "lien", "a_confirmer", "evenements",
           "genre", "heure", "visuel"}
 
 
