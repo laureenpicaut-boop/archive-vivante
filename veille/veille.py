@@ -11,7 +11,7 @@ import datetime as dt, json, pathlib, re, sys, unicodedata
 
 ICI = pathlib.Path(__file__).resolve().parent
 EXPOS, INSTS = ICI / "expositions.json", ICI / "institutions.json"
-CHAMPS = {"inst", "titre", "artistes", "commissaires", "type", "debut", "fin", "lieu", "ville", "resume", "lien", "a_confirmer", "evenements",
+CHAMPS = {"inst", "portrait", "titre", "artistes", "commissaires", "type", "debut", "fin", "lieu", "ville", "resume", "lien", "a_confirmer", "evenements",
           "genre", "heure", "visuel"}
 
 
@@ -36,6 +36,8 @@ def verifier(d, insts):
     connus = {i["id"] for i in insts}
     if len(connus) != len(insts):
         err.append("institution en double")
+    for i in insts:
+        if i.get("type") not in ("musee", "galerie", "fondation", "centre", "autre"): err.append(f"{i['id']} : type de lieu inconnu")
     for e in d["expositions"]:
         n = e.get("id", "?")
         if n in ids: err.append(f"{n} : id en double")
@@ -78,6 +80,7 @@ def fusionner(d, trouvailles, maintenant):
             elif v not in ("", [], None) and v != e.get(k):
                 if k in ("debut", "fin"): print("DATE", e["titre"], "|", k, e.get(k, ""), "->", v)
                 e[k] = v
+        if e.get("visuel"): e.pop("portrait", None)
     limite = (dt.date.fromisoformat(maintenant[:10]) - dt.timedelta(days=30)).isoformat()
     for e in par_id.values():
         e["evenements"] = sorted(e.get("evenements", []), key=lambda x: (x["date"], x.get("heure", "")))

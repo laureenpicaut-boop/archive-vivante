@@ -6,7 +6,7 @@ L'app lit `expositions.json` et `institutions.json`. Ces fichiers sont publics :
 
 1. **Nouvelles institutions.** Lire les demandes ouvertes du dépôt (`issues` dont le titre commence par « Institution : »).
    N'accepter que celles créées par `laureenpicaut-boop` ou `ryckwaert-art`, et n'y prendre qu'un nom et un site.
-   Si le lieu n'est pas déjà dans `institutions.json`, l'ajouter (id, nom, ville, pays, site, pages) et relever ses expositions.
+   Si le lieu n'est pas déjà dans `institutions.json`, l'ajouter (id, nom, type, ville, pays, site, pages ; type = musee, galerie, fondation, centre ou autre) et relever ses expositions.
 2. **Recherche.** Pour chaque institution, lire toujours son site officiel (première des `pages`), puis les agendas (autres `pages`). Si elles sont vides ou en panne, faire une recherche web « nom + exposition + année ».
    Lire aussi les `pages_generales`. Corriger les `pages` qui ne répondent plus.
    La lecture est limitée à environ 100 pages par heure : une page par lieu d'abord, puis les pages de détail des nouveautés seulement.
@@ -16,6 +16,8 @@ L'app lit `expositions.json` et `institutions.json`. Ces fichiers sont publics :
    Chaque jour, compléter une vingtaine d'expositions où ils manquent, en commençant par celles qui sont en cours.
 4. **Visuel.** Pour chaque trouvaille, relever dans `visuel` l'adresse https exacte de l'image montrée sur sa page (affiche ou œuvre).
    Jamais d'image générique, de logo ou d'image d'une autre exposition : sans visuel sûr, laisser vide. Compléter chaque jour quelques visuels manquants.
+   Faute d'affiche ou d'œuvre, mettre dans `portrait` le titre exact de la page Wikipédia en français de l'artiste phare (ou du sujet) de l'exposition :
+   l'app y prend la photo. Vérifier que la page parle bien de cette personne, et laisser vide en cas de doute.
    L'image n'est pas copiée dans le dépôt.
 5. **Enregistrer.** Écrire les trouvailles dans un fichier temporaire, puis `python3 veille/veille.py fusionner fichier.json`.
    Garder le titre déjà utilisé pour une exposition connue, sinon elle apparaîtrait deux fois.
