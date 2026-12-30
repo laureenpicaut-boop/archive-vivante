@@ -53,7 +53,8 @@
    "commissaires": [],
    "type": "",
    "evenements": [],
-   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1m36dvqaswf4g-400.webp"
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1m36dvqaswf4g-400.webp",
+   "resume": "Une exposition pour le jeune public et les familles, en dialogue avec Penn & Fashion. À partir de photographies de la collection, elle invite à observer les vêtements du quotidien, leurs plis, leurs taches et leurs traces d'usure, qui racontent la vie de ceux qui les portent."
   },
   {
    "id": "mep--apparitions",
@@ -66,10 +67,13 @@
    "artistes": [
     "David Gilbert"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Victoria Aresheva"
+   ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://couv.apps.thomashammoudi.com/expos/i4n3spa1r1pnee-400.webp"
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i4n3spa1r1pnee-400.webp",
+   "resume": "Première exposition personnelle en France de l'artiste américain David Gilbert, avec des œuvres des quinze dernières années, entre photographie, sculpture, dessin, peinture et installation. Ses assemblages fragiles, faits de matériaux modestes, sont photographiés dans une lumière crépusculaire."
   },
   {
    "id": "mep--textures-du-temps",
@@ -85,7 +89,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1ibicpm1i2ol4a-400.webp"
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/i1ibicpm1i2ol4a-400.webp",
+   "resume": "Première grande rétrospective française d'Ishiuchi Miyako, figure majeure de la photographie japonaise, avec près de deux cents œuvres d'une dizaine de séries. Son travail explore les traces du temps sur les lieux, les corps et les objets, et lie récit intime et histoire du Japon d'après-guerre."
   },
   {
    "id": "mep--daily-self-portraits-1972-1973",
@@ -117,7 +122,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://couv.apps.thomashammoudi.com/expos/ikxvo7i1x6c04m-400.webp"
+   "visuel": "https://couv.apps.thomashammoudi.com/expos/ikxvo7i1x6c04m-400.webp",
+   "resume": "Pour le bicentenaire de la photographie, Hito Steyerl dresse un bilan du médium face à l'intelligence artificielle. Ce projet de recherche participatif s'appuie sur des entretiens avec des professionnels de l'image du monde entier et analyse les conséquences politiques, économiques et sociales de ces techniques."
   },
   {
    "id": "mep--hanako-murakami",
@@ -306,7 +312,7 @@
      "lien": "https://www.pinaultcollection.com/en/boursedecommerce/remember-me"
     }
    ],
-   "resume": "",
+   "resume": "Pour le bicentenaire de l'invention de la photographie, environ 700 œuvres de plus de 70 artistes de la Collection Pinault. Le parcours, sans chronologie, fait dialoguer genres et époques, de la photographie historique aux images contemporaines.",
    "visuel": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/expo/main/bkr_36911_untitled_remember_me_1988_2020.jpg?VersionId=1778576465.984608"
   },
   {
@@ -327,7 +333,8 @@
    "commissaires": [],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://cdn.paris.fr/qfapv4/2026/11/09/huge-5595f733d212e2dcb9b80ccd9b8c3feb.png"
+   "visuel": "https://cdn.paris.fr/qfapv4/2026/11/09/huge-5595f733d212e2dcb9b80ccd9b8c3feb.png",
+   "resume": "Une soixantaine d'œuvres de la Collection Pinault explorent l'infini. Des artistes de l'après-guerre, liés à ZERO, au spatialisme et à Light and Space, dialoguent avec des créateurs contemporains autour des limites de l'art et de la perception."
   },
   {
    "id": "grand-palais--alive-with-shadows",
@@ -345,7 +352,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-08/visuel_fleurs_denses_mika_ninagawa_exposition_grandpalais_2026.jpg?h=048bbf43&itok=W7vIpFTm"
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-08/visuel_fleurs_denses_mika_ninagawa_exposition_grandpalais_2026.jpg?h=048bbf43&itok=W7vIpFTm",
+   "resume": "Mika Ninagawa, figure majeure des arts visuels japonais, et son collectif EiM (Eternity in a Moment) déploient photographies, vidéos et installations dans un univers immersif. Le titre évoque les ombres qui nous habitent autant que la lumière."
   },
   {
    "id": "grand-palais--girls-adolescence-mode-rebellion",
@@ -383,10 +391,14 @@
    "fin": "2027-02-21",
    "lien": "https://www.grandpalais.fr/fr/programme/le-musee-imaginaire-doli",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Olivio Ordonez",
+    "Jérôme Sans"
+   ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-11/visuel_expo_oli.jpg?itok=haKWDIEE"
+   "visuel": "https://www.grandpalais.fr/sites/default/files/styles/w1000_cropped/public/medias/images/2026-11/visuel_expo_oli.jpg?itok=haKWDIEE",
+   "resume": "Le musicien et artiste Oli présente, avec Jérôme Sans, un parcours dont chaque salle évoque un état du processus créatif : inspiration, doute, regard des autres, refuge et transmission. Une centaine d'œuvres mêlent art contemporain et culture urbaine."
   },
   {
    "id": "grand-palais--j-ai-voulu-voir",
@@ -399,10 +411,14 @@
    "artistes": [
     "Gilles Caron"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Fannie Escoulen",
+    "Michel Poivert"
+   ],
    "type": "personnelle",
    "evenements": [],
-   "portrait": "Gilles Caron"
+   "portrait": "Gilles Caron",
+   "resume": "Hommage au photojournaliste Gilles Caron, avec près de 150 tirages et documents d'archives. Le parcours, en cinq étapes, est guidé par la voix du photographe et questionne la pratique du reportage et ses limites."
   },
   {
    "id": "grand-palais--portrait-possible",
@@ -415,10 +431,13 @@
    "artistes": [
     "Marcel Duchamp"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Jeanne Brun"
+   ],
    "type": "personnelle",
    "evenements": [],
-   "portrait": "Marcel Duchamp"
+   "portrait": "Marcel Duchamp",
+   "resume": "Grande rétrospective consacrée à Marcel Duchamp, coproduite avec le Centre Pompidou, avec des prêts du MoMA et du Philadelphia Museum of Art, dont des readymades. Elle explore aussi les multiples identités de l'artiste, dont Rrose Sélavy, et son entourage."
   },
   {
    "id": "grand-palais--collection-bemberg-chefs-d-uvre-de-veronese-a-bonnard",
@@ -428,11 +447,20 @@
    "debut": "2027-05-12",
    "fin": "2027-09-12",
    "lien": "https://www.paris.fr/evenements/collection-bemberg-chefs-d-oeuvre-de-veronese-a-bonnard-127408",
-   "artistes": [],
+   "artistes": [
+    "Véronèse",
+    "Canaletto",
+    "Cranach",
+    "Pierre Bonnard",
+    "Walter Sickert",
+    "Berthe Morisot",
+    "Pablo Picasso"
+   ],
    "commissaires": [],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://cdn.paris.fr/qfapv4/2026/11/10/huge-a63262afd80265c32bc34ca02d176114.jpg"
+   "visuel": "https://cdn.paris.fr/qfapv4/2026/11/10/huge-a63262afd80265c32bc34ca02d176114.jpg",
+   "resume": "Près de 180 œuvres de la Collection Bemberg, collection privée couvrant cinq siècles, sont montrées pour la première fois à Paris. Peintures, sculptures, arts graphiques, objets d'art et mobilier révèlent les goûts d'un collectionneur discret, sensible aux avant-gardes littéraires de son temps."
   },
   {
    "id": "grand-palais--chagall",
@@ -449,7 +477,8 @@
    "type": "personnelle",
    "evenements": [],
    "a_confirmer": true,
-   "portrait": "Marc Chagall"
+   "portrait": "Marc Chagall",
+   "resume": "Exposition préparée avec le Centre Pompidou, dans le cadre du cinquantenaire de cette institution."
   },
   {
    "id": "petit-palais--eva-gonzales-parcours-d-une-artiste-libre",
@@ -495,7 +524,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Prune%20Nourry%20-%20Jane%20Poupelet%20derni%C3%A8re%20version.png.webp?h=8981e320&itok=RKB312A9"
+   "visuel": "https://www.petitpalais.paris.fr/sites/default/files/styles/1536x2048/public/images/2026-08/Prune%20Nourry%20-%20Jane%20Poupelet%20derni%C3%A8re%20version.png.webp?h=8981e320&itok=RKB312A9",
+   "resume": "Carte blanche à Prune Nourry, qui a sculpté les portraits de dix-huit sculptrices de la fin du XIXe et du début du XXe siècle, longtemps méconnues ou oubliées. Des historiennes de l'art ont réuni leurs écrits et portraits photographiques, et des artistes d'aujourd'hui leur prêtent leur voix dans l'audioguide."
   },
   {
    "id": "petit-palais--bruxelles-1900",
@@ -537,7 +567,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "resume": "Des tableaux de la donation Juliette Courbet, accompagnés de documents et de prêts du musée d'Ornans, dont Le Chêne de Flagey."
   },
   {
    "id": "cite-internationale-des-arts--faire-place-au-monde",
@@ -559,7 +590,7 @@
      "visuel": "https://www.citeinternationaledesarts.fr/app/uploads/2026/12/5.-CARAVANSERA-_-photo-5-by-Ricardo-Lopes_036-20260214-1024x683.jpg"
     }
    ],
-   "resume": "",
+   "resume": "Seize artistes de quinze nationalités, tous passés en résidence à la Cité internationale des arts. L'exposition explore le déplacement, la mobilité et les rapports de pouvoir dans le contexte de l'internationalisme culturel.",
    "visuel": "https://files.offi.fr/programmation/3333105/images/1000/d3c1d98074600a65bdea3a8ab19372f3.jpg"
   },
   {
@@ -577,7 +608,8 @@
    "commissaires": [],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.fondation-giacometti.fr/files/poster/1/poster_488_image_fr.jpeg"
+   "visuel": "https://www.fondation-giacometti.fr/files/poster/1/poster_488_image_fr.jpeg",
+   "resume": "Pour la première fois, l'Institut invite une autrice contemporaine, Olivia Rosenthal, à dialoguer avec Giacometti. Elle explore la question de l'échelle, du minuscule au monumental, avec une cinquantaine de sculptures sur une grande plate-forme et un texte mis en espace avec le compositeur-vidéaste Eryck Abecassis."
   },
   {
    "id": "institut-giacometti--la-sculpture-photographiee",
@@ -594,7 +626,8 @@
    "type": "personnelle",
    "evenements": [],
    "a_confirmer": true,
-   "portrait": "Alberto Giacometti"
+   "portrait": "Alberto Giacometti",
+   "resume": "La relation de Giacometti avec la photographie, qu'il ne pratiquait pas mais jugeait essentielle pour diffuser son œuvre. Tirages d'époque, revues et ouvrages montrent aussi comment des photographes l'ont saisi, notamment dans son atelier de la rue Hippolyte-Maindron."
   },
   {
    "id": "frac-idf--the-rattlesnake-s-rattle",
@@ -626,7 +659,8 @@
     }
    ],
    "lieu": "Le Plateau, Paris",
-   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/le-hochet-du-serpent-a-sonnette/3ed8efd353-1797335829/capture-decran-2026-12-15-a-12.56.57-1920x.webp"
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/le-hochet-du-serpent-a-sonnette/3ed8efd353-1797335829/capture-decran-2026-12-15-a-12.56.57-1920x.webp",
+   "resume": "L'artiste franco-mexicain Elias Galindo-Lopez mêle performance, installation, sculpture, vidéo et objets sonores autour de l'écoute, de la transmission et de la traduction. Le titre renvoie à une tradition maya du Yucatán, où les Pléiades sont liées au bout sonore de la queue du serpent à sonnette."
   },
   {
    "id": "frac-idf--unboxing",
@@ -659,7 +693,7 @@
    "evenements": [],
    "lieu": "Les Réserves, Romainville",
    "ville": "Romainville",
-   "resume": "",
+   "resume": "Dix-huit œuvres entrées dans la collection du Frac et jamais montrées sortent pour la première fois de leurs caisses, aux Réserves de Romainville. Signées par une quinzaine d'artistes, elles interrogent le pouvoir des images, les corps pris entre plusieurs mondes et la place de l'humain dans les écosystèmes.",
    "visuel": "https://fraciledefrance.com/media/pages/programmation/les-reserves/unboxing/7c39aa6431-1797514847/unboxing_retouche2-1920x.webp"
   },
   {
@@ -673,11 +707,14 @@
    "artistes": [
     "Rayane Mcirdi"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Céline Poulin"
+   ],
    "type": "personnelle",
    "evenements": [],
    "lieu": "Le Plateau, Paris",
-   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/joyeuse-retraite-papa/776bf8d336-1784121610/rayane-mcirdi-capture-d-ecran-du-film-le-dernier-jour-de-dino-2026-rayane-mcirdi-1920x.webp"
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/joyeuse-retraite-papa/776bf8d336-1784121610/rayane-mcirdi-capture-d-ecran-du-film-le-dernier-jour-de-dino-2026-rayane-mcirdi-1920x.webp",
+   "resume": "Première exposition institutionnelle parisienne du vidéaste Rayane Mcirdi, dont les films mêlent documentaire et fiction à partir de souvenirs familiaux et de témoignages d'habitants. Son nouveau film, inspiré par la vie de son père, suit l'ultime journée d'un ouvrier d'usine après quarante ans de travail."
   },
   {
    "id": "frac-idf--heavy-metals",
@@ -690,11 +727,14 @@
    "artistes": [
     "Joshua Merchan Rodriguez"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Maëlle Dault"
+   ],
    "type": "personnelle",
    "evenements": [],
    "lieu": "Le Plateau, Paris",
-   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/heavy-metals/604f0cbcd4-1793364697/joshua-newsletter-1920x.webp"
+   "visuel": "https://fraciledefrance.com/media/pages/programmation/le-plateau/heavy-metals/604f0cbcd4-1793364697/joshua-newsletter-1920x.webp",
+   "resume": "Joshua Merchan Rodriguez conçoit ses sculptures et installations comme des écosystèmes, où se croisent récits historiques, enjeux politiques et phénomènes scientifiques. Faites de matières organiques et de restes d'objets de consommation, elles mettent en scène d'autres façons d'habiter le monde."
   },
   {
    "id": "gaite-lyrique--finally-something-good",
@@ -710,7 +750,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://osuny-1b4da.kxcdn.com/dfz2ve4icga4v738ncmpqv5pu6kr?width=1280&height=720&fit=inside&quality=80"
+   "visuel": "https://osuny-1b4da.kxcdn.com/dfz2ve4icga4v738ncmpqv5pu6kr?width=1280&height=720&fit=inside&quality=80",
+   "resume": "Treize ans après The Happy Show, Stefan Sagmeister mêle design et données autour de sujets qui s'améliorent avec le temps. Sur 800 m², sculptures, projections, installations et peintures invitent à passer de la sidération à l'action."
   },
   {
    "id": "ici--le-bal-des-ogresses",
@@ -747,7 +788,7 @@
      "lien": "https://www.institut-cultures-islam.org/evenements/veillee-performee-avec-anysia-nefissi-loracle-de-teryel/"
     }
    ],
-   "resume": "",
+   "resume": "Treize artistes femmes, de générations et de géographies variées, revisitent le mythe d'Aïcha Kandisha et les figures d'ogresses, redoutées et vénérées à la fois. Elles puisent dans des mythologies préislamiques, des cérémonies soufies, des contes amazighs et des légendes mésopotamiennes.",
    "visuel": "https://www.institut-cultures-islam.org/ICI2022/fichiers/uploads/2026/07/vlcsnap-2026-07-28-15h07m23s299-2-scaled.jpg"
   },
   {
@@ -790,7 +831,8 @@
    "type": "collective",
    "evenements": [],
    "lieu": "Perrotin Matignon",
-   "visuel": "https://www.galleriesnow.net/wp-content/uploads/2026/10/Perrotin-Matignon-Panorama-1.webp"
+   "visuel": "https://www.galleriesnow.net/wp-content/uploads/2026/10/Perrotin-Matignon-Panorama-1.webp",
+   "resume": "Pendant Art Basel Paris, une exposition collective de vingt-six artistes de la galerie, dans l'espace Matignon. Une attention particulière est accordée à la nouvelle série Concentric Stars de Josh Sperling, aux toiles à contours ondulants."
   },
   {
    "id": "perrotin--take-turns-merging",
@@ -807,7 +849,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "76 rue de Turenne",
-   "visuel": "https://files.ocula.com/ri/04/04c5058f-3803-49b4-b4d2-9a341e9f3e5f/1200/675/untitled.jpg"
+   "visuel": "https://files.ocula.com/ri/04/04c5058f-3803-49b4-b4d2-9a341e9f3e5f/1200/675/untitled.jpg",
+   "resume": "De nouvelles toiles d'Elizabeth Glaessner, aux figures floues souvent nées de coulures de peinture. Elles puisent dans l'histoire de l'art et la culture populaire, et mettent en scène des corps, des reflets et des eaux épaisses où les frontières se brouillent."
   },
   {
    "id": "perrotin--l-autre-sentience",
@@ -841,7 +884,8 @@
    "type": "collective",
    "evenements": [],
    "lieu": "76 rue de Turenne",
-   "visuel": "https://files.ocula.com/ri/b4/b478a1fb-7b09-48b9-9c90-06e09939102a/1200/675/untitled.jpg"
+   "visuel": "https://files.ocula.com/ri/b4/b478a1fb-7b09-48b9-9c90-06e09939102a/1200/675/untitled.jpg",
+   "resume": "Une exposition collective autour des cinquante ans de la reconnaissance juridique des animaux comme êtres sensibles en France. Les animaux y sont traités comme des sujets dotés de leur propre expérience du monde, dans un espace volontairement sans figure humaine."
   },
   {
    "id": "lelong--music-dance",
@@ -892,7 +936,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "13 rue de Téhéran",
-   "portrait": "Jean Dubuffet"
+   "portrait": "Jean Dubuffet",
+   "resume": "Plus de trente ans d'estampes de Jean Dubuffet, depuis sa collaboration avec l'atelier Mourlot. L'exposition suit le passage des paysages aux personnages dans ses lithographies, jusqu'aux compositions colorées des années 1970."
   },
   {
    "id": "cartier-bresson--nicaragua-histoire-memoire",
@@ -959,7 +1004,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-11/1.%20Heim%20Actualit%C3%A9%2C%20Robe%20de%20cocktail%2C%20printemps-%C3%A9t%C3%A9%2C%201952.%20Palais%20Galliera%2C%20mus%C3%A9e%20de%20la%20Mode%20de%20Paris..jpg.webp?itok=AMU5ea3g"
+   "visuel": "https://www.palaisgalliera.paris.fr/sites/default/files/styles/576x/public/images/2026-11/1.%20Heim%20Actualit%C3%A9%2C%20Robe%20de%20cocktail%2C%20printemps-%C3%A9t%C3%A9%2C%201952.%20Palais%20Galliera%2C%20mus%C3%A9e%20de%20la%20Mode%20de%20Paris..jpg.webp?itok=AMU5ea3g",
+   "resume": "Comment la silhouette se construit, se transforme et se réinvente, du XVIIe siècle à nos jours. Plus de 300 œuvres, de tailleur, de flou et de maille, montrent les étapes de la confection, des patrons aux prototypes. L'exposition interroge aussi la standardisation des tailles et la diversité des corps."
   },
   {
    "id": "galliera--la-mode-revee",
@@ -975,7 +1021,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "portrait": "Lucy McKenzie"
+   "portrait": "Lucy McKenzie",
+   "resume": "Pour les 50 ans du musée, l'artiste écossaise Lucy McKenzie interroge la manière dont un vêtement devient un objet patrimonial et dont les musées le présentent. Elle s'intéresse au mannequin et à la frontière entre l'original et sa reproduction, à partir des collections et des archives du musée."
   },
   {
    "id": "fondation-cartier--le-temps-des-recoltes",
@@ -1004,7 +1051,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "2 place du Palais-Royal",
-   "visuel": "https://www.fondationcartier.com/img/cf4746ba-d7bd-44f8-a48c-f607a66b515c/tvoi-261021-fondation-cartier-mahama-554-2.jpg?fm=jpg&q=80&fit=max&crop=8192%2C4610%2C0%2C683&w=1000"
+   "visuel": "https://www.fondationcartier.com/img/cf4746ba-d7bd-44f8-a48c-f607a66b515c/tvoi-261021-fondation-cartier-mahama-554-2.jpg?fm=jpg&q=80&fit=max&crop=8192%2C4610%2C0%2C683&w=1000",
+   "resume": "Ibrahim Mahama investit tous les espaces de la Fondation Cartier avec neuf artistes associés. Des œuvres créées pour l'occasion côtoient des versions inédites d'installations comme Parliament of Ghosts et Things Fall Apart. Il y est question des héritages coloniaux et postcoloniaux du Ghana et des utopies nées des indépendances africaines."
   },
   {
    "id": "fondation-cartier--solange-pessoa-kishio-suga",
@@ -1022,7 +1070,8 @@
    "type": "",
    "evenements": [],
    "lieu": "2 place du Palais-Royal",
-   "portrait": "Kishio Suga"
+   "portrait": "Kishio Suga",
+   "resume": "Deux premières expositions monographiques en France, qui occupent tout le bâtiment et confrontent deux approches de la sculpture. La Brésilienne Solange Pessoa travaille des matériaux organiques. Le Japonais Kishio Suga présente une vingtaine de grandes installations mêlant matériaux naturels et industriels."
   },
   {
    "id": "almine-rech--alchemy",
@@ -1039,7 +1088,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "64 rue de Turenne",
-   "visuel": "https://www.galleriesnow.net/wp-content/uploads/2026/10/Almine-Rech-Paris-Robert-Indiana-2.webp"
+   "visuel": "https://www.galleriesnow.net/wp-content/uploads/2026/10/Almine-Rech-Paris-Robert-Indiana-2.webp",
+   "resume": "Première exposition monographique de Robert Indiana avec la galerie, organisée avec The Robert Indiana Legacy Initiative. Elle met en avant l'idée de transformation : objets trouvés, signes et mots deviennent des œuvres, un processus que l'artiste nommait « alchimie »."
   },
   {
    "id": "bnf--photographies-japonaises-de-la-bibliotheque-nationale-de-france",
@@ -1088,7 +1138,8 @@
    "type": "collective",
    "evenements": [],
    "lieu": "François-Mitterrand",
-   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-08/EST_EP-871-FOL_ESTNUM%25202025-3940.jpg?h=06ac0d8c&itok=IZhMeZtc"
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-08/EST_EP-871-FOL_ESTNUM%25202025-3940.jpg?h=06ac0d8c&itok=IZhMeZtc",
+   "resume": "Quatre-vingts ans de photographie japonaise à travers environ 300 œuvres des collections de la BnF : 250 tirages, surtout en noir et blanc, et une cinquantaine d'ouvrages rares. Le parcours réunit une centaine d'artistes par thèmes, du réel aux corps mis en scène et aux atmosphères sensibles."
   },
   {
    "id": "bnf--georges-perec-modes-d-emploi",
@@ -1106,7 +1157,8 @@
    "type": "",
    "evenements": [],
    "lieu": "François-Mitterrand",
-   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-09/expo_perecl.jpg?h=e95b51fc&itok=c234NxuL"
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-09/expo_perecl.jpg?h=e95b51fc&itok=c234NxuL",
+   "resume": "Près de 300 manuscrits, photographies, peintures, dessins et objets, en six espaces nommés d'après les voyelles de l'alphabet. L'exposition retrace l'œuvre de Georges Perec et l'homme derrière elle, ainsi que son influence sur les artistes contemporains."
   },
   {
    "id": "bnf--louise-bourgeois-extreme-tension",
@@ -1127,7 +1179,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "Richelieu",
-   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-08/visuel_expo_Louise_Bourgeois.jpg?h=06ac0d8c&itok=MIijFSXs"
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-08/visuel_expo_Louise_Bourgeois.jpg?h=06ac0d8c&itok=MIijFSXs",
+   "resume": "L'œuvre graphique de Louise Bourgeois, dessins et gravures, à partir des fonds de la BnF et du Centre Pompidou réunis pour la première fois. C'est la première exposition consacrée à l'artiste dans une institution publique parisienne depuis 2008."
   },
   {
    "id": "bnf--richard-wagner-les-revolutions-du-ring",
@@ -1138,11 +1191,15 @@
    "fin": "2027-02-20",
    "lien": "https://www.bnf.fr/fr/agenda/richard-wagner-les-revolutions-du-ring",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Marion Mirande",
+    "Olivier Mabille"
+   ],
    "type": "",
    "evenements": [],
    "lieu": "Opéra",
-   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-10/Cosmos-VII_c_Beatrice-Helg_2014.jpg?h=e95b51fc&itok=scjqyOyF"
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-10/Cosmos-VII_c_Beatrice-Helg_2014.jpg?h=e95b51fc&itok=scjqyOyF",
+   "resume": "À l'occasion de la nouvelle production de la Tétralogie à l'Opéra Bastille, l'Opéra national de Paris et la BnF consacrent une exposition au Ring de Wagner. Le parcours retrace sa genèse, ses innovations, les défis de sa mise en scène et son influence dans les arts."
   },
   {
    "id": "bnf--de-mimi-cracra-a-l-alphabet-fou-agnes-rosenstiehl-60-ans-de-creation",
@@ -1155,11 +1212,14 @@
    "artistes": [
     "Agnès Rosenstiehl"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Clarisse Gadala"
+   ],
    "type": "personnelle",
    "evenements": [],
    "lieu": "François-Mitterrand",
-   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-09/121_Alphabet%20Fou_W.jpg?h=e95b51fc&itok=0VGBNljs"
+   "visuel": "https://www.bnf.fr/sites/default/files/styles/liste/public/2026-09/121_Alphabet%20Fou_W.jpg?h=e95b51fc&itok=0VGBNljs",
+   "resume": "L'œuvre d'Agnès Rosenstiehl, autrice-illustratrice et créatrice de Mimi Cracra, à la suite du don de plus de 700 originaux en 2025. L'exposition retrace son parcours, de ses débuts à ses albums documentaires, et montre son influence sur l'édition jeunesse."
   },
   {
    "id": "bnf--julio-ribera-un-crayon-en-liberte",
@@ -1179,7 +1239,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "François-Mitterrand",
-   "a_confirmer": true
+   "a_confirmer": true,
+   "resume": "Une sélection de planches originales de Julio Ribera, issues d'un don de son épouse, sur près de cinquante ans de création. Le dessinateur y passe du western à la science-fiction et à l'humour, jusqu'à une autobiographie en trois volumes."
   },
   {
    "id": "bnf--albert-camus-empecher-que-le-monde-se-defasse",
@@ -1197,7 +1258,8 @@
    "type": "",
    "evenements": [],
    "lieu": "Richelieu",
-   "portrait": "Albert Camus"
+   "portrait": "Albert Camus",
+   "resume": "À partir des archives de l'écrivain, entrées dans les collections nationales, l'exposition montre la genèse de son œuvre. Des manuscrits rarement exposés dialoguent avec des créations contemporaines, et le parcours évoque sa passion pour le théâtre et ses origines algériennes."
   },
   {
    "id": "bnf--dans-le-plus-simple-appareil-200-ans-de-photographies-de-nus",
@@ -1213,7 +1275,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "lieu": "François-Mitterrand"
+   "lieu": "François-Mitterrand",
+   "resume": "L'histoire du nu photographique en environ deux cents œuvres, des premiers daguerréotypes aux images actuelles. L'exposition montre comment le genre reflète les techniques et les mœurs de chaque époque, et s'intéresse à la diffusion populaire de ces images et à l'identité des modèles."
   },
   {
    "id": "bnf--wajdi-mouawad",
@@ -1234,7 +1297,8 @@
    "evenements": [],
    "lieu": "François-Mitterrand",
    "a_confirmer": true,
-   "portrait": "Wajdi Mouawad"
+   "portrait": "Wajdi Mouawad",
+   "resume": "Les archives de Wajdi Mouawad montrent sa manière de construire un récit, des schémas de ses intrigues au travail avec les comédiens. L'exposition met en avant la dimension épique et tragique d'une œuvre marquée par l'exil, la mémoire et la filiation."
   },
   {
    "id": "bnf--pompei-la-couleur-retrouvee",
@@ -1253,7 +1317,8 @@
    "evenements": [],
    "lieu": "François-Mitterrand",
    "a_confirmer": true,
-   "portrait": "Pompéi"
+   "portrait": "Pompéi",
+   "resume": "Les couleurs des fresques et mosaïques de Pompéi, révélées peu à peu par les fouilles. L'exposition présente pour la première fois le fonds de dessins de l'architecte François Mazois et réunit plus de 250 œuvres de plusieurs institutions."
   },
   {
    "id": "bnf--d-or-et-de-gemmes-mille-ans-de-reliures-precieuses",
@@ -1270,7 +1335,8 @@
    "type": "",
    "evenements": [],
    "lieu": "Richelieu",
-   "a_confirmer": true
+   "a_confirmer": true,
+   "resume": "La collection de reliures précieuses de la BnF, montrée pour la première fois au public après près de dix ans de restauration, d'étude et de numérisation. Près de 160 livres, dont des prêts d'églises et de musées, éclairent les matériaux et les savoir-faire."
   },
   {
    "id": "musee-picasso--kurt-schwitters-le-chaos-monde-1918-1948",
@@ -1309,7 +1375,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/BD-Oeuvre-affiche-2.png"
+   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/BD-Oeuvre-affiche-2.png",
+   "resume": "Dans la collection permanente, douze œuvres de Francis Bacon sont placées en regard d'œuvres de Picasso. Le parcours, en six salles, part d'un triptyque de Bacon placé face à la Crucifixion de Picasso, et montre comment la peinture du second a nourri celle du premier."
   },
   {
    "id": "musee-du-luxembourg--la-ligne-et-l-image",
@@ -1363,7 +1430,7 @@
    "type": "personnelle",
    "evenements": [],
    "a_confirmer": true,
-   "resume": "",
+   "resume": "Exposition organisée avec le Centre Pompidou, consacrée aux relations entre Marc Chagall et l'Amérique.",
    "portrait": "Marc Chagall"
   },
   {
@@ -1395,7 +1462,7 @@
    ],
    "lieu": "Palais des Beaux-Arts, 13 quai Malaquais",
    "visuel": "https://beauxartsparis.fr/sites/default/files/styles/large/public/2026-11/collectif_26_beaux_arts_banniere_web_03.jpg?itok=P5gU7jhR",
-   "resume": ""
+   "resume": "Premier volet de la présentation de la promotion 2026. 38 artistes sont réunis autour du lieu comme élément central des œuvres, à la fois décor, motif et point de départ des récits. L'exposition explore aussi les seuils entre réel et fiction."
   },
   {
    "id": "beaux-arts-paris--utopies-a-l-etat-liquide-dessins-d-architecture-1900-1968",
@@ -1487,7 +1554,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/affiche_voir-tahiti_01.jpg.avif?itok=by6w8jbu"
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-08/affiche_voir-tahiti_01.jpg.avif?itok=by6w8jbu",
+   "resume": "Les toutes premières photographies de la Polynésie, réalisées par deux officiers de marine, Gustave Viaud et Paul Émile Miot. Les négatifs de Viaud, restés presque inédits, et ceux de Miot, jamais montrés dans une exposition dédiée, sont accompagnés d'agrandissements, de positifs et de tirages anciens."
   },
   {
    "id": "quai-branly--violence-silencieuse-sous-le-regard-de-romeo-mivekannin",
@@ -1505,7 +1573,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-11/RVB_Violence-Silencieuse_Pack-WEB-1-390x390_1.jpg.avif?itok=6Grcc-3u"
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-11/RVB_Violence-Silencieuse_Pack-WEB-1-390x390_1.jpg.avif?itok=6Grcc-3u",
+   "resume": "Roméo Mivekannin retourne le regard vers le visiteur pour interroger les expositions coloniales et l'histoire des zoos humains. Quatre volières métalliques, réalisées avec des forgerons ivoiriens, représentent des musées parisiens. Treize grandes toiles s'inspirent de photographies de la collection."
   },
   {
    "id": "quai-branly--le-sentiment-du-monde",
@@ -1528,7 +1597,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/4N04541.jpg.avif?itok=ccrCLg5r"
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/4N04541.jpg.avif?itok=ccrCLg5r",
+   "resume": "Le musée a confié au Centre Pompidou une sélection d'œuvres installées au fil du parcours permanent. Des créations d'artistes de plusieurs continents y dialoguent avec les collections autour des migrations, des diasporas, des croyances et des transformations des sociétés."
   },
   {
    "id": "quai-branly--ainous-une-voix-du-japon",
@@ -1545,7 +1615,8 @@
    ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/RVB_A%C3%AFnous_D%C3%A9clinaisons_1920x1080.jpg.avif?itok=IBctBRIh"
+   "visuel": "https://www.quaibranly.fr/sites/default/files/styles/landscape_16_9_full_overflow_xl/public/2026-12/RVB_A%C3%AFnous_D%C3%A9clinaisons_1920x1080.jpg.avif?itok=IBctBRIh",
+   "resume": "Une exposition consacrée aux Aïnous, peuple autochtone du Japon. Des œuvres d'art autochtone contemporain, bois, textiles et graphisme, relient passé et présent. La collection aïnoue du musée est montrée pour la première fois, avec des prêts du Musée national aïnou et du Minpaku."
   },
   {
    "id": "quai-branly--rois-et-reines-d-afrique-formes-et-figures-du-pouvoir",
@@ -1556,9 +1627,13 @@
    "fin": "2027-07-11",
    "lien": "https://www.quaibranly.fr/fr/expositions/rois-et-reines-dafrique",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Hélène Joubert",
+    "Malick Ndiaye"
+   ],
    "type": "",
-   "evenements": []
+   "evenements": [],
+   "resume": "Comment l'art a exprimé, incarné et légitimé le pouvoir en Afrique subsaharienne, à travers une dizaine de siècles et une vingtaine de royaumes. Plus de 320 objets sont complétés par des cartes, gravures, photographies et œuvres contemporaines."
   },
   {
    "id": "chasse-nature--ce-qui-reste",
@@ -1574,7 +1649,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.chassenature.org/storage/1538/2.png"
+   "visuel": "https://www.chassenature.org/storage/1538/2.png",
+   "resume": "Des œuvres de Lionel Sabatté, dont la sculpture Mort fertile et la toile Morsure de l'air, accompagnées de séances de ciné-club, de rencontres et d'ateliers."
   },
   {
    "id": "chasse-nature--sans-reserve",
@@ -1608,7 +1684,8 @@
    "commissaires": [],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366706/images/120/bf8044765f04c920e4b5d802d2a6f92e.jpeg"
+   "visuel": "https://files.offi.fr/programmation/3366706/images/120/bf8044765f04c920e4b5d802d2a6f92e.jpeg",
+   "resume": "Une trentaine d'œuvres d'artistes et de collectifs installés hors des centres urbains, du Limousin aux Cévennes et à la Corse. L'exposition explore la « topophilie », le lien affectif entre les personnes et les lieux, à travers des pratiques écologiques, sociales et territoriales."
   },
   {
    "id": "palais-de-tokyo--c-ur-sauvage",
@@ -1624,7 +1701,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366707/images/120/2b4ef43aa47da0652e39c41759c7bc2c.jpg"
+   "visuel": "https://files.offi.fr/programmation/3366707/images/120/2b4ef43aa47da0652e39c41759c7bc2c.jpg",
+   "resume": "Sonia Gomes transforme des textiles porteurs de mémoire en sculptures presque organiques, nourries par son héritage afro-brésilien. Tissus, cordes et broderies composent sculptures, tableaux et installations, avec le rouge pour fil conducteur. Son travail aborde la colonisation, les rapports de race et de genre, et la transmission."
   },
   {
    "id": "palais-de-tokyo--i-telman-nwe-ki-e-ble-c-est-si-noir-que-cela-en-devient-bleu",
@@ -1640,7 +1718,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366709/images/120/9ea4ecbec8f9e0fd45f5f78e6e09a42d.jpg"
+   "visuel": "https://files.offi.fr/programmation/3366709/images/120/9ea4ecbec8f9e0fd45f5f78e6e09a42d.jpg",
+   "resume": "Valérie John explore le bleu indigo comme matière, mémoire et geste, de la Martinique à l'Afrique de l'Ouest. Ses assemblages de papiers et de textiles, installations, vêtements, objets et livres évoquent l'eau, le deuil et la mémoire transatlantique."
   },
   {
    "id": "palais-de-tokyo--photoromance",
@@ -1656,7 +1735,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366750/images/120/83eab425f19deff6d72d6e635544be6a.jpg"
+   "visuel": "https://files.offi.fr/programmation/3366750/images/120/83eab425f19deff6d72d6e635544be6a.jpg",
+   "resume": "Le photographe Paul Kodjo, témoin des transformations de la Côte d'Ivoire et de son émancipation culturelle. L'exposition réunit ses photoromans, genre dont il fut l'un des premiers photographes africains à s'emparer, et des œuvres pour la plupart inédites, d'Abidjan à Paris."
   },
   {
    "id": "palais-de-tokyo--today-is-ok",
@@ -1689,7 +1769,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366765/images/120/16e6ab6a5d07f73e0d1b76bc2b1b0fb5.jpg"
+   "visuel": "https://files.offi.fr/programmation/3366765/images/120/16e6ab6a5d07f73e0d1b76bc2b1b0fb5.jpg",
+   "resume": "Les films les plus récents de Rose Lowder, qui filme la nature depuis des décennies avec une caméra Bolex 16 mm. La Source de la Loire, tourné sur plusieurs printemps, suit un petit ruisseau à l'origine du plus long fleuve français."
   },
   {
    "id": "palais-de-tokyo--toutes-les-colonnes-n-ont-pas-un-c-ur-de-pierre",
@@ -1705,7 +1786,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://files.offi.fr/programmation/3366767/images/120/c8c45569751f30b5b5c5f3dc87d63e24.jpg"
+   "visuel": "https://files.offi.fr/programmation/3366767/images/120/c8c45569751f30b5b5c5f3dc87d63e24.jpg",
+   "resume": "Céleste Richard-Zimmermann, lauréate du Prix des Amis du Palais de Tokyo, explore un monde commun en ruine où les symboles de pouvoir s'effritent. Conçue comme une carrière de pierre abandonnée, l'exposition réunit sculptures, bas-reliefs, peintures et création sonore."
   },
   {
    "id": "palais-de-tokyo--exposition-de-thu-van-tran",
@@ -1718,10 +1800,13 @@
    "artistes": [
     "Thu-Van Tran"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Daria de Beauvais"
+   ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://cdn.sortiraparis.com/images/80/66131/1347946-palais-de-tokyo-l-exposition-de-thu-van-tran-un-jardin-hante-par-les-fantomes-de-l-histoire.jpg"
+   "visuel": "https://cdn.sortiraparis.com/images/80/66131/1347946-palais-de-tokyo-l-exposition-de-thu-van-tran-un-jardin-hante-par-les-fantomes-de-l-histoire.jpg",
+   "resume": "Exposition personnelle immersive de Thu-Van Tran, avec des œuvres récentes et inédites. Elle explore les héritages coloniaux, la mémoire et notre rapport au vivant, à travers des paysages contaminés où surgissent les fantômes du passé."
   },
   {
    "id": "palais-de-tokyo--denouement-en-suspens-en-suspens",
@@ -1735,9 +1820,12 @@
     "Jimmy Robert",
     "Marianne Wex"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "François Piron"
+   ],
    "type": "",
-   "evenements": []
+   "evenements": [],
+   "resume": "Jimmy Robert, artiste guadeloupéen, dialogue avec l'œuvre de la photographe allemande Marianne Wex. Ses installations interrogent la mémoire, la présence et les rapports entre les corps, en réponse à Let's Take Back Our Space, où Wex recensait dans les années 1970 les positions du corps dans l'espace public."
   },
   {
    "id": "palais-de-tokyo--meditations-sur-l-universel",
@@ -1748,9 +1836,13 @@
    "fin": "2027-06-27",
    "lien": "https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/360173-palais-de-tokyo-meditations-on-the-universal-15-artists-and-900-m-to-challenge-a-contested-ideal",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Vít Havránek",
+    "Horya Makhlouf"
+   ],
    "type": "collective",
-   "evenements": []
+   "evenements": [],
+   "resume": "Une quinzaine d'artistes reviennent sur l'universalisme, idéal né des Lumières et critiqué comme héritage de la domination occidentale. L'exposition interroge les imaginaires qu'il continue d'inspirer et la façon dont il peut être remis en question ou réinventé."
   },
   {
    "id": "palais-de-tokyo--la-quinquennale",
@@ -1765,7 +1857,7 @@
    "type": "collective",
    "evenements": [],
    "a_confirmer": true,
-   "resume": ""
+   "resume": "Première édition d'un rendez-vous organisé par le Palais de Tokyo, qui réunit plusieurs institutions autour de la création contemporaine, dans le cadre du cinquantenaire du Centre Pompidou."
   },
   {
    "id": "jeu-de-paume--parallax",
@@ -1870,7 +1962,8 @@
    "evenements": [],
    "lieu": "Château de Tours",
    "ville": "Tours",
-   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/10/20-602x900.jpeg"
+   "visuel": "https://jeudepaume.org/wp-content/uploads/2026/10/20-602x900.jpeg",
+   "resume": "Première grande rétrospective en France du photographe américain Stanley Greene, mort en 2017. Elle retrace près de cinq décennies de reportages, de la scène punk de San Francisco aux conflits, notamment en Tchétchénie, et aux enjeux environnementaux."
   },
   {
    "id": "jeu-de-paume--le-parti-de-la-revolte-paris",
@@ -1966,7 +2059,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "30 rue Beaubourg",
-   "visuel": "https://cdn.templon.com/wp-content/uploads/2026/12/10123839/featured-image-hors-champ-site-1.jpg"
+   "visuel": "https://cdn.templon.com/wp-content/uploads/2026/12/10123839/featured-image-hors-champ-site-1.jpg",
+   "resume": "Vingt-cinq peintures inédites de Philippe Cognée sur des scènes de plage et leurs silhouettes anonymes. Réalisées à la cire sur toile à partir de photographies prises sur le vif, elles abordent l'anonymat et la solitude au sein d'un groupe."
   },
   {
    "id": "templon--a-place-between-places",
@@ -1983,7 +2077,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "28 rue du Grenier-Saint-Lazare",
-   "visuel": "https://cdn.templon.com/wp-content/uploads/2026/12/01121201/2026-two-home-countries-asian-art-museum-of-san-francisco-photo-kevin-candland.jpg"
+   "visuel": "https://cdn.templon.com/wp-content/uploads/2026/12/01121201/2026-two-home-countries-asian-art-museum-of-san-francisco-photo-kevin-candland.jpg",
+   "resume": "Chiharu Shiota crée pour la galerie une installation inspirée de la nouvelle Waiting d'Osamu Dazai : un banc public au centre d'un réseau de fils rouges invite à s'asseoir et à échanger. S'y ajoutent des maisons sculpturales de la série Strange Home et des dessins pour une mise en scène de Kinkakuji."
   },
   {
    "id": "maison-populaire--come-back-as-a-flower",
@@ -2019,7 +2114,7 @@
      "lien": "https://www.maisonpop.fr/-expositions-"
     }
    ],
-   "resume": "",
+   "resume": "Première étape du cycle Commencement, Milieu, Commencement. Les œuvres présentent des pratiques ancrées dans les milieux vivants, des gestes de soin et des transmissions liées à des lieux précis, où le temps se loge dans les corps et les mémoires.",
    "visuel": "https://www.maisonpop.fr/IMG/jpg/mp_mail_ac_def.jpg"
   },
   {
@@ -2038,7 +2133,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://medias.artishoc.coop/fdb/nhgyBmye2N84nt8JkrAyHvLR3tr4WP2LQTCUp2ruXCU/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNOVFk0IiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--896b34d38f730a6408b99e84d01ec28d56707e99abd38256eca502482bedbab7/2aae092b1c3a/maissane_alibrahimi_cur_juliette_hage_abraz_2026_fermedubuisson_photo_emile_ouroumov-9.jpg"
+   "visuel": "https://medias.artishoc.coop/fdb/nhgyBmye2N84nt8JkrAyHvLR3tr4WP2LQTCUp2ruXCU/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNOVFk0IiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--896b34d38f730a6408b99e84d01ec28d56707e99abd38256eca502482bedbab7/2aae092b1c3a/maissane_alibrahimi_cur_juliette_hage_abraz_2026_fermedubuisson_photo_emile_ouroumov-9.jpg",
+   "resume": "L'artiste franco-marocaine Maïssane Alibrahimi interroge, par la sculpture et l'installation, les structures patriarcales et la construction de la féminité. L'exposition prolonge Les Sillons, un programme qui invite une jeune curatrice, ici Juliette Hage, et une artiste à concevoir une exposition."
   },
   {
    "id": "ferme-du-buisson--destin-vogoya",
@@ -2054,7 +2150,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://medias.artishoc.coop/fdb/yrxMeHu_Zbccdx_Qv_bGx3tFCte44m2tYtIGzcVOtlo/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNOVGMxIiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--0ac436faa41ab2e2399fb7b909c1e1aa9fe58763f194e51a4428b39860b14ec9/0e190432e0d7/salle_c_brandon_gercara_destin_vogoya_2026_fermedubuisson_photo_emile_ouroumov-5.jpg"
+   "visuel": "https://medias.artishoc.coop/fdb/yrxMeHu_Zbccdx_Qv_bGx3tFCte44m2tYtIGzcVOtlo/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNOVGMxIiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--0ac436faa41ab2e2399fb7b909c1e1aa9fe58763f194e51a4428b39860b14ec9/0e190432e0d7/salle_c_brandon_gercara_destin_vogoya_2026_fermedubuisson_photo_emile_ouroumov-5.jpg",
+   "resume": "Première exposition monographique de Brandon Gercara, artiste de La Réunion, dans un centre d'art. Un nouveau chapitre de Majik Kwir suit sept protagonistes LGBTQIA+ de l'île à travers des fables spéculatives, où le maloya et le voguing se croisent dans une forme hybride, le vogoya."
   },
   {
    "id": "ferme-du-buisson--16h45",
@@ -2075,7 +2172,8 @@
      "lien": "https://www.lafermedubuisson.com/fr/16-h-45"
     }
    ],
-   "visuel": "https://medias.artishoc.coop/fdb/Ll22IPKQYhkjzKftlqetC5gQMq_pAbqGjcJU9BSwISI/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNPVFV6IiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--6628630e0a12d7f838fa010fbed7dceeeb7d9e69a13ab29a550731804838469d/59739ab6a1a4/visuel_brochure_sheperd_gate_clock-1.jpg"
+   "visuel": "https://medias.artishoc.coop/fdb/Ll22IPKQYhkjzKftlqetC5gQMq_pAbqGjcJU9BSwISI/rs:fit:2000:2000:0/q:75/f:webp/plain/https://cdn.artishoc.coop/ec53d277-9e98-4ece-b328-281d642dc9cb/v1/medias/eyJfcmFpbHMiOnsibWVzc2FnZSI6Ik5ERTNPVFV6IiwiZXhwIjpudWxsLCJwdXIiOiJtZWRpYS9tZWRpYV9pZCJ9fQ==--6628630e0a12d7f838fa010fbed7dceeeb7d9e69a13ab29a550731804838469d/59739ab6a1a4/visuel_brochure_sheperd_gate_clock-1.jpg",
+   "resume": "Une exposition collective sur la manière dont le temps est socialement construit, dans sa perception comme dans ses usages. Elle remet en cause la conception linéaire et progressiste du temps issue de la modernité occidentale, et part de l'attentat manqué d'un anarchiste français contre l'observatoire de Greenwich."
   },
   {
    "id": "espace-niemeyer--retrospective-rajak-ohanian",
@@ -2090,7 +2188,8 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "resume": "Un vaste parcours dans l'œuvre photographique de Rajak Ohanian, photographe humaniste connu pour ses portraits du travail et de la création."
   },
   {
    "id": "cite-architecture--patrimoines-en-resistance",
@@ -2125,7 +2224,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/visuel-morellet.png"
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/visuel-morellet.png",
+   "resume": "Pour le centenaire de la naissance de François Morellet, une quarantaine d'œuvres choisies avec le Centre Pompidou et le CNAP, dont trois pièces monumentales. L'exposition montre comment l'artiste a fait de l'architecture un terrain de jeu pour l'art contemporain."
   },
   {
    "id": "cite-architecture--ce-qui-nous-rassemble",
@@ -2143,7 +2243,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/560x560_yanko.jpg"
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/560x560_yanko.jpg",
+   "resume": "L'artiste américaine Kennedy Yanko présente une série inédite de sculptures conçues en écho aux moulages de la galerie. Faites de métal de récupération et de peinture acrylique, ces formes organiques dialoguent avec la sculpture monumentale française."
   },
   {
    "id": "cite-architecture--ma-kelu",
@@ -2161,7 +2262,8 @@
    ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/04_-_ada_-_napoli_yellow._ma_kelu.jpg"
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/04_-_ada_-_napoli_yellow._ma_kelu.jpg",
+   "resume": "Première exposition en France de Ma Kelu, né à Shanghai en 1954 et membre fondateur du groupe No Name. Ses toiles, d'une abstraction gestuelle et atmosphérique, dialoguent avec les fresques médiévales de la galerie des peintures murales."
   },
   {
    "id": "cite-architecture--turbulence-empreintes-invisibles",
@@ -2176,7 +2278,9 @@
    ],
    "commissaires": [],
    "type": "personnelle",
-   "evenements": []
+   "evenements": [],
+   "resume": "Benoit Marini présente deux œuvres dans la galerie des fresques. Turbulence montre une forme régulière qui se trouble peu à peu. Empreintes invisibles rend perceptibles les phénomènes qui entourent un bâtiment, comme les flux d'air, la chaleur ou le son.",
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-10/benoit_marini_590_x_590.png"
   },
   {
    "id": "cite-architecture--perraudin-grand-prix-national-de-l-architecture-2024",
@@ -2187,10 +2291,15 @@
    "fin": "2027-01-10",
    "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/perraudin-architecture-studio-2024-national-architecture-grand-prix",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Gilles Perraudin",
+    "Jean-Manuel Perraudin",
+    "Élodie Nourrigat"
+   ],
    "type": "",
    "evenements": [],
-   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/560x560_perreaudin.jpg"
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-07/560x560_perreaudin.jpg",
+   "resume": "L'atelier Perraudin, lauréat du Grand Prix national d'architecture, expose sa vision humaniste et durable, où chaque choix relie les habitants, les matériaux et le territoire. Huit projets en France, en Roumanie et au Sénégal sont présentés par des photographies, des croquis et des supports graphiques."
   },
   {
    "id": "cite-architecture--chefs-d-uvre-en-resonance-avec-le-centre-pompidou",
@@ -2200,11 +2309,27 @@
    "debut": "2027-02-03",
    "fin": "2027-06-14",
    "lien": "https://www.citedelarchitecture.fr/en/agenda/exhibition/let-resonances-resound",
-   "artistes": [],
-   "commissaires": [],
+   "artistes": [
+    "Nam June Paik",
+    "Judit Reigl",
+    "Wim Delvoye",
+    "Gina Pane",
+    "Sheila Hicks",
+    "Giuseppe Penone",
+    "Niki de Saint Phalle",
+    "Carla Accardi",
+    "Jean Dubuffet"
+   ],
+   "commissaires": [
+    "Jean-Roch Bouiller",
+    "Isabelle Marquette",
+    "Sophie Duplaix",
+    "Jean-Marc Quittard"
+   ],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-12/chefs_d_oeuvre_en_ry_sonance_1200x1200.jpg"
+   "visuel": "https://www.citedelarchitecture.fr/sites/default/files/images/2026-12/chefs_d_oeuvre_en_ry_sonance_1200x1200.jpg",
+   "resume": "Des chefs-d'œuvre du Musée national d'art moderne prennent place dans les collections permanentes de la Cité. Plus de trente artistes dialoguent avec les moulages et les peintures murales, par échos ou par oppositions. L'exposition fait partie du programme Constellation du Centre Pompidou."
   },
   {
    "id": "arc-de-triomphe--triomphe-la-nuit",
@@ -2215,7 +2340,10 @@
    "fin": "2027-03-26",
    "lien": "https://www.paris-arc-de-triomphe.fr/agenda/triomphe-la-nuit",
    "artistes": [],
-   "commissaires": [],
+   "commissaires": [
+    "Viviana Gobbato-Guimendego",
+    "Isabelle Rouge Ducos"
+   ],
    "type": "",
    "evenements": [
     {
@@ -2237,7 +2365,8 @@
      "lien": "https://www.paris-arc-de-triomphe.fr/agenda/triomphe-la-nuit/nuits-de-la-lecture-lecture-presence-de-l-imaginaire-a-l-arc-par-sophie-loizeau"
     }
    ],
-   "visuel": "https://www.paris-arc-de-triomphe.fr/var/cmn_inter/storage/images/_aliases/social_network_image/4/2/1/0/122820124-2-fre-FR/2f1ab65dd63f-28.jpg"
+   "visuel": "https://www.paris-arc-de-triomphe.fr/var/cmn_inter/storage/images/_aliases/social_network_image/4/2/1/0/122820124-2-fre-FR/2f1ab65dd63f-28.jpg",
+   "resume": "L'Arc de triomphe vu de nuit : cérémonies, événements et rassemblements après la tombée du jour. Documents et représentations anciennes et contemporaines montrent comment l'éclairage transforme le patrimoine et son image, et posent la question de l'éclairage public face à la transition écologique."
   },
   {
    "id": "arc-de-triomphe--l-arc-de-triomphe-deux-siecles-d-images-et-de-memoire",
@@ -2251,7 +2380,8 @@
    "commissaires": [],
    "type": "collective",
    "evenements": [],
-   "portrait": "Arc de triomphe de l'Étoile"
+   "portrait": "Arc de triomphe de l'Étoile",
+   "resume": "Une sélection de photographies de l'Arc de triomphe, à l'occasion du bicentenaire de la photographie. Proposée par les agents du monument, elle revisite son histoire à travers des clichés connus et d'autres moins connus."
   },
   {
    "id": "mep--le-temps-d-une-image-rencontre-avec-lorraine-de-sagazan-2027-01-07",
@@ -2280,10 +2410,14 @@
    "artistes": [
     "Barbara Kruger"
    ],
-   "commissaires": [],
+   "commissaires": [
+    "Matthieu Humery",
+    "Lola Regard"
+   ],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/expo/main/bdc_remember_me-1-c-11h45-bd-2.jpg?VersionId=1791299868.470590"
+   "visuel": "https://www.pinaultcollection.com/www.pinaultcollection.com/p/expo/main/bdc_remember_me-1-c-11h45-bd-2.jpg?VersionId=1791299868.470590",
+   "resume": "Barbara Kruger occupe la Rotonde et les vitrines : mots, phrases et messages y défilent sans interruption, en séquences filmées et en extraits audio. Deux vidéos associent visages, regards et mots autour du désir, de la domination, de la peur et de la violence."
   },
   {
    "id": "grand-palais--cezanne-et-nous",
@@ -2329,7 +2463,8 @@
    "type": "personnelle",
    "evenements": [],
    "lieu": "Site du Marais, vitrine",
-   "visuel": "https://www.citeinternationaledesarts.fr/app/uploads/2026/12/261201_BEZAIN_Alexia_vitrine_Image2-683x1024.jpg"
+   "visuel": "https://www.citeinternationaledesarts.fr/app/uploads/2026/12/261201_BEZAIN_Alexia_vitrine_Image2-683x1024.jpg",
+   "resume": "Dans la Vitrine du site du Marais, Alexia Ghinwa Bezain montre des dispositifs à la croisée de l'architecture, de la scénographie et du dessin, qui jouent avec les ombres et la transparence. Sa machine à dessiner, Le Manège des ombres, laisse le geste, la matière et le hasard faire émerger des formes."
   },
   {
    "id": "cite-internationale-des-arts--ateliers-ouverts-les-rencontres-de-montmartre-2027-02-06",
@@ -2386,7 +2521,7 @@
    "evenements": [],
    "lieu": "Espace Monte-Cristo, Paris 20e",
    "ville": "Paris",
-   "resume": "",
+   "resume": "À l'Espace Monte-Cristo, des sculptures contemporaines de 21 artistes françaises et internationales revisitent l'histoire collective et les récits oubliés, à travers des dialogues entre les œuvres de la collection. Une carte blanche est confiée à Yosra Mojtahedi pour une installation immersive.",
    "visuel": "https://fondationvilladatris.fr/wp-content/uploads/2026/05/3.jpg"
   },
   {
@@ -2403,7 +2538,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.institut-cultures-islam.org/ICI2022/fichiers/uploads/2026/09/Carre-web-1024x1024.jpg"
+   "visuel": "https://www.institut-cultures-islam.org/ICI2022/fichiers/uploads/2026/09/Carre-web-1024x1024.jpg",
+   "resume": "Depuis dix ans, Darius Dolatyari-Dolatdoust explore son voyage impossible en Iran à partir de musées, d'archives et de souvenirs familiaux, sur les traces de son père né à Rasht et exilé après la révolution islamique. Pour sa première exposition personnelle à Paris, il réunit une cinquantaine d'œuvres tissées, cousues, dessinées et assemblées."
   },
   {
    "id": "fondation-cartier--le-style-dans-le-viseur",
@@ -2419,7 +2555,8 @@
    "commissaires": [],
    "type": "personnelle",
    "evenements": [],
-   "visuel": "https://www.fondationcartier.com/img/11060a95-9211-4d53-b4e8-045a6c48a055/rosemarie-thompson-cover-girl-de-drum-photographie-e-sur-grays-inn-road-londres-pour-la-couverture-de-l-e-dition-nige-riane-de-drum-de-juin-1967.jpg?fm=jpg&q=80&fit=max&crop=1000%2C562%2C0%2C151&w=1000"
+   "visuel": "https://www.fondationcartier.com/img/11060a95-9211-4d53-b4e8-045a6c48a055/rosemarie-thompson-cover-girl-de-drum-photographie-e-sur-grays-inn-road-londres-pour-la-couverture-de-l-e-dition-nige-riane-de-drum-de-juin-1967.jpg?fm=jpg&q=80&fit=max&crop=1000%2C562%2C0%2C151&w=1000",
+   "resume": "À la galerie Valois, avec la RATP, des photographies et planches contact réalisées par James Barnor pour le magazine Drum. Elles mettent en avant des femmes africaines, figures d'une féminité moderne et autonome, et la rencontre entre le Swinging London et la diaspora africaine."
   },
   {
    "id": "fondation-cartier--la-nocturne-avec-flur-2027-01-08",
@@ -2461,7 +2598,8 @@
    ],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/0261_johnson_jitterbugs-III_bridgeman.jpg"
+   "visuel": "https://www.museepicassoparis.fr/wp-content/uploads/2026/11/0261_johnson_jitterbugs-III_bridgeman.jpg",
+   "resume": "Première exposition française entièrement consacrée à la Harlem Renaissance, avant-garde née de l'effervescence culturelle et intellectuelle noire aux États-Unis. Plus de 200 œuvres, dont un cycle restauré de 41 peintures de Jacob Lawrence sur Toussaint Louverture et une œuvre d'Isaac Julien."
   },
   {
    "id": "musee-picasso--soiree-poesie-jerome-game-et-michele-metail-2027-01-14",
@@ -2698,11 +2836,51 @@
    "debut": "2026-10-22",
    "fin": "2027-01-11",
    "lien": "https://espace-niemeyer.fr/evenements/1936-2026-resonances/",
-   "artistes": [],
+   "artistes": [
+    "Jean Amblard",
+    "Céline Cléron",
+    "Felix Del Marle",
+    "Nicolas Eekman",
+    "Jean Faucheur",
+    "Otto Freundlich",
+    "Vicente Gil-Franco",
+    "Edouard Goerg",
+    "Marcel Gromaire",
+    "Georg Grosz",
+    "Stanley William Hayter",
+    "Joseph Hecht",
+    "Auguste Herbin",
+    "Robert Humblot",
+    "Fabrice Hyber",
+    "René Iché",
+    "Edmond Küss",
+    "Jean-Emile Laboureur",
+    "Georges Lecoq Vallon",
+    "Fernand Léger",
+    "Mohamed Lekleti",
+    "Marcel Lempereur-Haut",
+    "André Masson",
+    "Roderick Mead",
+    "Joan Miró",
+    "Gabriela Morawetz",
+    "Nina Negri",
+    "Chana Orloff",
+    "Pablo Picasso",
+    "Anton Prinner",
+    "Pancho Quilici",
+    "Willy Ronis",
+    "Pierre Tal Coat",
+    "Boris Taslitzky",
+    "Atelier Télescopique",
+    "Diane Victor",
+    "Roger Vieillard",
+    "Brankica Žilović"
+   ],
    "commissaires": [],
    "type": "collective",
    "evenements": [],
-   "visuel": "https://espace-niemeyer.fr/wp-content/uploads/2026/10/slide8resonnace.jpg"
+   "visuel": "https://espace-niemeyer.fr/wp-content/uploads/2026/10/slide8resonnace.jpg",
+   "resume": "Des œuvres de l'entre-deux-guerres croisent des créations contemporaines pour interroger la réaction des artistes face aux bouleversements de l'histoire. Quatre sections, nommées d'après des films, abordent le Front populaire, la querelle du réalisme, la guerre d'Espagne et l'avant-guerre, en lien avec les enjeux actuels."
   }
  ]
 }
